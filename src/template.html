@@ -149,13 +149,13 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 
 const T = {
  ru:{m:"м",km:"км",toZone:d=>`До твоей зоны ~${d}.`,inZone:z=>`Ты в подзоне ${z}, твоя карта здесь действует.`,otherIn:z=>`Это подзона ${z}, твоя карта здесь не действует.`,h1:"Где действует твоя резидентская карта",lede:"Введи адрес, на который выдана карта. Сайт найдёт твою подзону и покажет на карте все зоны, где можно стоять бесплатно.",
-  street:"Улица",num:"Дом",ph:"например, Кнеза Милоша",phn:"10",found:"Твоя подзона",also:"Карта действует ещё в",only:"Только в своей подзоне",go:"Открыть карту",
+  street:"Улица",num:"Дом",ph:"например, Кнеза Милоша",phn:"",found:"Твоя подзона",also:"Карта действует ещё в",only:"Только в своей подзоне",go:"Открыть карту",
   pick:"По списку этот адрес попадает в несколько подзон. Выбери ту, что указана в твоей карте:",
-  noNum:n=>`Дома ${n} нет в списке зон`,noNumP:"Проверь номер или выбери подзону из своей карты ниже.",
+  noNum:n=>`Дома ${n} нет в списке зон`,noNumP:"Проверь номер: он должен быть как в адресе на карте. Если дома нет в списке, он не в платной зоне.",
   enterNum:"Введи номер дома",enterNumP:"Улица проходит через несколько подзон.",
-  notFound:"Такой улицы нет в списке",notFoundP:"Проверь написание или выбери подзону ниже.",
+  notFound:"Такой улицы нет в списке",notFoundP:"Проверь написание. Можно писать латиницей или кириллицей, без č, ć, š.",
   small:"Неофициальный сайт по данным ЈКП «Паркинг сервис». На месте решают знаки и разметка.",
-  change:"Адрес",close:"← К карте",here:"Ты здесь",home:"Твой адрес",move:"Сменить адрес",homeBtn:"Мой адрес",homeSub:(a,z)=>`${a}, твоя подзона ${z}. Внутри цветных зон можно стоять бесплатно.`,edge:"Дом стоит на границе подзоны, на этой улице действуют знаки.",point:"Точка на карте",backMe:"К моему месту",
+  change:"Адрес",close:"← К карте",here:"Ты здесь",home:"Твой адрес",zoneT:z=>`Твоя подзона ${z}`,zoneP:"Внутри цветных зон можно стоять бесплатно. Нажми «Где я» или на любое место на карте, чтобы проверить его.",move:"Сменить адрес",homeBtn:"Мой адрес",homeSub:(a,z)=>`${a}, твоя подзона ${z}. Внутри цветных зон можно стоять бесплатно.`,edge:"Дом стоит на границе подзоны, на этой улице действуют знаки.",point:"Точка на карте",backMe:"К моему месту",
   can:"Можно бесплатно",cannot:"Нельзя бесплатно",none:"Платной зоны нет",
   onStreet:(s,z)=>`${s}, подзона ${z}`,otherZone:(s,z)=>`${s}: подзона ${z}, твоя карта здесь не действует`,
   noneP:"По списку Паркинг сервиса здесь не платная зона, обычно можно стоять бесплатно. Проверь знаки на месте.",
@@ -166,13 +166,13 @@ const T = {
   legendOn:"можно",legendOff:"нельзя",unclear:"Непонятно, проверь улицу",between:(a,za,b,zb)=>`Ты между улицами ${a} (подзона ${za}, можно) и ${b} (подзона ${zb}, нельзя). Посмотри, на какой улице стоит машина.`,edgeT:"У границы, проверь знаки",edgeP:z=>`Ты у края подзоны ${z}, а улица рядом не в списке твоих зон. Бесплатно только на улицах из списка.`,note:v=>`Только зоны по списку Паркинг сервиса, неофициально. Знаки, часы и запреты на месте важнее. Версия ${v}`,
   me:"Где я",colors:{purple:"фиолетовая",red:"красная",white:"белая",yellow:"жёлтая",green:"зелёная",blue:"синяя"}},
  lat:{m:"m",km:"km",toZone:d=>`Do tvoje zone ~${d}.`,inZone:z=>`U podzoni ${z} si, tvoja karta ovde važi.`,otherIn:z=>`Ovo je podzona ${z}, tvoja karta ovde ne važi.`,h1:"Gde važi tvoja povlašćena karta",lede:"Upiši adresu na koju je izdata karta. Sajt će naći tvoju podzonu i na mapi pokazati sve zone gde možeš besplatno da parkiraš.",
-  street:"Ulica",num:"Broj",ph:"npr. Kneza Miloša",phn:"10",found:"Tvoja podzona",also:"Karta važi i u",only:"Samo u svojoj podzoni",go:"Otvori mapu",
+  street:"Ulica",num:"Broj",ph:"npr. Kneza Miloša",phn:"",found:"Tvoja podzona",also:"Karta važi i u",only:"Samo u svojoj podzoni",go:"Otvori mapu",
   pick:"Po spisku ova adresa spada u više podzona. Izaberi onu koja piše na tvojoj karti:",
-  noNum:n=>`Broja ${n} nema na spisku zona`,noNumP:"Proveri broj ili izaberi podzonu sa svoje karte ispod.",
+  noNum:n=>`Broja ${n} nema na spisku zona`,noNumP:"Proveri broj: treba da bude kao u adresi na karti. Ako kuće nema na spisku, nije u zoni naplate.",
   enterNum:"Upiši kućni broj",enterNumP:"Ulica prolazi kroz više podzona.",
-  notFound:"Nema takve ulice na spisku",notFoundP:"Proveri kako je napisano ili izaberi podzonu ispod.",
+  notFound:"Nema takve ulice na spisku",notFoundP:"Proveri kako je napisano. Može latinicom ili ćirilicom, i bez č, ć, š.",
   small:"Nezvanični sajt po podacima JKP „Parking servis“. Važe znakovi i oznake na ulici.",
-  change:"Adresa",close:"← Na mapu",here:"Ovde si",home:"Tvoja adresa",move:"Promeni adresu",homeBtn:"Moja adresa",homeSub:(a,z)=>`${a}, tvoja podzona ${z}. Unutar obojenih zona parkiraš besplatno.`,edge:"Kuća je na granici podzone, na ovoj ulici važe znakovi.",point:"Tačka na mapi",backMe:"Moja lokacija",
+  change:"Adresa",close:"← Na mapu",here:"Ovde si",home:"Tvoja adresa",zoneT:z=>`Tvoja podzona ${z}`,zoneP:"U obojenim zonama možeš besplatno da parkiraš. Pritisni „Gde sam“ ili bilo koje mesto na mapi da ga proveriš.",move:"Promeni adresu",homeBtn:"Moja adresa",homeSub:(a,z)=>`${a}, tvoja podzona ${z}. Unutar obojenih zona parkiraš besplatno.`,edge:"Kuća je na granici podzone, na ovoj ulici važe znakovi.",point:"Tačka na mapi",backMe:"Moja lokacija",
   can:"Besplatno možeš",cannot:"Ne možeš besplatno",none:"Nema naplatne zone",
   onStreet:(s,z)=>`${s}, podzona ${z}`,otherZone:(s,z)=>`${s}: podzona ${z}, tvoja karta ovde ne važi`,
   noneP:"Po spisku Parking servisa ovde nije naplatna zona, obično se parkira besplatno. Proveri znakove.",
@@ -183,13 +183,13 @@ const T = {
   legendOn:"može",legendOff:"ne može",unclear:"Nije jasno, proveri ulicu",between:(a,za,b,zb)=>`Između ulica ${a} (podzona ${za}, može) i ${b} (podzona ${zb}, ne može). Pogledaj u kojoj ulici stoji auto.`,edgeT:"Na granici, proveri znakove",edgeP:z=>`Na ivici podzone ${z} si, a ulica pored nije na spisku tvojih zona. Besplatno samo u ulicama sa spiska.`,note:v=>`Samo zone sa spiska Parking servisa, nezvanično. Znakovi i oznake na ulici imaju prednost. Verzija ${v}`,
   me:"Gde sam",colors:{purple:"ljubičasta",red:"crvena",white:"bela",yellow:"žuta",green:"zelena",blue:"plava"}},
  cyr:{m:"м",km:"км",toZone:d=>`До твоје зоне ~${d}.`,inZone:z=>`У подзони ${z} си, твоја карта овде важи.`,otherIn:z=>`Ово је подзона ${z}, твоја карта овде не важи.`,h1:"Где важи твоја повлашћена карта",lede:"Упиши адресу на коју је издата карта. Сајт ће наћи твоју подзону и на мапи показати све зоне где можеш бесплатно да паркираш.",
-  street:"Улица",num:"Број",ph:"нпр. Кнеза Милоша",phn:"10",found:"Твоја подзона",also:"Карта важи и у",only:"Само у својој подзони",go:"Отвори мапу",
+  street:"Улица",num:"Број",ph:"нпр. Кнеза Милоша",phn:"",found:"Твоја подзона",also:"Карта важи и у",only:"Само у својој подзони",go:"Отвори мапу",
   pick:"По списку ова адреса спада у више подзона. Изабери ону која пише на твојој карти:",
-  noNum:n=>`Броја ${n} нема на списку зона`,noNumP:"Провери број или изабери подзону са своје карте испод.",
+  noNum:n=>`Броја ${n} нема на списку зона`,noNumP:"Провери број: треба да буде као у адреси на карти. Ако куће нема на списку, није у зони наплате.",
   enterNum:"Упиши кућни број",enterNumP:"Улица пролази кроз више подзона.",
-  notFound:"Нема такве улице на списку",notFoundP:"Провери како је написано или изабери подзону испод.",
+  notFound:"Нема такве улице на списку",notFoundP:"Провери како је написано. Може латиницом или ћирилицом.",
   small:"Незванични сајт по подацима ЈКП „Паркинг сервис“. Важе знаци и ознаке на улици.",
-  change:"Адреса",close:"← На мапу",here:"Овде си",home:"Твоја адреса",move:"Промени адресу",homeBtn:"Моја адреса",homeSub:(a,z)=>`${a}, твоја подзона ${z}. Унутар обојених зона паркираш бесплатно.`,edge:"Кућа је на граници подзоне, на овој улици важе знакови.",point:"Тачка на мапи",backMe:"Моја локација",
+  change:"Адреса",close:"← На мапу",here:"Овде си",home:"Твоја адреса",zoneT:z=>`Твоја подзона ${z}`,zoneP:"У обојеним зонама можеш бесплатно да паркираш. Притисни „Где сам“ или било које место на мапи да га провериш.",move:"Промени адресу",homeBtn:"Моја адреса",homeSub:(a,z)=>`${a}, твоја подзона ${z}. Унутар обојених зона паркираш бесплатно.`,edge:"Кућа је на граници подзоне, на овој улици важе знакови.",point:"Тачка на мапи",backMe:"Моја локација",
   can:"Бесплатно можеш",cannot:"Не можеш бесплатно",none:"Нема наплатне зоне",
   onStreet:(s,z)=>`${s}, подзона ${z}`,otherZone:(s,z)=>`${s}: подзона ${z}, твоја карта овде не важи`,
   noneP:"По списку Паркинг сервиса овде није наплатна зона, обично се паркира бесплатно. Провери знаке.",
@@ -200,13 +200,13 @@ const T = {
   legendOn:"може",legendOff:"не може",unclear:"Није јасно, провери улицу",between:(a,za,b,zb)=>`Између улица ${a} (подзона ${za}, може) и ${b} (подзона ${zb}, не може). Погледај у којој улици стоји ауто.`,edgeT:"На граници, провери знакове",edgeP:z=>`На ивици подзоне ${z} си, а улица поред није на списку твојих зона. Бесплатно само у улицама са списка.`,note:v=>`Само зоне са списка Паркинг сервиса, незванично. Знаци и ознаке на улици имају предност. Верзија ${v}`,
   me:"Где сам",colors:{purple:"љубичаста",red:"црвена",white:"бела",yellow:"жута",green:"зелена",blue:"плава"}},
  en:{m:"m",km:"km",toZone:d=>`Your zone is ~${d} away.`,inZone:z=>`You are in subzone ${z}; your permit works here.`,otherIn:z=>`This is subzone ${z}; your permit does not work here.`,h1:"Where your resident permit works",lede:"Enter the address your permit was issued for. The site finds your subzone and shows every zone on the map where you can park for free.",
-  street:"Street",num:"No.",ph:"e.g. Kneza Miloša",phn:"10",found:"Your subzone",also:"The permit also works in",only:"Only in your own subzone",go:"Open the map",
+  street:"Street",num:"No.",ph:"e.g. Kneza Miloša",phn:"",found:"Your subzone",also:"The permit also works in",only:"Only in your own subzone",go:"Open the map",
   pick:"On the list this address falls into more than one subzone. Pick the one printed on your permit:",
-  noNum:n=>`No. ${n} isn't on the zone list`,noNumP:"Check the number, or pick your permit's subzone below.",
+  noNum:n=>`No. ${n} isn't on the zone list`,noNumP:"Check the number: it should match the address on your permit. A house not on the list is outside the paid zones.",
   enterNum:"Enter the house number",enterNumP:"This street runs through several subzones.",
-  notFound:"That street isn't on the list",notFoundP:"Check the spelling, or pick your subzone below.",
+  notFound:"That street isn't on the list",notFoundP:"Check the spelling. Latin or Cyrillic both work, with or without č, ć, š.",
   small:"Unofficial site based on JKP Parking servis data. Street signs and markings always take priority.",
-  change:"Address",close:"← Back to map",here:"You are here",home:"Your address",move:"Change address",homeBtn:"My address",homeSub:(a,z)=>`${a}, your subzone ${z}. You can park free inside the coloured zones.`,edge:"The house is on the subzone border; check the signs on this street.",point:"Point on the map",backMe:"My location",
+  change:"Address",close:"← Back to map",here:"You are here",home:"Your address",zoneT:z=>`Your subzone ${z}`,zoneP:"You can park free inside the coloured zones. Tap “My location” or any spot on the map to check it.",move:"Change address",homeBtn:"My address",homeSub:(a,z)=>`${a}, your subzone ${z}. You can park free inside the coloured zones.`,edge:"The house is on the subzone border; check the signs on this street.",point:"Point on the map",backMe:"My location",
   can:"Free for you",cannot:"Not free for you",none:"No paid zone",
   onStreet:(s,z)=>`${s}, subzone ${z}`,otherZone:(s,z)=>`${s}: subzone ${z}, your permit doesn't work here`,
   noneP:"On the Parking servis list this isn't a paid zone, so parking is usually free. Check the signs.",
@@ -446,7 +446,7 @@ function topBar(){
 const CL = {"а":"a","б":"b","в":"v","г":"g","д":"d","ђ":"đ","е":"e","ж":"ž","з":"z","и":"i","ј":"j","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"h","ц":"c","ч":"č","ш":"š"};
 const hnKey = v => String(v || "").toLowerCase().replace(/\s+/g, "").replace(/[а-яђјљњћџ]/g, c => CL[c] || c);
 function homeLL(){
-  if (!permit || !permit.street) return null;
+  if (!permit || !permit.street || !String(permit.num || "").trim()) return null;
   const raw = (GEO.addr || {})[permit.street];
   const want = hnKey(permit.num), wn = parseInt(want, 10);
   if (raw){
@@ -504,8 +504,10 @@ map.on("click", e => {
 $("back").onclick = () => { mode = "loc"; if (tapMarker){ map.removeLayer(tapMarker); tapMarker = null; } $("back").hidden = true; $("homeBtn").hidden = !home; if (meLL){ setMe(meLL[0], meLL[1], meAcc); map.panTo(meLL); } };
 let watching = false;
 function locate(user){
+  if (user){ mode = "loc"; autoHome = false; if (tapMarker){ map.removeLayer(tapMarker); tapMarker = null; } $("back").hidden = true; $("homeBtn").hidden = !home; }
   if (!navigator.geolocation){ if (mode === "loc" || user) show({title: t().tap, sub: t().tapP}); return; }
-  if (!meLL && mode === "loc") show({title: t().locating, sub: t().locatingP});
+  if (meLL && user){ map.setView(meLL, Math.max(map.getZoom(), 16)); show(check(meLL[0], meLL[1], meAcc), t().here); }
+  else if (!meLL && mode === "loc") show({title: t().locating, sub: t().locatingP});
   const ok = p => { if (user) mode = "loc"; setMe(p.coords.latitude, p.coords.longitude, p.coords.accuracy); if (user){ map.setView(meLL, Math.max(map.getZoom(), 16)); show(check(meLL[0], meLL[1], meAcc), t().here); $("back").hidden = true; } };
   const bad = err => { if (meLL || mode !== "loc") return; show(err && err.code === 1 ? {title: t().denied, sub: t().deniedP} : {title: t().tap, sub: t().tapP}); };
   try {
@@ -569,7 +571,7 @@ function onType(){
   if (v.trim().length > 2 && !items.length) found.innerHTML = `<div class="msg"><h2>${esc(t().notFound)}</h2><p>${esc(t().notFoundP)}</p></div>`;
 }
 ["input","keyup","compositionend","change","paste","cut"].forEach(ev => street.addEventListener(ev, () => setTimeout(onType, 0)));
-street.addEventListener("focus", () => { clearInterval(poll); poll = setInterval(onType, 250); });
+street.addEventListener("focus", () => { clearInterval(poll); poll = setInterval(onType, 250); if (current && street.value === sname(current)) setTimeout(() => street.select(), 0); });
 street.addEventListener("blur", () => clearInterval(poll));
 street.addEventListener("keydown", e => {
   if (e.key === "ArrowDown"){ e.preventDefault(); setActive(active+1); }
@@ -601,7 +603,7 @@ function start(){
   if (tapMarker){ map.removeLayer(tapMarker); tapMarker = null; }
   if (meLL){ mode = "loc"; map.setView(meLL, 16); show(check(meLL[0], meLL[1], meAcc), t().here); $("homeBtn").hidden = !home; $("back").hidden = true; }
   else if (home) showHome(true);
-  else { mode = "loc"; fitOwn(); show({title: t().tap, sub: t().tapP}); }
+  else { mode = "loc"; fitOwn(); show({title: t().zoneT(zcode(permit.zone)), sub: t().zoneP}); }
   locate(false);
 }
 applyLang();
