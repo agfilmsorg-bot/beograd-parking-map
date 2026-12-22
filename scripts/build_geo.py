@@ -276,6 +276,11 @@ def main():
             out.append([[round(a, 6), round(b, 6)] for a, b in (ll(x, y) for x, y in p.exterior.coords)])
         return out
     outlines = {z: outline(z) for z in sorted({s["z"] for s in segs})}
+    # outlines traced from the official PDF maps (scripts/pdf_outlines.py) replace the street hulls
+    pp = ROOT / "data" / "pdf_outlines.json"
+    if pp.exists():
+        for z, rec in json.loads(pp.read_text(encoding="utf-8")).items():
+            outlines[z] = rec["rings"]
     # hand-checked outlines win where we have them (1.2 and B.1)
     hp = ROOT / "data" / "hand" / "outlines.geojson"
     if hp.exists():
