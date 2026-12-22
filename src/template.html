@@ -32,7 +32,7 @@ button,input,select{font:inherit;color:inherit}
 .tag.btn{cursor:pointer;font-weight:500}
 .tag.own{box-shadow:0 1px 2px rgba(23,36,51,.12),0 0 0 2px var(--ink)}
 .sw{flex:none;width:12px;height:12px;border-radius:4px}
-.ln{display:inline-block;flex:none;width:18px;border-top:3px dotted var(--off)}
+.ln{display:inline-block;flex:none;width:20px;height:0;border-top:3px dashed}
 .lo{display:inline-block;flex:none;width:18px;border-top:4px solid}
 #tools{position:fixed;right:12px;bottom:var(--tools-bottom,200px);display:grid;gap:10px;z-index:700}
 .fab{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(23,36,51,.18),0 0 0 1px var(--line);cursor:pointer}
@@ -402,9 +402,23 @@ function drawZones(){
     [...V].reverse().forEach(z => (O[z] || []).forEach(p => L.polygon(p, {renderer: r, stroke: false, fillColor: zcol(z), fillOpacity: .16, interactive: false}).addTo(zoneLayer)));
     // border: zone colour only where the border street itself is listed in a zone the permit covers
     const toLL = p => [LAT0 + p[1] / ML, LON0 + p[0] / MO];
-    buildBorder().forEach(r => {
-      const pts = [toLL(r.pcs[0].a), ...r.pcs.map(pc => toLL(pc.b))];
-      L.polyline(pts, r.st ? {renderer: r_, color: zcol(r.st), weight: 5, opacity: .95, lineCap: "round", interactive: false} : {renderer: r_, color: "#7d8894", weight: 2.5, dashArray: "2 6", interactive: false}).addTo(zoneLayer);
+    // solid in the zone colour where you may park; dashed in the same colour where you may not.
+    // where two of your zones share a border, the dashes are drawn once, in the first zone's colour
+    const drawn = [];
+    const onDrawn = (pc) => drawn.some(q => distSeg(pc.m[0], pc.m[1], q.a, q.b) < 7);
+    buildBorder().slice().sort((a, b) => (b.st ? 1 : 0) - (a.st ? 1 : 0)).forEach(r => {
+      let run = [];
+      const flush = () => {
+        if (run.length){
+          const pts = [toLL(run[0].a), ...run.map(pc => toLL(pc.b))];
+          L.polyline(pts, r.st ? {renderer: r_, color: zcol(r.st), weight: 5, opacity: .95, lineCap: "round", interactive: false}
+                               : {renderer: r_, color: zcol(r.z), weight: 3.5, opacity: .95, dashArray: "4 9", lineCap: "butt", interactive: false}).addTo(zoneLayer);
+        }
+        run = [];
+      };
+      r.pcs.forEach(pc => { if (onDrawn(pc)) flush(); else run.push(pc); });
+      flush();
+      drawn.push(...r.pcs);
     });
   } catch (e) {}
 }
@@ -422,7 +436,7 @@ addEventListener("resize", placeTools);
 function topBar(){
   const V = validZones();
   $("top").innerHTML = V.map((z, i) => `<span class="tag${i === 0 ? " own" : ""}"><i class="sw" style="background:${zcol(z)}"></i>${esc(zcode(z))}</span>`).join("") +
-    `<span class="tag" style="font-weight:500"><i class="lo" style="border-color:${zcol(V[0])}"></i>${esc(t().legendOn)}<i class="ln" style="margin-left:6px"></i>${esc(t().legendOff)}</span><button class="tag btn" id="chg" type="button">${esc(t().change)}</button>`;
+    `<span class="tag" style="font-weight:500"><i class="lo" style="border-color:${zcol(V[0])}"></i>${esc(t().legendOn)}<i class="ln" style="margin-left:6px;border-color:${zcol(V[0])}"></i>${esc(t().legendOff)}</span><button class="tag btn" id="chg" type="button">${esc(t().change)}</button>`;
   $("chg").onclick = openSetup;
   $("me").setAttribute("aria-label", t().me); $("me").title = t().me;
   $("note").textContent = t().note(BUILD);

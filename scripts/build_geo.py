@@ -46,8 +46,31 @@ def fold(s):
     return s
 
 
+# streets the official list still calls by an older name; the new name is OpenStreetMap's, confirmed by its old_name tag
+RENAMED_RAW = {
+    ("Savska", False): "Bulevar kralja Aleksandra I Karađorđevića",
+    ("Bulevar Kr. A. I Karađorđevića", False): "Bulevar kralja Aleksandra I Karađorđevića",
+    ("Hvarska", False): "Miroslava Radojčića",
+    ("Riječka", False): "Kneginje Julije",
+    ("Stanka Vraza", False): "Milana Vukosa",
+    ("Igmanska", False): "Jovana Ćirilova",
+    ("Šibenička", False): "Majora Ive Fregla",
+    ("Cara Nikolaja Drugog", False): "Cara Nikolaja II",
+    ("Braće Krsmanovića", False): "Braće Krsmanović",
+    ("Štrosmajerova", True): "Kneza Pavla Karađorđevića",
+    ("Štrosmajerova", False): "Kneza Pavla Karađorđevića",
+    ("Petra Zrinjskog", True): "Princeze Olivere",
+    ("Petra Zrinjskog", False): "Princeze Olivere",
+}
+
+
 def loose(s):
     return fold(s).replace("dz", "d").replace("j", "")
+
+
+# single list rows whose houses now carry another street's name
+ENTRY_ALIAS = {"TADEUŠA KOŠĆUŠKA (26-42A)": "Pjarona de Mondezira"}
+RENAMED = {(fold(k), z): v for (k, z), v in RENAMED_RAW.items()}
 
 
 CYR_ORDER = "абвгдђежзијклљмнњопрстћуфхцчџш"
@@ -163,11 +186,16 @@ def main():
     for st in zones["streets"]:
         zemun = st["lat"].endswith("(Zemun)")
         base = re.sub(r"\s*\(.*\)$", "", st["lat"])
+        base = RENAMED.get((fold(base), zemun), base)
         names = by_fold.get(fold(base)) or by_loose.get(loose(base)) or by_tight.get(loose(base).replace(" ", "")) or []
         for e in st["entries"]:
             box = box_for(e["zone"], zemun)
             lines = []
-            for nm in names:
+            nms = names
+            if e["raw"] in ENTRY_ALIAS:
+                al = ENTRY_ALIAS[e["raw"]]
+                nms = by_fold.get(fold(al)) or by_loose.get(loose(al)) or []
+            for nm in nms:
                 rec = osm[nm]
                 for wid, refs in rec["ways"].items():
                     pts = [rec["nodes"][r] for r in refs if r in rec["nodes"]]
@@ -206,11 +234,21 @@ def main():
             pieces = parts
         elif e.get("ranges"):
             base = re.sub(r"\s*\(.*\)$", "", st["lat"])
+            base = RENAMED.get((fold(base), st["lat"].endswith("(Zemun)")), base)
+            base = ENTRY_ALIAS.get(e["raw"], base)
             pts = []
             for hn, la, lo in adr_fold.get(fold(base)) or adr_fold.get(loose(base).replace(" ", ""), []):
                 h = parse_hn(hn)
                 if h and any(o is e for o in owner(st, h)):
                     pts.append(Point(*xy(la, lo)))
+            approx = False
+            if not pts:
+                # OSM has no house points on that side: use the other side's numbers along the same stretch
+                for hn, la, lo in adr_fold.get(fold(base)) or adr_fold.get(loose(base).replace(" ", ""), []):
+                    h = parse_hn(hn)
+                    if h and any(r[0] - 1 <= h[0] <= (r[2] if r[2] is not None else r[0]) + 1 for r in e["ranges"]):
+                        pts.append(Point(*xy(la, lo)))
+                approx = bool(pts)
             # house numbers of the same street that belong to another entry (another zone)
             others = []
             for e2 in st["entries"]:
@@ -251,6 +289,8 @@ def main():
             if not pieces:
                 rep["missing"].append(e["raw"] + " (no matching house numbers in OSM)")
                 continue
+            if approx:
+                rep.setdefault("approx", []).append(e["raw"] + " (drawn by the other side's house numbers)")
         elif e.get("note", {}).get("blok"):
             # Novi Beograd: the street's stretch along the named block
             blk = blocks.get(fold(e["note"]["blok"]).replace(" ", ""))
@@ -366,6 +406,7 @@ def main():
     addr = {}
     for st in zones["streets"]:
         base = re.sub(r"\s*\(.*\)$", "", st["lat"])
+        base = RENAMED.get((fold(base), st["lat"].endswith("(Zemun)")), base)
         items = adr_fold.get(fold(base)) or adr_fold.get(loose(base).replace(" ", ""), [])
         seen = {}
         mz = [med[e["zone"]] for e in st["entries"] if e["zone"] in med]
