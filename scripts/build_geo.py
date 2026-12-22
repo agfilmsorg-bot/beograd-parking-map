@@ -136,6 +136,28 @@ def main():
         adr_fold.setdefault(fold(name), []).extend(items)
         adr_fold.setdefault(loose(name).replace(" ", ""), []).extend(items)
 
+    # every named street as a line, to find where other streets cross a listed one
+    from shapely.strtree import STRtree
+    ALL_N, ALL_L = [], []
+    for name, rec in osm.items():
+        for refs in rec["ways"].values():
+            pts = [xy(*rec["nodes"][r]) for r in refs if r in rec["nodes"]]
+            if len(pts) > 1:
+                ALL_N.append(name); ALL_L.append(LineString(pts))
+    ALL_T = STRtree(ALL_L)
+    def crossings(part, own):
+        out = []
+        for i in ALL_T.query(part.buffer(2)):
+            if ALL_N[int(i)] in own:
+                continue
+            x = part.intersection(ALL_L[int(i)].buffer(1.5))
+            if x.is_empty:
+                continue
+            for g in (x.geoms if hasattr(x, "geoms") else [x]):
+                if g.length < 40:  # a crossing, not a street running alongside
+                    out.append(part.project(g.centroid))
+        return sorted(out)
+
     # 1) collect candidate ways per entry
     cand = []  # (zone, street, entry, [LineString...])
     for st in zones["streets"]:
@@ -204,15 +226,25 @@ def main():
                 if not near:
                     continue
                 lo_, hi_ = min(near), max(near)
-                a = max(0.0, lo_ - 25); b = min(part.length, hi_ + 25)
-                if b - a < 30:
+                cr = crossings(part, set(names))
+                oq = [part.project(p) for p in others if part.distance(p) < 70]
+                up = [q for q in oq if q > hi_]; down = [q for q in oq if q < lo_]
+                # where the next subzone starts: at the crossing between the last house and the next one,
+                # or halfway between them when the list really splits mid-block (no crossing there)
+                if up:
+                    qn = min(up); c = [x for x in cr if hi_ - 8 <= x <= qn + 8]
+                    b = min(c, key=lambda x: abs(x - (hi_ + qn) / 2)) if c else (hi_ + qn) / 2
+                else:
+                    c = [x for x in cr if hi_ - 5 <= x <= hi_ + 45]
+                    b = min(part.length, c[0] if c else hi_ + 25)
+                if down:
+                    qn = max(down); c = [x for x in cr if qn - 8 <= x <= lo_ + 8]
+                    a = min(c, key=lambda x: abs(x - (lo_ + qn) / 2)) if c else (lo_ + qn) / 2
+                else:
+                    c = [x for x in cr if lo_ - 45 <= x <= lo_ + 5]
+                    a = max(0.0, c[-1] if c else lo_ - 25)
+                if b - a < 30 and not (up or down):
                     mid = (a + b) / 2; a = max(0.0, mid - 30); b = min(part.length, mid + 30)
-                # stop halfway to the neighbouring zone's first house, so two zones don't overlap
-                for q in (part.project(p) for p in others if part.distance(p) < 70):
-                    if q > hi_:
-                        b = min(b, (hi_ + q) / 2)
-                    elif q < lo_:
-                        a = max(a, (lo_ + q) / 2)
                 if b - a < 5:
                     continue
                 pieces.append(substring(part, a, b))
@@ -310,6 +342,15 @@ def main():
     # 3c) snap: cut the city into blocks along OSM streets and give each block to one subzone,
     #     so neighbouring subzones share one border along a street and never overlap
     outlines = snap_to_blocks(outlines, osm, segs, skip=BLOCK_ZONES | STRIP_ZONES)
+
+    # 3d) short streets the official map draws inside the zone to their very end (data/pdf_review.json)
+    rv = ROOT / "data" / "pdf_review.json"
+    if rv.exists():
+        for z, names in json.loads(rv.read_text(encoding="utf-8")).get("spurs", {}).items():
+            add = [LineString([xy(*c) for c in s["p"]]).buffer(9, cap_style=2) for s in segs if s["z"] == z and s["s"] in names]
+            if add and outlines.get(z):
+                base = unary_union([Polygon([xy(*c) for c in r]).buffer(0) for r in outlines[z]])
+                outlines[z] = rings_of(unary_union([base] + add))
 
     # 3b) a light area per zone for display
     areas = {}

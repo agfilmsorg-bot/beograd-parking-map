@@ -1,0 +1,6 @@
+{
+ "_about": "Places checked by hand against the official subzone maps (data/pdf). spurs: listed streets the map draws inside the zone to their end, beyond the main outline.",
+ "spurs": {
+  "B.1": ["Mihizova", "Miće Popovića"]
+ }
+}
