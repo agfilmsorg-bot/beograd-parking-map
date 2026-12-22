@@ -30,7 +30,7 @@ button,input,select{font:inherit;color:inherit}
 .leaflet-container{font:12px Onest,system-ui,sans-serif;background:var(--paper)}
 .leaflet-control-attribution{background:rgba(255,255,255,.7)!important;border-radius:8px 0 0 0;color:var(--mute)!important}
 .leaflet-control-attribution a{color:var(--mute)!important}
-#top{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:500;align-items:flex-start}
+#top{position:fixed;top:calc(env(safe-area-inset-top) + 12px + var(--iab,0px));left:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:500;align-items:flex-start}
 .tag{display:flex;align-items:center;gap:7px;padding:7px 11px 7px 9px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 1px 2px rgba(23,36,51,.12),0 0 0 1px var(--line);font-weight:700;font-size:14px;border:0}
 .tag.btn{cursor:pointer;font-weight:500}
 .tag.own{box-shadow:0 1px 2px rgba(23,36,51,.12),0 0 0 2px var(--ink)}
@@ -58,7 +58,7 @@ button,input,select{font:inherit;color:inherit}
 @keyframes halo{0%{opacity:.45;transform:scale(.6)}100%{opacity:0;transform:scale(1.8)}}
 @media(prefers-reduced-motion:reduce){.me-halo{animation:none;opacity:.25}#sheet{transition:none}}
 
-#setup{position:fixed;inset:0;z-index:900;background:rgba(238,240,242,.98);overflow:auto;padding:calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 24px)}
+#setup{position:fixed;inset:0;z-index:900;background:rgba(238,240,242,.98);overflow:auto;padding:calc(env(safe-area-inset-top) + 24px + var(--iab,0px)) 20px calc(env(safe-area-inset-bottom) + 24px)}
 #setup[hidden]{display:none}
 .card{max-width:520px;margin:0 auto}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -99,9 +99,18 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.05;letter-spacing:-.02em;margin:
 .msg p{margin:0;color:var(--mute);font-size:15px}
 .small{margin-top:24px;font-size:13px;color:var(--mute)}
 .close{border:0;background:none;color:var(--mute);font-weight:700;cursor:pointer;padding:8px 0;margin-bottom:8px}
+#iab{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:8px;right:8px;z-index:1000;background:#172433;color:#fff;border-radius:18px;padding:12px 40px 12px 14px;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(23,36,51,.3)}
+#iab[hidden]{display:none}
+#iab b{display:block;font-size:15px;margin-bottom:3px}
+#iab p{margin:0;color:rgba(255,255,255,.86)}
+#iab .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#iab .row a,#iab .row button{border:0;border-radius:999px;padding:8px 13px;font:inherit;font-weight:700;background:#fff;color:#172433;text-decoration:none;cursor:pointer}
+#iab .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+#iab input{width:100%;margin-top:8px;border:0;border-radius:10px;padding:8px 10px;font:inherit}
 </style>
 </head>
 <body>
+<div id="iab" role="status" hidden></div>
 <div id="map" role="application" aria-label="Map"></div>
 <div id="top"></div>
 <div id="tools">
@@ -151,7 +160,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 /*__SEARCH__*/
 
 const T = {
- ru:{m:"м",km:"км",toZone:d=>`До твоей зоны ~${d}.`,inZone:z=>`Ты в подзоне ${z}, твоя карта здесь действует.`,otherIn:z=>`Это подзона ${z}, твоя карта здесь не действует.`,h1:"Где действует твоя резидентская карта",lede:"Введи адрес, на который выдана карта. Сайт найдёт твою подзону и покажет на карте все зоны, где можно стоять бесплатно.",
+ ru:{iabT:"Открой сайт в обычном браузере",iabP:a=>`Сайт открыт внутри приложения${a ? " " + a : ""}. Здесь телефон не даёт сайту геопозицию, поэтому «Где я» не сработает. Можно просто нажать на место на карте.`,iabIos:"Чтобы заработало «Где я», открой ссылку в Safari: через меню этого окна или скопируй ссылку и вставь её в Safari. Адрес там нужно будет ввести ещё раз.",iabAnd:"Чтобы заработало «Где я», открой сайт в Chrome. Адрес там нужно будет ввести ещё раз.",iabChrome:"Открыть в Chrome",iabCopy:"Скопировать ссылку",iabCopied:"Ссылка скопирована",iabManual:"Скопируй ссылку вручную:",iabGeoT:"«Где я» здесь не работает",iabGeoP:"Внутри приложения телефон не даёт сайту геопозицию. Открой сайт в обычном браузере или нажми на место на карте.",iabClose:"Закрыть",m:"м",km:"км",toZone:d=>`До твоей зоны ~${d}.`,inZone:z=>`Ты в подзоне ${z}, твоя карта здесь действует.`,otherIn:z=>`Это подзона ${z}, твоя карта здесь не действует.`,h1:"Где действует твоя резидентская карта",lede:"Введи адрес, на который выдана карта. Сайт найдёт твою подзону и покажет на карте все зоны, где можно стоять бесплатно.",
   street:"Улица",num:"Дом",ph:"например, Кнеза Милоша",phn:"",found:"Твоя подзона",also:"Карта действует ещё в",only:"Только в своей подзоне",go:"Открыть карту",
   pick:"По списку этот адрес попадает в несколько подзон. Выбери ту, что указана в твоей карте:",
   noNum:n=>`Дома ${n} нет в списке зон`,noNumP:"Проверь номер: он должен быть как в адресе на карте. Если дома нет в списке, он не в платной зоне.",
@@ -168,7 +177,7 @@ const T = {
   noGeo:z=>`Подзону ${z} на карте пока не нарисовал: в списке там блоки, а не улицы.`,
   legendOn:"можно",legendOff:"нельзя",unclear:"Непонятно, проверь улицу",between:(a,za,b,zb)=>`Ты между улицами ${a} (подзона ${za}, можно) и ${b} (подзона ${zb}, нельзя). Посмотри, на какой улице стоит машина.`,edgeT:"У границы, проверь знаки",edgeP:z=>`Ты у края подзоны ${z}, а улица рядом не в списке твоих зон. Бесплатно только на улицах из списка.`,note:v=>`Только зоны по списку Паркинг сервиса, неофициально. Знаки, часы и запреты на месте важнее. Версия ${v}`,
   me:"Где я",colors:{purple:"фиолетовая",red:"красная",white:"белая",yellow:"жёлтая",green:"зелёная",blue:"синяя"}},
- lat:{m:"m",km:"km",toZone:d=>`Do tvoje zone ~${d}.`,inZone:z=>`U podzoni ${z} si, tvoja karta ovde važi.`,otherIn:z=>`Ovo je podzona ${z}, tvoja karta ovde ne važi.`,h1:"Gde važi tvoja povlašćena karta",lede:"Upiši adresu na koju je izdata karta. Sajt će naći tvoju podzonu i na mapi pokazati sve zone gde možeš besplatno da parkiraš.",
+ lat:{iabT:"Otvori sajt u običnom pregledaču",iabP:a=>`Sajt je otvoren unutar aplikacije${a ? " " + a : ""}. Ovde telefon ne daje sajtu lokaciju, pa „Gde sam“ neće raditi. Možeš da dodirneš mesto na mapi.`,iabIos:"Da bi „Gde sam“ radilo, otvori link u Safariju: preko menija ovog prozora, ili kopiraj link i nalepi ga u Safari. Adresu ćeš tamo uneti ponovo.",iabAnd:"Da bi „Gde sam“ radilo, otvori sajt u Chrome-u. Adresu ćeš tamo uneti ponovo.",iabChrome:"Otvori u Chrome-u",iabCopy:"Kopiraj link",iabCopied:"Link je kopiran",iabManual:"Kopiraj link ručno:",iabGeoT:"„Gde sam“ ovde ne radi",iabGeoP:"Unutar aplikacije telefon ne daje sajtu lokaciju. Otvori sajt u običnom pregledaču ili dodirni mesto na mapi.",iabClose:"Zatvori",m:"m",km:"km",toZone:d=>`Do tvoje zone ~${d}.`,inZone:z=>`U podzoni ${z} si, tvoja karta ovde važi.`,otherIn:z=>`Ovo je podzona ${z}, tvoja karta ovde ne važi.`,h1:"Gde važi tvoja povlašćena karta",lede:"Upiši adresu na koju je izdata karta. Sajt će naći tvoju podzonu i na mapi pokazati sve zone gde možeš besplatno da parkiraš.",
   street:"Ulica",num:"Broj",ph:"npr. Kneza Miloša",phn:"",found:"Tvoja podzona",also:"Karta važi i u",only:"Samo u svojoj podzoni",go:"Otvori mapu",
   pick:"Po spisku ova adresa spada u više podzona. Izaberi onu koja piše na tvojoj karti:",
   noNum:n=>`Broja ${n} nema na spisku zona`,noNumP:"Proveri broj: treba da bude kao u adresi na karti. Ako kuće nema na spisku, nije u zoni naplate.",
@@ -185,7 +194,7 @@ const T = {
   noGeo:z=>`Podzona ${z} još nije nacrtana: na spisku su blokovi, ne ulice.`,
   legendOn:"može",legendOff:"ne može",unclear:"Nije jasno, proveri ulicu",between:(a,za,b,zb)=>`Između ulica ${a} (podzona ${za}, može) i ${b} (podzona ${zb}, ne može). Pogledaj u kojoj ulici stoji auto.`,edgeT:"Na granici, proveri znakove",edgeP:z=>`Na ivici podzone ${z} si, a ulica pored nije na spisku tvojih zona. Besplatno samo u ulicama sa spiska.`,note:v=>`Samo zone sa spiska Parking servisa, nezvanično. Znakovi i oznake na ulici imaju prednost. Verzija ${v}`,
   me:"Gde sam",colors:{purple:"ljubičasta",red:"crvena",white:"bela",yellow:"žuta",green:"zelena",blue:"plava"}},
- cyr:{m:"м",km:"км",toZone:d=>`До твоје зоне ~${d}.`,inZone:z=>`У подзони ${z} си, твоја карта овде важи.`,otherIn:z=>`Ово је подзона ${z}, твоја карта овде не важи.`,h1:"Где важи твоја повлашћена карта",lede:"Упиши адресу на коју је издата карта. Сајт ће наћи твоју подзону и на мапи показати све зоне где можеш бесплатно да паркираш.",
+ cyr:{iabT:"Отвори сајт у обичном прегледачу",iabP:a=>`Сајт је отворен унутар апликације${a ? " " + a : ""}. Овде телефон не даје сајту локацију, па „Где сам“ неће радити. Можеш да додирнеш место на мапи.`,iabIos:"Да би „Где сам“ радило, отвори линк у Сафарију: преко менија овог прозора, или копирај линк и налепи га у Сафари. Адресу ћеш тамо унети поново.",iabAnd:"Да би „Где сам“ радило, отвори сајт у Chrome-у. Адресу ћеш тамо унети поново.",iabChrome:"Отвори у Chrome-у",iabCopy:"Копирај линк",iabCopied:"Линк је копиран",iabManual:"Копирај линк ручно:",iabGeoT:"„Где сам“ овде не ради",iabGeoP:"Унутар апликације телефон не даје сајту локацију. Отвори сајт у обичном прегледачу или додирни место на мапи.",iabClose:"Затвори",m:"м",km:"км",toZone:d=>`До твоје зоне ~${d}.`,inZone:z=>`У подзони ${z} си, твоја карта овде важи.`,otherIn:z=>`Ово је подзона ${z}, твоја карта овде не важи.`,h1:"Где важи твоја повлашћена карта",lede:"Упиши адресу на коју је издата карта. Сајт ће наћи твоју подзону и на мапи показати све зоне где можеш бесплатно да паркираш.",
   street:"Улица",num:"Број",ph:"нпр. Кнеза Милоша",phn:"",found:"Твоја подзона",also:"Карта важи и у",only:"Само у својој подзони",go:"Отвори мапу",
   pick:"По списку ова адреса спада у више подзона. Изабери ону која пише на твојој карти:",
   noNum:n=>`Броја ${n} нема на списку зона`,noNumP:"Провери број: треба да буде као у адреси на карти. Ако куће нема на списку, није у зони наплате.",
@@ -202,7 +211,7 @@ const T = {
   noGeo:z=>`Подзона ${z} још није нацртана: на списку су блокови, не улице.`,
   legendOn:"може",legendOff:"не може",unclear:"Није јасно, провери улицу",between:(a,za,b,zb)=>`Између улица ${a} (подзона ${za}, може) и ${b} (подзона ${zb}, не може). Погледај у којој улици стоји ауто.`,edgeT:"На граници, провери знакове",edgeP:z=>`На ивици подзоне ${z} си, а улица поред није на списку твојих зона. Бесплатно само у улицама са списка.`,note:v=>`Само зоне са списка Паркинг сервиса, незванично. Знаци и ознаке на улици имају предност. Верзија ${v}`,
   me:"Где сам",colors:{purple:"љубичаста",red:"црвена",white:"бела",yellow:"жута",green:"зелена",blue:"плава"}},
- en:{m:"m",km:"km",toZone:d=>`Your zone is ~${d} away.`,inZone:z=>`You are in subzone ${z}; your permit works here.`,otherIn:z=>`This is subzone ${z}; your permit does not work here.`,h1:"Where your resident permit works",lede:"Enter the address your permit was issued for. The site finds your subzone and shows every zone on the map where you can park for free.",
+ en:{iabT:"Open the site in your browser",iabP:a=>`You opened the site ${a ? "inside the " + a + " app" : "inside an app"}. The phone doesn't give the site your location here, so “My location” won't work. You can still tap a spot on the map.`,iabIos:"To use “My location”, open the link in Safari: from this window's menu, or copy the link and paste it into Safari. You'll need to enter your address again there.",iabAnd:"To use “My location”, open the site in Chrome. You'll need to enter your address again there.",iabChrome:"Open in Chrome",iabCopy:"Copy link",iabCopied:"Link copied",iabManual:"Copy the link by hand:",iabGeoT:"“My location” doesn't work here",iabGeoP:"Inside the app the phone doesn't give the site your location. Open the site in your browser, or tap a spot on the map.",iabClose:"Close",m:"m",km:"km",toZone:d=>`Your zone is ~${d} away.`,inZone:z=>`You are in subzone ${z}; your permit works here.`,otherIn:z=>`This is subzone ${z}; your permit does not work here.`,h1:"Where your resident permit works",lede:"Enter the address your permit was issued for. The site finds your subzone and shows every zone on the map where you can park for free.",
   street:"Street",num:"No.",ph:"e.g. Kneza Miloša",phn:"",found:"Your subzone",also:"The permit also works in",only:"Only in your own subzone",go:"Open the map",
   pick:"On the list this address falls into more than one subzone. Pick the one printed on your permit:",
   noNum:n=>`No. ${n} isn't on the zone list`,noNumP:"Check the number: it should match the address on your permit. A house not on the list is outside the paid zones.",
@@ -512,7 +521,11 @@ function locate(user){
   if (meLL && user){ map.setView(meLL, Math.max(map.getZoom(), 16)); show(check(meLL[0], meLL[1], meAcc), t().here); }
   else if (!meLL && mode === "loc") show({title: t().locating, sub: t().locatingP});
   const ok = p => { if (user) mode = "loc"; setMe(p.coords.latitude, p.coords.longitude, p.coords.accuracy); if (user){ map.setView(meLL, Math.max(map.getZoom(), 16)); show(check(meLL[0], meLL[1], meAcc), t().here); $("back").hidden = true; } };
-  const bad = err => { if (meLL || mode !== "loc") return; show(err && err.code === 1 ? {title: t().denied, sub: t().deniedP} : {title: t().tap, sub: t().tapP}); };
+  const bad = err => {
+    if (meLL || mode !== "loc") return;
+    if (IN_APP){ show({k: "warn", title: t().iabGeoT, sub: t().iabGeoP}); if (user) showIab(true); return; }
+    show(err && err.code === 1 ? {title: t().denied, sub: t().deniedP} : {title: t().tap, sub: t().tapP});
+  };
   try {
     navigator.geolocation.getCurrentPosition(ok, bad, {enableHighAccuracy: true, timeout: 12000, maximumAge: 15000});
     if (!watching){ watching = true; navigator.geolocation.watchPosition(p => setMe(p.coords.latitude, p.coords.longitude, p.coords.accuracy), () => {}, {enableHighAccuracy: true, maximumAge: 10000}); }
@@ -589,12 +602,44 @@ num.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(
 $("form").addEventListener("submit", e => e.preventDefault());
 
 /* ---------- language ---------- */
+/* ---------- opened inside an app (Threads, Instagram, Facebook...) ---------- */
+const UA = navigator.userAgent || "";
+const IAB_APP = /Barcelona/i.test(UA) ? "Threads" : /Instagram/i.test(UA) ? "Instagram" : /FBAN|FBAV|FB_IAB|FBIOS/i.test(UA) ? "Facebook"
+  : /Telegram/i.test(UA) ? "Telegram" : (/Android/i.test(UA) && /; wv\)/.test(UA)) ? "" : null;
+const STANDALONE = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+const IN_APP = IAB_APP !== null && !STANDALONE;
+const IS_ANDROID = /Android/i.test(UA);
+const SITE_URL = location.origin + "/";
+function iabSize(){ const el = $("iab"); document.documentElement.style.setProperty("--iab", el.hidden ? "0px" : (el.getBoundingClientRect().height + 8) + "px"); placeTools && placeTools(); }
+function showIab(force){
+  if (!IN_APP) return;
+  let off = false; try { off = localStorage.getItem("pz-iab-off") === "1"; } catch (e) {}
+  if (off && !force) return;
+  const L = t(), el = $("iab");
+  const chrome = "intent://" + location.host + "/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(SITE_URL) + ";end";
+  el.innerHTML = `<button class="x" type="button" aria-label="${esc(L.iabClose)}">×</button><b>${esc(L.iabT)}</b><p>${esc(L.iabP(IAB_APP))}</p><p style="margin-top:6px">${esc(IS_ANDROID ? L.iabAnd : L.iabIos)}</p>` +
+    `<div class="row">${IS_ANDROID ? `<a href="${esc(chrome)}">${esc(L.iabChrome)}</a>` : ""}<button type="button" class="cp">${esc(L.iabCopy)}</button></div>`;
+  el.hidden = false;
+  el.querySelector(".x").onclick = () => { el.hidden = true; try { localStorage.setItem("pz-iab-off", "1"); } catch (e) {} iabSize(); };
+  el.querySelector(".cp").onclick = async (ev) => {
+    const b = ev.currentTarget;
+    try { await navigator.clipboard.writeText(SITE_URL); b.textContent = L.iabCopied; }
+    catch (e) {
+      const box = document.createElement("div"); box.innerHTML = `<p style="margin-top:8px">${esc(L.iabManual)}</p><input readonly value="${esc(SITE_URL)}">`;
+      b.replaceWith(box); const inp = box.querySelector("input"); inp.focus(); inp.select();
+      try { if (document.execCommand("copy")) box.querySelector("p").textContent = L.iabCopied; } catch (e2) {}
+    }
+    iabSize();
+  };
+  iabSize();
+}
 function applyLang(){
   const L = t();
   document.documentElement.lang = {lat:"sr-Latn",cyr:"sr-Cyrl",ru:"ru",en:"en"}[lang];
   $("t-h1").textContent = L.h1; $("t-lede").textContent = L.lede; $("t-street").textContent = L.street; $("t-num").textContent = L.num;
   street.placeholder = L.ph; num.placeholder = L.phn; $("t-small").textContent = L.small; $("closeSetup").textContent = L.close;
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  if (!$("iab").hidden) showIab(true);
   if (current){ street.value = sname(current); seen = street.value; }
   if (choice) choose(choice);
   if (permit){ topBar(); $("homeBtn").textContent = L.homeBtn; $("moveBtn").textContent = L.move; if (meLL && mode === "loc") show(check(meLL[0], meLL[1], meAcc), L.here); else if (mode === "home") showHome(); }
@@ -610,6 +655,7 @@ function start(){
   locate(false);
 }
 applyLang();
+showIab(false);
 if (permit) start(); else { topBar && 0; openSetup(); }
 function shortRuns(){
   const V = new Set(validZones()), out = [];
