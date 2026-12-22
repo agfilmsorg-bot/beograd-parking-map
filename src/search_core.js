@@ -79,3 +79,10 @@ function inRange(r, h){
   return lo && hi;
 }
 const matches = (e, h) => !!(e.all || (e.ranges || []).some(r => inRange(r, h)));
+// "2-18" and "18A-22" both hold 18a; the entry that names 18A wins
+const exact = (e, h) => (e.ranges || []).some(r => (r[0] === h.n && r[1] > 0 && h.l >= r[1]) || (r[2] === h.n && r[3] > 0 && h.l <= r[3]));
+function matchEntries(entries, h){
+  const m = entries.filter(e => matches(e, h));
+  const x = m.filter(e => exact(e, h));
+  return x.length ? x : m;
+}

@@ -71,6 +71,18 @@ def parse_hn(s):
     return int(m.group(1)), li
 
 
+def exact(e, h):
+    n, l = h
+    return any((r[0] == n and r[1] > 0 and l >= r[1]) or (r[2] is not None and r[2] == n and r[3] > 0 and l <= r[3]) for r in e.get("ranges") or [])
+
+
+def owner(st, h):
+    """Entries of a street that hold house h; an entry naming h with its letter wins."""
+    m = [e for e in st["entries"] if e.get("ranges") and any(in_range(r, h) for r in e["ranges"])]
+    x = [e for e in m if exact(e, h)]
+    return x or m
+
+
 def in_range(r, h):
     a, al, b, bl = r
     n, l = h
@@ -175,16 +187,34 @@ def main():
             pts = []
             for hn, la, lo in adr_fold.get(fold(base)) or adr_fold.get(loose(base).replace(" ", ""), []):
                 h = parse_hn(hn)
-                if h and any(in_range(r, h) for r in e["ranges"]):
+                if h and any(o is e for o in owner(st, h)):
                     pts.append(Point(*xy(la, lo)))
+            # house numbers of the same street that belong to another entry (another zone)
+            others = []
+            for e2 in st["entries"]:
+                if e2 is e or not e2.get("ranges") or e2["zone"] == e["zone"]:
+                    continue
+                for hn, la, lo in adr_fold.get(fold(base)) or adr_fold.get(loose(base).replace(" ", ""), []):
+                    h = parse_hn(hn)
+                    if h and not any(o is e for o in owner(st, h)) and any(o is e2 for o in owner(st, h)):
+                        others.append(Point(*xy(la, lo)))
             pieces = []
             for part in parts:
                 near = [part.project(p) for p in pts if part.distance(p) < 70]
                 if not near:
                     continue
-                a = max(0.0, min(near) - 25); b = min(part.length, max(near) + 25)
+                lo_, hi_ = min(near), max(near)
+                a = max(0.0, lo_ - 25); b = min(part.length, hi_ + 25)
                 if b - a < 30:
                     mid = (a + b) / 2; a = max(0.0, mid - 30); b = min(part.length, mid + 30)
+                # stop halfway to the neighbouring zone's first house, so two zones don't overlap
+                for q in (part.project(p) for p in others if part.distance(p) < 70):
+                    if q > hi_:
+                        b = min(b, (hi_ + q) / 2)
+                    elif q < lo_:
+                        a = max(a, (lo_ + q) / 2)
+                if b - a < 5:
+                    continue
                 pieces.append(substring(part, a, b))
             if not pieces:
                 rep["missing"].append(e["raw"] + " (no matching house numbers in OSM)")
@@ -242,8 +272,25 @@ def main():
         polys = list(area.geoms) if area.geom_type == "MultiPolygon" else [area]
         areas[z] = [[ring(p.exterior)] + [ring(h) for h in p.interiors if h.length > 300] for p in polys if p.area > 2000]
 
+    # house points of listed streets, to put a pin on the entered address
+    addr = {}
+    for st in zones["streets"]:
+        base = re.sub(r"\s*\(.*\)$", "", st["lat"])
+        items = adr_fold.get(fold(base)) or adr_fold.get(loose(base).replace(" ", ""), [])
+        seen = {}
+        mz = [med[e["zone"]] for e in st["entries"] if e["zone"] in med]
+        for hn, la, lo in items:
+            if mz and min(Point(m).distance(Point(*xy(la, lo))) for m in mz) > 2600:
+                continue
+            k = hn.strip().lower()
+            if k not in seen and "," not in k and "|" not in k:
+                # 4 decimals (~10 m), as offsets from 44.7 / 20.3
+                seen[k] = f"{k},{round((la - 44.7) * 1e4)},{round((lo - 20.3) * 1e4)}"
+        if seen:
+            addr[st["lat"]] = "|".join(seen.values())
+
     out = {"note": "Street pieces per subzone, built from the Parking servis street list and OpenStreetMap (ODbL). Approximate.",
-           "segments": segs, "areas": areas,
+           "segments": segs, "areas": areas, "addr": addr,
            "coverage": {z: {"entries": r["entries"], "drawn": r["drawn"]} for z, r in report.items()}}
     (ROOT / "data" / "geo.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (ROOT / "data" / "geo_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
