@@ -293,7 +293,7 @@ try {
   const r = L.canvas({padding: .5});
   BASE.forEach(f => { const pts = []; for (let i = 0; i < f.length; i += 2) pts.push([f[i], f[i+1]]); L.polyline(pts, {renderer: r, color: "#c9cfd6", weight: 2, interactive: false}).addTo(baseLayer); });
 } catch (e) {}
-// base map: OpenFreeMap Positron (vector); plain OSM tiles if it can't load; our own street lines until either shows
+// base map: OpenFreeMap Liberty (vector); plain OSM tiles if it can't load; our own street lines until either shows
 let tileOk = false, raster = null;
 const markOk = () => { if (!tileOk){ tileOk = true; map.removeLayer(baseLayer); } };
 function useRaster(){
@@ -304,7 +304,7 @@ function useRaster(){
 try {
   if (!window.maplibregl || !L.maplibreGL) throw 0;
   const gl = L.maplibreGL({
-    style: "https://tiles.openfreemap.org/styles/positron",
+    style: "https://tiles.openfreemap.org/styles/liberty",
     attributionControl: {customAttribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>'}
   }).addTo(map);
   const m = gl.getMaplibreMap();
