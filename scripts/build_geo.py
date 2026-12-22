@@ -339,7 +339,7 @@ def main():
             addr[st["lat"]] = "|".join(seen.values())
 
     out = {"note": "Street pieces per subzone, built from the Parking servis street list and OpenStreetMap (ODbL). Approximate.",
-           "segments": segs, "outlines": outlines, "addr": addr,
+           "segments": segs, "outlines": outlines, "addr": addr, "strip": sorted(z for z in STRIP_ZONES if outlines.get(z)),
            "coverage": {z: {"entries": r["entries"], "drawn": r["drawn"]} for z, r in report.items()}}
     (ROOT / "data" / "geo.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (ROOT / "data" / "geo_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
