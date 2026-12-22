@@ -13,7 +13,7 @@ OSM data © OpenStreetMap contributors, ODbL.
 """
 import json, math, re, sys, unicodedata
 from pathlib import Path
-from shapely.geometry import LineString, MultiLineString, Point
+from shapely.geometry import LineString, MultiLineString, Point, Polygon
 from shapely.ops import linemerge, unary_union, substring
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -107,6 +107,12 @@ def main():
     zones = json.loads((ROOT / "data" / "zones.json").read_text(encoding="utf-8"))
     osm = json.loads((ROOT / "data" / "osm" / "streets.json").read_text(encoding="utf-8"))
     adr = json.loads((ROOT / "data" / "osm" / "addresses.json").read_text(encoding="utf-8"))
+    bp = ROOT / "data" / "osm" / "blocks.json"
+    blocks = {}
+    if bp.exists():
+        for nm, pts in json.loads(bp.read_text(encoding="utf-8")).items():
+            key = fold(nm).replace("blok", "").replace(" ", "")
+            blocks[key] = Polygon([xy(*p) for p in pts]).buffer(0)
 
     by_fold, by_loose, by_tight = {}, {}, {}
     for name in osm:
@@ -183,8 +189,24 @@ def main():
             if not pieces:
                 rep["missing"].append(e["raw"] + " (no matching house numbers in OSM)")
                 continue
+        elif e.get("note", {}).get("blok"):
+            # Novi Beograd: the street's stretch along the named block
+            blk = blocks.get(fold(e["note"]["blok"]).replace(" ", ""))
+            if blk is None:
+                rep["missing"].append(e["raw"] + " (block not in OSM)")
+                continue
+            zone_poly = blk.buffer(45)
+            pieces = []
+            for part in parts:
+                c = part.intersection(zone_poly)
+                for g in (c.geoms if hasattr(c, "geoms") else [c]):
+                    if g.geom_type == "LineString" and g.length >= 30:
+                        pieces.append(g)
+            if not pieces:
+                rep["missing"].append(e["raw"] + " (street not next to the block)")
+                continue
         else:
-            rep["missing"].append(e["raw"] + " (by block, not drawn)")
+            rep["missing"].append(e["raw"] + " (not drawn)")
             continue
         rep["drawn"] += 1
         for p in pieces:

@@ -5,7 +5,7 @@
   "missing": [
    "BRAĆE KRSMANOVIĆA (no street in OSM)",
    "KARNEDŽIJEVA (no street in OSM)",
-   "KOSOVSKA (BB) (by block, not drawn)",
+   "KOSOVSKA (BB) (not drawn)",
    "MOSTARSKA (no street in OSM)",
    "SAVSKI TRG (2) (no matching house numbers in OSM)",
    "ZVORNIČKA (1-3) (no matching house numbers in OSM)"
@@ -40,29 +40,8 @@
  },
  "3.14": {
   "entries": 20,
-  "drawn": 0,
-  "missing": [
-   "ALEKSANDRA TIJANIĆA(blok 30) (by block, not drawn)",
-   "ANTIFAŠISTIČKE BORBE (blok 21) (by block, not drawn)",
-   "ANTIFAŠISTIČKE BORBE (blok 22) (by block, not drawn)",
-   "ANTIFAŠISTIČKE BORBE (blok 25) (by block, not drawn)",
-   "BULEVAR ARSENIJA ČARNOJEVIĆA (blok 22) (by block, not drawn)",
-   "BULEVAR ARSENIJA ČARNOJEVIĆA(blok 25) (by block, not drawn)",
-   "BULEVAR ARSENIJA ČARNOJEVIĆA(blok 29) (by block, not drawn)",
-   "BULEVAR MIHAJLA PUPINA (Blok 12) (by block, not drawn)",
-   "BULEVAR MIHAJLA PUPINA (blok 21) (by block, not drawn)",
-   "BULEVAR MIHAJLA PUPINA (blok 30) (by block, not drawn)",
-   "BULEVAR UMETNOSTI(blok 29) (by block, not drawn)",
-   "BULEVAR UMETNOSTI(blok 30) (by block, not drawn)",
-   "BULEVAR ZORANA ĐINĐIĆA (blok 21) (by block, not drawn)",
-   "BULEVAR ZORANA ĐINĐIĆA (blok 22) (by block, not drawn)",
-   "BULEVAR ZORANA ĐINĐIĆA (blok 29) (by block, not drawn)",
-   "BULEVAR ZORANA ĐINĐIĆA (blok 30) (by block, not drawn)",
-   "MILENTIJA POPOVIĆA (blok 21) (by block, not drawn)",
-   "MILENTIJA POPOVIĆA (blok 22) (by block, not drawn)",
-   "ŠPANSKIH BORACA(blok 29) (by block, not drawn)",
-   "ŠPANSKIH BORACA(blok 30) (by block, not drawn)"
-  ]
+  "drawn": 20,
+  "missing": []
  },
  "2.2": {
   "entries": 34,
@@ -95,30 +74,14 @@
  },
  "3.15": {
   "entries": 15,
-  "drawn": 0,
-  "missing": [
-   "ANTIFAŠISTIČKE BORBE (blok 23) (by block, not drawn)",
-   "BULEVAR ARSENIJA ČARNOJEVIĆA (blok 19a) (by block, not drawn)",
-   "BULEVAR ARSENIJA ČARNOJEVIĆA (blok 23) (by block, not drawn)",
-   "BULEVAR ARSENIJA ČARNOJEVIĆA (blok 24) (by block, not drawn)",
-   "BULEVAR ARSENIJA ČARNOJEVIĆA(blok 28) (by block, not drawn)",
-   "BULEVAR UMETNOSTI(blok 28) (by block, not drawn)",
-   "MILENTIJA POPOVIĆA (blok 19a) (by block, not drawn)",
-   "MILENTIJA POPOVIĆA (blok 23) (by block, not drawn)",
-   "MILUTINA MILANKOVIĆA (blok 23) (by block, not drawn)",
-   "MILUTINA MILANKOVIĆA (blok 24) (by block, not drawn)",
-   "MILUTINA MILANKOVIĆA (blok 43) (by block, not drawn)",
-   "MILUTINA MILANKOVIĆA(blok 28) (by block, not drawn)",
-   "VLADIMIRA POPOVIĆA (blok 19a) (by block, not drawn)",
-   "ŠPANSKIH BORACA (blok 24) (by block, not drawn)",
-   "ŠPANSKIH BORACA(blok 28) (by block, not drawn)"
-  ]
+  "drawn": 15,
+  "missing": []
  },
  "4.2": {
   "entries": 19,
   "drawn": 18,
   "missing": [
-   "BULEVAR ZORANA ĐINĐIĆA (BB) (by block, not drawn)"
+   "BULEVAR ZORANA ĐINĐIĆA (BB) (not drawn)"
   ]
  },
  "3.11": {
@@ -207,16 +170,8 @@
  },
  "3.17": {
   "entries": 7,
-  "drawn": 0,
-  "missing": [
-   "BULEVAR ARSENIJA ČARNOJEVIĆA (Blok 33) (by block, not drawn)",
-   "BULEVAR ARSENIJA ČARNOJEVIĆA (Blok 34) (by block, not drawn)",
-   "BULEVAR ZORANA ĐINĐIĆA (blok 34) (by block, not drawn)",
-   "BULEVAR ZORANA ĐINĐIĆA(blok 33) (by block, not drawn)",
-   "NARODNIH HEROJA (Blok 33) (by block, not drawn)",
-   "OMLADINSKIH BRIGADA (Blok 33) (by block, not drawn)",
-   "TOŠIN BUNAR (Blok 34) (by block, not drawn)"
-  ]
+  "drawn": 7,
+  "missing": []
  },
  "3.13": {
   "entries": 2,
