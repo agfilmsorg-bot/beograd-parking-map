@@ -291,7 +291,7 @@ def main():
     for z in STRIP_ZONES:
         lines = [LineString([xy(*c) for c in s["p"]]) for s in segs if s["z"] == z]
         if lines:
-            outlines[z] = rings_of(unary_union([l.buffer(16, cap_style=1) for l in lines]))
+            outlines[z] = rings_of(unary_union([l.buffer(8, cap_style=1) for l in lines]))
     # Belville (3.13): the block between its two listed streets
     lines = [LineString([xy(*c) for c in s["p"]]) for s in segs if s["z"] == "3.13"]
     if len(lines) >= 2:

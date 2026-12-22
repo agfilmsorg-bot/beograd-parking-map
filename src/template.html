@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
 :root{color-scheme:light;--ink:#172433;--mute:#5d6b7a;--line:rgba(23,36,51,.12);--blue:#2f6fde;--paper:#eef0f2;--off:#9aa5b1}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -22,7 +23,7 @@ body{font:16px/1.4 Onest,system-ui,-apple-system,sans-serif;color:var(--ink);bac
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #map{position:fixed;inset:0;background:var(--paper)}
-.leaflet-tile-pane{filter:saturate(.3) brightness(1.05) contrast(.92)}
+.leaflet-tile{filter:saturate(.3) brightness(1.05) contrast(.92)}
 .leaflet-container{font:12px Onest,system-ui,sans-serif;background:var(--paper)}
 .leaflet-control-attribution{background:rgba(255,255,255,.7)!important;border-radius:8px 0 0 0;color:var(--mute)!important}
 .leaflet-control-attribution a{color:var(--mute)!important}
@@ -132,6 +133,8 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.05;letter-spacing:-.02em;margin:
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
 <script>
 {
 const DATA = __DATA__;
@@ -284,14 +287,31 @@ function check(la, lo, acc){
 /* ---------- map ---------- */
 const map = L.map("map", {zoomControl: false, preferCanvas: true}).setView([44.814, 20.462], 15);
 map.setView([44.814, 20.462], 15);
-const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "© OpenStreetMap"}).addTo(map);
+map.attributionControl.setPrefix(false);
 const baseLayer = L.layerGroup().addTo(map);
 try {
   const r = L.canvas({padding: .5});
   BASE.forEach(f => { const pts = []; for (let i = 0; i < f.length; i += 2) pts.push([f[i], f[i+1]]); L.polyline(pts, {renderer: r, color: "#c9cfd6", weight: 2, interactive: false}).addTo(baseLayer); });
 } catch (e) {}
-let tileOk = false;
-tiles.on("tileload", () => { if (!tileOk){ tileOk = true; map.removeLayer(baseLayer); } });
+// base map: OpenFreeMap Positron (vector); plain OSM tiles if it can't load; our own street lines until either shows
+let tileOk = false, raster = null;
+const markOk = () => { if (!tileOk){ tileOk = true; map.removeLayer(baseLayer); } };
+function useRaster(){
+  if (raster || tileOk) return;
+  raster = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "© OpenStreetMap"}).addTo(map);
+  raster.on("tileload", markOk);
+}
+try {
+  if (!window.maplibregl || !L.maplibreGL) throw 0;
+  const gl = L.maplibreGL({
+    style: "https://tiles.openfreemap.org/styles/positron",
+    attributionControl: {customAttribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>'}
+  }).addTo(map);
+  const m = gl.getMaplibreMap();
+  m.on("load", markOk);
+  m.on("error", () => { if (!tileOk) useRaster(); });
+  setTimeout(() => { if (!tileOk) useRaster(); }, 8000);
+} catch (e) { useRaster(); }
 const zoneLayer = L.layerGroup().addTo(map);
 function drawZones(){
   zoneLayer.clearLayers();
