@@ -276,6 +276,26 @@ def main():
             out.append([[round(a, 6), round(b, 6)] for a, b in (ll(x, y) for x, y in p.exterior.coords)])
         return out
     outlines = {z: outline(z) for z in sorted({s["z"] for s in segs})}
+    def rings_of(geom):
+        polys = list(geom.geoms) if geom.geom_type == "MultiPolygon" else [geom]
+        return [[[round(a, 6), round(b, 6)] for a, b in (ll(x, y) for x, y in Polygon(pg.exterior).simplify(3).exterior.coords)] for pg in polys if pg.area > 300]
+    # Novi Beograd zones that the official maps draw as whole blocks
+    BLOCK_ZONES = {"3.14", "3.15", "3.17"}
+    for z in BLOCK_ZONES:
+        names = {fold(e["note"]["blok"]).replace(" ", "") for st in zones["streets"] for e in st["entries"] if e["zone"] == z and e.get("note", {}).get("blok")}
+        polys = [blocks[n] for n in names if n in blocks]
+        if polys:
+            outlines[z] = rings_of(unary_union([p.buffer(6) for p in polys]))
+    # zones the official maps draw as single streets: a band along those streets
+    STRIP_ZONES = {"3.12", "3.20", "3.0.7", "4.1", "4.2", "4.3", "4.5", "4.7", "2.0.31"}
+    for z in STRIP_ZONES:
+        lines = [LineString([xy(*c) for c in s["p"]]) for s in segs if s["z"] == z]
+        if lines:
+            outlines[z] = rings_of(unary_union([l.buffer(16, cap_style=1) for l in lines]))
+    # Belville (3.13): the block between its two listed streets
+    lines = [LineString([xy(*c) for c in s["p"]]) for s in segs if s["z"] == "3.13"]
+    if len(lines) >= 2:
+        outlines["3.13"] = rings_of(unary_union(lines).convex_hull)
     # outlines traced from the official PDF maps (scripts/pdf_outlines.py) replace the street hulls
     pp = ROOT / "data" / "pdf_outlines.json"
     if pp.exists():

@@ -56,6 +56,7 @@ def fit(path, init, span_m=600, span_s=0.25):
             p = best[1]
             for s in np.linspace(p[0] * (1 - ds), p[0] * (1 + ds), k):
                 for th in np.linspace(p[1] - dth, p[1] + dth, 5):
+                    if abs(th) > math.radians(2.5): continue  # the maps are drawn north-up
                     q = [s, th, cx, cy, p[4], p[5]]; c = cost(q, dt, pts)[0]
                     if c < best[0]: best = (c, q)
     return best
