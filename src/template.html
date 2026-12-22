@@ -42,6 +42,7 @@ button,input,select{font:inherit;color:inherit}
 #where{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:500;opacity:.75;margin-bottom:6px;min-height:18px}
 #where span{display:flex;align-items:center;gap:8px}
 #where i{width:8px;height:8px;border-radius:50%;background:var(--dot)}
+#moveBtn{border:0;background:none;color:inherit;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-weight:700;font-size:13px;margin-left:14px}
 #homeBtn{border:0;background:none;color:inherit;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-weight:700;font-size:13px;margin-left:14px}
 #back{border:0;background:none;color:inherit;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-weight:700;font-size:13px}
 #title{font-size:clamp(28px,8vw,36px);font-weight:700;line-height:1.04;letter-spacing:-.02em}
@@ -103,7 +104,7 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.05;letter-spacing:-.02em;margin:
 <button class="fab" id="me" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
 </div>
 <section id="sheet" aria-live="polite">
-<div id="where"><span><i></i><b id="src"></b></span><button id="back" type="button" hidden></button><button id="homeBtn" class="linkbtn" type="button" hidden></button></div>
+<div id="where"><span><i></i><b id="src"></b></span><button id="back" type="button" hidden></button><button id="homeBtn" class="linkbtn" type="button" hidden></button><button id="moveBtn" type="button" hidden></button></div>
 <div id="title"></div>
 <div id="sub"></div>
 <div id="note"></div>
@@ -153,7 +154,7 @@ const T = {
   notFound:"Такой улицы нет в списке",notFoundP:"Проверь написание или выбери подзону ниже.",
   manual:"Или выбери подзону из своей карты",manualPh:"Выбрать подзону",
   small:"Неофициальный сайт по данным ЈКП «Паркинг сервис». На месте решают знаки и разметка.",
-  change:"Адрес",close:"← К карте",here:"Ты здесь",home:"Твой адрес",homeBtn:"Мой адрес",homeSub:(a,z)=>`${a}, твоя подзона ${z}. Здесь и на всех цветных улицах можно стоять бесплатно.`,point:"Точка на карте",backMe:"К моему месту",
+  change:"Адрес",close:"← К карте",here:"Ты здесь",home:"Твой адрес",move:"Сменить адрес",homeBtn:"Мой адрес",homeSub:(a,z)=>`${a}, твоя подзона ${z}. Здесь и на всех цветных улицах можно стоять бесплатно.`,point:"Точка на карте",backMe:"К моему месту",
   can:"Можно бесплатно",cannot:"Нельзя бесплатно",none:"Платной зоны нет",
   onStreet:(s,z)=>`${s}, подзона ${z}`,otherZone:(s,z)=>`${s}: подзона ${z}, твоя карта здесь не действует`,
   noneP:"По списку Паркинг сервиса здесь не платная зона, обычно можно стоять бесплатно. Проверь знаки на месте.",
@@ -171,7 +172,7 @@ const T = {
   notFound:"Nema takve ulice na spisku",notFoundP:"Proveri kako je napisano ili izaberi podzonu ispod.",
   manual:"Ili izaberi podzonu sa svoje karte",manualPh:"Izaberi podzonu",
   small:"Nezvanični sajt po podacima JKP „Parking servis“. Važe znakovi i oznake na ulici.",
-  change:"Adresa",close:"← Na mapu",here:"Ovde si",home:"Tvoja adresa",homeBtn:"Moja adresa",homeSub:(a,z)=>`${a}, tvoja podzona ${z}. Ovde i na svim obojenim ulicama parkiraš besplatno.`,point:"Tačka na mapi",backMe:"Moja lokacija",
+  change:"Adresa",close:"← Na mapu",here:"Ovde si",home:"Tvoja adresa",move:"Promeni adresu",homeBtn:"Moja adresa",homeSub:(a,z)=>`${a}, tvoja podzona ${z}. Ovde i na svim obojenim ulicama parkiraš besplatno.`,point:"Tačka na mapi",backMe:"Moja lokacija",
   can:"Besplatno možeš",cannot:"Ne možeš besplatno",none:"Nema naplatne zone",
   onStreet:(s,z)=>`${s}, podzona ${z}`,otherZone:(s,z)=>`${s}: podzona ${z}, tvoja karta ovde ne važi`,
   noneP:"Po spisku Parking servisa ovde nije naplatna zona, obično se parkira besplatno. Proveri znakove.",
@@ -189,7 +190,7 @@ const T = {
   notFound:"Нема такве улице на списку",notFoundP:"Провери како је написано или изабери подзону испод.",
   manual:"Или изабери подзону са своје карте",manualPh:"Изабери подзону",
   small:"Незванични сајт по подацима ЈКП „Паркинг сервис“. Важе знаци и ознаке на улици.",
-  change:"Адреса",close:"← На мапу",here:"Овде си",home:"Твоја адреса",homeBtn:"Моја адреса",homeSub:(a,z)=>`${a}, твоја подзона ${z}. Овде и на свим обојеним улицама паркираш бесплатно.`,point:"Тачка на мапи",backMe:"Моја локација",
+  change:"Адреса",close:"← На мапу",here:"Овде си",home:"Твоја адреса",move:"Промени адресу",homeBtn:"Моја адреса",homeSub:(a,z)=>`${a}, твоја подзона ${z}. Овде и на свим обојеним улицама паркираш бесплатно.`,point:"Тачка на мапи",backMe:"Моја локација",
   can:"Бесплатно можеш",cannot:"Не можеш бесплатно",none:"Нема наплатне зоне",
   onStreet:(s,z)=>`${s}, подзона ${z}`,otherZone:(s,z)=>`${s}: подзона ${z}, твоја карта овде не важи`,
   noneP:"По списку Паркинг сервиса овде није наплатна зона, обично се паркира бесплатно. Провери знаке.",
@@ -207,7 +208,7 @@ const T = {
   notFound:"That street isn't on the list",notFoundP:"Check the spelling, or pick your subzone below.",
   manual:"Or pick the subzone from your permit",manualPh:"Pick a subzone",
   small:"Unofficial site based on JKP Parking servis data. Street signs and markings always take priority.",
-  change:"Address",close:"← Back to map",here:"You are here",home:"Your address",homeBtn:"My address",homeSub:(a,z)=>`${a}, your subzone ${z}. You can park free here and on every coloured street.`,point:"Point on the map",backMe:"My location",
+  change:"Address",close:"← Back to map",here:"You are here",home:"Your address",move:"Change address",homeBtn:"My address",homeSub:(a,z)=>`${a}, your subzone ${z}. You can park free here and on every coloured street.`,point:"Point on the map",backMe:"My location",
   can:"Free for you",cannot:"Not free for you",none:"No paid zone",
   onStreet:(s,z)=>`${s}, subzone ${z}`,otherZone:(s,z)=>`${s}: subzone ${z}, your permit doesn't work here`,
   noneP:"On the Parking servis list this isn't a paid zone, so parking is usually free. Check the signs.",
@@ -296,7 +297,7 @@ function fitOwn(){
 /* ---------- status sheet ---------- */
 const sheet = $("sheet");
 let mode = "loc", meLL = null, tapMarker = null, meMarker = null;
-function show(st, src){ sheet.className = st.k || ""; $("title").textContent = st.title; $("sub").textContent = st.sub; $("src").textContent = src || ""; placeTools(); }
+function show(st, src){ $("moveBtn").hidden = true; sheet.className = st.k || ""; $("title").textContent = st.title; $("sub").textContent = st.sub; $("src").textContent = src || ""; placeTools(); }
 function placeTools(){ const h = sheet.getBoundingClientRect(); document.documentElement.style.setProperty("--tools-bottom", Math.max(80, innerHeight - h.top + 12) + "px"); }
 addEventListener("resize", placeTools);
 function topBar(){
@@ -340,15 +341,16 @@ function showHome(auto){
   if (tapMarker){ map.removeLayer(tapMarker); tapMarker = null; }
   map.setView(home, Math.max(map.getZoom(), 16));
   show({k: "ok", title: t().can, sub: t().homeSub(homeName(), zcode(permit.zone))}, t().home);
-  $("back").hidden = !meLL; $("homeBtn").hidden = true;
+  $("back").hidden = !meLL; $("homeBtn").hidden = true; $("moveBtn").hidden = false;
 }
 function placeHome(){
   home = homeLL();
   if (homeMarker){ map.removeLayer(homeMarker); homeMarker = null; }
   if (home){ homeMarker = L.marker(home, {icon: homeIcon(), zIndexOffset: 500}).addTo(map); homeMarker.on("click", e => { L.DomEvent.stopPropagation(e); showHome(); }); }
-  $("homeBtn").textContent = t().homeBtn;
+  $("homeBtn").textContent = t().homeBtn; $("moveBtn").textContent = t().move;
 }
 $("homeBtn").onclick = () => showHome();
+$("moveBtn").onclick = () => openSetup();
 const meIcon = () => L.divIcon({className: "", iconSize: [40, 40], iconAnchor: [20, 20], html: '<svg width="40" height="40" viewBox="0 0 40 40"><circle class="me-halo" cx="20" cy="20" r="16" fill="#2f6fde" opacity=".3"/><circle cx="20" cy="20" r="8" fill="#2f6fde" stroke="#fff" stroke-width="3"/></svg>'});
 let meAcc = 0;
 function setMe(la, lo, acc){
@@ -367,7 +369,7 @@ map.on("click", e => {
 $("back").onclick = () => { mode = "loc"; if (tapMarker){ map.removeLayer(tapMarker); tapMarker = null; } $("back").hidden = true; $("homeBtn").hidden = !home; if (meLL){ setMe(meLL[0], meLL[1], meAcc); map.panTo(meLL); } };
 let watching = false;
 function locate(user){
-  if (!navigator.geolocation){ show({title: t().tap, sub: t().tapP}); return; }
+  if (!navigator.geolocation){ if (mode === "loc" || user) show({title: t().tap, sub: t().tapP}); return; }
   if (!meLL && mode === "loc") show({title: t().locating, sub: t().locatingP});
   const ok = p => { if (user) mode = "loc"; setMe(p.coords.latitude, p.coords.longitude, p.coords.accuracy); if (user){ map.setView(meLL, Math.max(map.getZoom(), 16)); show(check(meLL[0], meLL[1], meAcc), t().here); $("back").hidden = true; } };
   const bad = err => { if (meLL || mode !== "loc") return; show(err && err.code === 1 ? {title: t().denied, sub: t().deniedP} : {title: t().tap, sub: t().tapP}); };
@@ -457,7 +459,7 @@ function applyLang(){
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   if (current){ street.value = sname(current); seen = street.value; }
   if (choice) choose(choice);
-  if (permit){ topBar(); $("homeBtn").textContent = L.homeBtn; if (meLL && mode === "loc") show(check(meLL[0], meLL[1], meAcc), L.here); else if (mode === "home") showHome(); }
+  if (permit){ topBar(); $("homeBtn").textContent = L.homeBtn; $("moveBtn").textContent = L.move; if (meLL && mode === "loc") show(check(meLL[0], meLL[1], meAcc), L.here); else if (mode === "home") showHome(); }
 }
 document.querySelectorAll(".langs button").forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem("pz-lang", lang); } catch (e) {} applyLang(); });
 
