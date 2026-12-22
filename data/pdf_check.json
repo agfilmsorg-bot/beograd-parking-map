@@ -1,0 +1,612 @@
+{
+ "official_not_ours": [
+  {
+   "z": "2.0",
+   "street": "Starine Novaka",
+   "entry": "STARINE NOVAKA (1-7 2-6)",
+   "m": 40,
+   "at": [
+    44.80976,
+    20.47576
+   ]
+  },
+  {
+   "z": "3.1",
+   "street": "Nebojšina",
+   "entry": "NEBOJŠINA (1-25)",
+   "m": 280,
+   "at": [
+    44.794295,
+    20.467079
+   ]
+  },
+  {
+   "z": "3.19",
+   "street": "Glavna",
+   "entry": "GLAVNA (1-39)",
+   "m": 30,
+   "at": [
+    44.845349,
+    20.410289
+   ]
+  },
+  {
+   "z": "3.3",
+   "street": "Maksima Gorkog",
+   "entry": "MAKSIMA GORKOG (1-29 2-6A)",
+   "m": 50,
+   "at": [
+    44.800991,
+    20.475853
+   ]
+  },
+  {
+   "z": "3.4",
+   "street": "Branka Krsmanovića",
+   "entry": "BRANKA KRSMANOVIĆA (19-35 18A-34)",
+   "m": 40,
+   "at": [
+    44.799552,
+    20.488606
+   ]
+  },
+  {
+   "z": "3.4",
+   "street": "Dimitrija Tucovića",
+   "entry": "DIMITRIJA TUCOVIĆA (25-161 22-152A)",
+   "m": 290,
+   "at": [
+    44.800829,
+    20.494971
+   ]
+  },
+  {
+   "z": "3.4",
+   "street": "Dimitrija Tucovića",
+   "entry": "DIMITRIJA TUCOVIĆA (25-161 22-152A)",
+   "m": 40,
+   "at": [
+    44.801282,
+    20.493437
+   ]
+  },
+  {
+   "z": "3.5",
+   "street": "Ljube Didića",
+   "entry": "LJUBE DIDIĆA",
+   "m": 290,
+   "at": [
+    44.811683,
+    20.481523
+   ]
+  },
+  {
+   "z": "3.6",
+   "street": "Bokeljska",
+   "entry": "BOKELJSKA",
+   "m": 40,
+   "at": [
+    44.792,
+    20.467314
+   ]
+  },
+  {
+   "z": "3.6",
+   "street": "Bulevar Oslobođenja",
+   "entry": "BULEVAR OSLOBOĐENJA (39-63A 10-18A)",
+   "m": 40,
+   "at": [
+    44.792135,
+    20.466716
+   ]
+  },
+  {
+   "z": "3.6",
+   "street": "Bulevar Oslobođenja",
+   "entry": "BULEVAR OSLOBOĐENJA (39-63A 10-18A)",
+   "m": 50,
+   "at": [
+    44.792127,
+    20.466953
+   ]
+  },
+  {
+   "z": "3.6",
+   "street": "Bulevar Oslobođenja",
+   "entry": "BULEVAR OSLOBOĐENJA (39-63A 10-18A)",
+   "m": 40,
+   "at": [
+    44.792116,
+    20.46713
+   ]
+  },
+  {
+   "z": "3.8",
+   "street": "Ljube Didića",
+   "entry": "LJUBE DIDIĆA (1-37 10-40)",
+   "m": 40,
+   "at": [
+    44.810592,
+    20.479242
+   ]
+  },
+  {
+   "z": "A.3",
+   "street": "Višnjićeva",
+   "entry": "VIŠNJIĆEVA (1-7A 2-2B)",
+   "m": 50,
+   "at": [
+    44.820783,
+    20.45896
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Bulevar Vojvode Bojovića",
+   "entry": "BULEVAR VOJVODE BOJOVIĆA (2-14 9)",
+   "m": 290,
+   "at": [
+    44.826813,
+    20.453734
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Dunavska",
+   "entry": "DUNAVSKA",
+   "m": 40,
+   "at": [
+    44.827762,
+    20.45196
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Dunavska",
+   "entry": "DUNAVSKA",
+   "m": 30,
+   "at": [
+    44.827728,
+    20.452134
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Dunavska",
+   "entry": "DUNAVSKA",
+   "m": 40,
+   "at": [
+    44.827763,
+    20.452237
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Dunavska",
+   "entry": "DUNAVSKA",
+   "m": 40,
+   "at": [
+    44.82734,
+    20.453099
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Dunavska",
+   "entry": "DUNAVSKA",
+   "m": 60,
+   "at": [
+    44.82134,
+    20.481737
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Dunavska",
+   "entry": "DUNAVSKA",
+   "m": 80,
+   "at": [
+    44.823083,
+    20.478603
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Dunavska",
+   "entry": "DUNAVSKA",
+   "m": 80,
+   "at": [
+    44.821974,
+    20.480265
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Dunavska",
+   "entry": "DUNAVSKA",
+   "m": 60,
+   "at": [
+    44.822761,
+    20.480387
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Dunavska",
+   "entry": "DUNAVSKA",
+   "m": 60,
+   "at": [
+    44.82137,
+    20.488137
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Dunavska",
+   "entry": "DUNAVSKA",
+   "m": 50,
+   "at": [
+    44.824738,
+    20.486169
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Tadeuša Košćuška",
+   "entry": "TADEUŠA KOŠĆUŠKA (66)",
+   "m": 40,
+   "at": [
+    44.829932,
+    20.456372
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Tadeuša Košćuška",
+   "entry": "TADEUŠA KOŠĆUŠKA (66)",
+   "m": 40,
+   "at": [
+    44.83021,
+    20.456394
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Tadeuša Košćuška",
+   "entry": "TADEUŠA KOŠĆUŠKA (66)",
+   "m": 60,
+   "at": [
+    44.829943,
+    20.456634
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Tadeuša Košćuška",
+   "entry": "TADEUŠA KOŠĆUŠKA (66)",
+   "m": 40,
+   "at": [
+    44.829561,
+    20.456598
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Tadeuša Košćuška",
+   "entry": "TADEUŠA KOŠĆUŠKA (66)",
+   "m": 30,
+   "at": [
+    44.829731,
+    20.456761
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Žorža Klemansoa",
+   "entry": "ŽORŽA KLEMANSOA",
+   "m": 40,
+   "at": [
+    44.822617,
+    20.470479
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Žorža Klemansoa",
+   "entry": "ŽORŽA KLEMANSOA",
+   "m": 60,
+   "at": [
+    44.823984,
+    20.472608
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Žorža Klemansoa",
+   "entry": "ŽORŽA KLEMANSOA",
+   "m": 90,
+   "at": [
+    44.824136,
+    20.473584
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Žorža Klemansoa",
+   "entry": "ŽORŽA KLEMANSOA",
+   "m": 50,
+   "at": [
+    44.822815,
+    20.473487
+   ]
+  }
+ ],
+ "ours_not_official": [
+  {
+   "z": "B.1",
+   "street": "Braće Baruh",
+   "entry": "BRAĆE BARUH",
+   "m": 40,
+   "at": [
+    44.827452,
+    20.458676
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Cara Uroša",
+   "entry": "CARA UROŠA (59-73 60-68)",
+   "m": 40,
+   "at": [
+    44.827046,
+    20.460342
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Carigradska",
+   "entry": "CARIGRADSKA",
+   "m": 60,
+   "at": [
+    44.818564,
+    20.473593
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Dobračina",
+   "entry": "DOBRAČINA (45-73 52-76)",
+   "m": 60,
+   "at": [
+    44.823035,
+    20.467449
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Dračka",
+   "entry": "DRAČKA",
+   "m": 120,
+   "at": [
+    44.827027,
+    20.461264
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Drinčićeva",
+   "entry": "DRINČIĆEVA",
+   "m": 50,
+   "at": [
+    44.817619,
+    20.469736
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Gundulićev Venac",
+   "entry": "GUNDULIĆEV VENAC (1-39 2-28)",
+   "m": 90,
+   "at": [
+    44.817891,
+    20.471201
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Kapetan-Mišina",
+   "entry": "KAPETAN-MIŠINA (25-49 26-34)",
+   "m": 160,
+   "at": [
+    44.824716,
+    20.465035
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Kneginje Ljubice",
+   "entry": "KNEGINJE LJUBICE (29-33 32-46)",
+   "m": 40,
+   "at": [
+    44.823289,
+    20.466257
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Knez-Miletina",
+   "entry": "KNEZ-MILETINA (1-25 2-32)",
+   "m": 60,
+   "at": [
+    44.818461,
+    20.469456
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Knez-Miletina",
+   "entry": "KNEZ-MILETINA (27-45 34-50)",
+   "m": 70,
+   "at": [
+    44.819116,
+    20.473093
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Mihizova",
+   "entry": "MIHIZOVA",
+   "m": 30,
+   "at": [
+    44.82127,
+    20.471316
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Mike Alasa",
+   "entry": "MIKE ALASA (1-5 2-14)",
+   "m": 40,
+   "at": [
+    44.828014,
+    20.458016
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Mike Alasa",
+   "entry": "MIKE ALASA (7-25 16-54)",
+   "m": 80,
+   "at": [
+    44.827537,
+    20.461208
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Mike Alasa",
+   "entry": "MIKE ALASA (7-25 16-54)",
+   "m": 30,
+   "at": [
+    44.825742,
+    20.464716
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Milorada Gavrilovića",
+   "entry": "MILORADA GAVRILOVIĆA",
+   "m": 70,
+   "at": [
+    44.822747,
+    20.464323
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Pančevačka",
+   "entry": "PANČEVAČKA",
+   "m": 50,
+   "at": [
+    44.82156,
+    20.471346
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Pančićeva",
+   "entry": "PANČIĆEVA",
+   "m": 30,
+   "at": [
+    44.825995,
+    20.463329
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Senjanina Ive",
+   "entry": "SENJANINA IVE",
+   "m": 30,
+   "at": [
+    44.821068,
+    20.469421
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Skender-Begova",
+   "entry": "SKENDER-BEGOVA (1-35 2-16)",
+   "m": 40,
+   "at": [
+    44.823524,
+    20.461401
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Skender-Begova",
+   "entry": "SKENDER-BEGOVA (37-63A 18-28)",
+   "m": 70,
+   "at": [
+    44.822252,
+    20.463733
+   ]
+  },
+  {
+   "z": "B.1",
+   "street": "Solunska",
+   "entry": "SOLUNSKA",
+   "m": 50,
+   "at": [
+    44.826457,
+    20.461032
+   ]
+  },
+  {
+   "z": "B.2",
+   "street": "Milana Kašanina",
+   "entry": "MILANA KAŠANINA (1-3 2-12)",
+   "m": 110,
+   "at": [
+    44.816052,
+    20.471023
+   ]
+  },
+  {
+   "z": "B.2",
+   "street": "Vladete Jerotića",
+   "entry": "VLADETE JEROTIĆA",
+   "m": 40,
+   "at": [
+    44.814404,
+    20.472604
+   ]
+  },
+  {
+   "z": "B.2",
+   "street": "Vojvode Dobrnjca",
+   "entry": "VOJVODE DOBRNJCA (2-24)",
+   "m": 80,
+   "at": [
+    44.815985,
+    20.474597
+   ]
+  }
+ ],
+ "skipped_zones": [
+  "2.0.31",
+  "3.0.7",
+  "3.12",
+  "3.13",
+  "3.14",
+  "3.15",
+  "3.17",
+  "3.20",
+  "4.1",
+  "4.2",
+  "4.3",
+  "4.5",
+  "4.7",
+  "4.8"
+ ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "parking-zones-audit",
+  "private": true,
+  "description": "Checks the built page: the verdict along every listed street and just outside every border, for every permit.",
+  "dependencies": { "jsdom": "^26.1.0", "leaflet": "1.9.4" }
+}

@@ -391,6 +391,44 @@ def main():
             if add and outlines.get(z):
                 base = unary_union([Polygon([xy(*c) for c in r]).buffer(0) for r in outlines[z]])
                 outlines[z] = rings_of(unary_union([base] + add))
+        for z, names in json.loads(rv.read_text(encoding="utf-8")).get("reach", {}).items():
+            if not outlines.get(z):
+                continue
+            base = unary_union([Polygon([xy(*c) for c in r]).buffer(0) for r in outlines[z]])
+            add = []
+            for sg in segs:
+                if sg["z"] != z or sg["s"] not in names:
+                    continue
+                L = LineString([xy(*c) for c in sg["p"]])
+                sides = [L.buffer(d, single_sided=True) for d in (50, -50)]
+                side = max(sides, key=lambda g: g.intersection(base).area)
+                add += [side, L.buffer(7)]
+            if add:
+                outlines[z] = rings_of(unary_union([base] + add))
+
+    # 3e) listed streets end at their zone: a street listed whole can run on far beyond the subzone
+    #     (Dunavska, Žorža Klemansoa, Južni bulevar); keep only what lies within 25 m of the zone
+    clip_skip = BLOCK_ZONES | STRIP_ZONES | {"3.13"}
+    polyz = {z: unary_union([Polygon([xy(*c) for c in r]).buffer(0) for r in rs]).buffer(25) for z, rs in outlines.items() if rs and z not in clip_skip}
+    kept, clipped_m = [], {}
+    for sg in segs:
+        z = sg["z"]
+        if z not in polyz:
+            kept.append(sg); continue
+        L = LineString([xy(*c) for c in sg["p"]])
+        within = L.intersection(polyz[z])
+        gone = L.length - within.length
+        if gone > 5:
+            clipped_m[(z, sg["s"])] = clipped_m.get((z, sg["s"]), 0) + gone
+        for part in (within.geoms if hasattr(within, "geoms") else [within]):
+            if part.geom_type != "LineString" or part.length < 8:
+                continue
+            q = dict(sg); q["p"] = [[round(a, 6), round(b, 6)] for a, b in (ll(x, y) for x, y in part.coords)]
+            kept.append(q)
+    segs = kept
+    for (z, st), m in sorted(clipped_m.items(), key=lambda kv: -kv[1]):
+        if m >= 20:
+            report.setdefault(z, {}).setdefault("clipped", []).append(f"{st}: {round(m)} m beyond the zone left out")
 
     # 3b) a light area per zone for display
     areas = {}
@@ -473,10 +511,22 @@ def snap_to_blocks(outlines, osm, segs, skip=()):
         if a > 0.5 or len(cand) > 1:
             owned[z].append(f)
     out = dict(outlines)
+    # large areas that the street network leaves as one big face (squares, riverside, parks) can fail the
+    # share test above; keep the traced part of such areas when no other zone owns it
+    taken = unary_union([f for fs in owned.values() for f in fs]) if any(owned.values()) else None
+    rest = {}
+    for z, zg in zones.items():
+        r = zg.difference(taken.buffer(2)) if taken is not None else zg
+        for z2, r2 in rest.items():
+            r = r.difference(r2.buffer(2))
+        r = r.buffer(-8, join_style=2).buffer(8, join_style=2)
+        parts = [pg for pg in (r.geoms if hasattr(r, "geoms") else [r]) if pg.area > 4000]
+        if parts:
+            rest[z] = unary_union(parts)
     for z, fs in owned.items():
-        if not fs:
+        if not fs and z not in rest:
             continue
-        g = unary_union([f.buffer(1.5, join_style=2) for f in fs]).buffer(-1.5, join_style=2)
+        g = unary_union([f.buffer(1.5, join_style=2) for f in fs] + ([rest[z].buffer(1.5, join_style=2)] if z in rest else [])).buffer(-1.5, join_style=2)
         g = g.buffer(-10, join_style=2).buffer(10, join_style=2)  # drop thin slivers left along streets
         polys = list(g.geoms) if g.geom_type == "MultiPolygon" else [g]
         big = max((pg.area for pg in polys), default=0)

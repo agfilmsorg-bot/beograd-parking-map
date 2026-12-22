@@ -1,6 +1,9 @@
 {
- "_about": "Places checked by hand against the official subzone maps (data/pdf). spurs: listed streets the map draws inside the zone to their end, beyond the main outline.",
+ "_about": "Places checked by hand against the official subzone maps (data/pdf). spurs: listed streets the map draws inside the zone to their end, beyond the main outline. reach: border streets the map draws inside the zone that our outline stopped short of.",
  "spurs": {
-  "B.1": ["Mihizova", "Miće Popovića"]
+  "B.1": ["Mihizova", "Miće Popovića", "Bulevar Vojvode Bojovića", "Tadeuša Košćuška"]
+ },
+ "reach": {
+  "3.4": ["Dimitrija Tucovića"]
  }
 }

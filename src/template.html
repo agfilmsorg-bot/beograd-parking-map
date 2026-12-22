@@ -629,7 +629,7 @@ function audit(){
   }));
   return res;
 }
-window.__pz = {DATA, GEO, check, audit, shortRuns, matchEntries, homeLL, showHome, get mode(){ return mode; }, get home(){ return home; }, suggest, parseNum, matches, savePermit, start, validZones};
+window.__pz = {zonesAtLL: (la, lo) => { const [x, y] = XY(la, lo); return zonesAt(x, y); }, DATA, GEO, check, audit, shortRuns, matchEntries, homeLL, showHome, get mode(){ return mode; }, get home(){ return home; }, suggest, parseNum, matches, savePermit, start, validZones};
 }
 </script>
 </body>

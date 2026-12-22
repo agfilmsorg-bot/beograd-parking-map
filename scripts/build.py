@@ -273,6 +273,16 @@ def main():
     (ROOT / "site" / "index.html").write_text(page, encoding="utf-8")
     n_entries = sum(len(s["entries"]) for s in st_list)
     print(f"{len(zones)} zones, {len(st_list)} streets, {n_entries} entries, {len(permits)} permit rules")
+    # full check of the built page against the list, for every permit (scripts/audit/audit.cjs)
+    if "--no-audit" not in sys.argv:
+        import shutil, subprocess
+        aud = ROOT / "scripts" / "audit"
+        if not shutil.which("node") or not (aud / "node_modules" / "jsdom").exists():
+            print("audit skipped: run `npm install --no-bin-links` in scripts/audit once")
+        else:
+            r = subprocess.run(["node", str(aud / "audit.cjs")], cwd=ROOT)
+            if r.returncode:
+                sys.exit("audit found problems: see data/audit.json (or add a reviewed place to data/audit_known.json)")
 
 
 if __name__ == "__main__":

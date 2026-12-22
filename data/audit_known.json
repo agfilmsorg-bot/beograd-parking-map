@@ -1,0 +1,4 @@
+{
+ "_about": "Places the audit flags that were checked by hand and accepted. Each needs a reason. at: [lat, lon], r: metres, permits: optional list.",
+ "known": []
+}
