@@ -99,8 +99,8 @@ def in_range(r, h):
 BOX_OLD = (44.765, 20.433, 44.840, 20.520)
 BOX_NB = (44.783, 20.378, 44.836, 20.440)
 BOX_ZEMUN = (44.828, 20.390, 44.860, 20.425)
-NB_ZONES = {"3.13", "3.14", "3.15", "3.17", "3.20", "4.1", "4.2", "4.3", "4.5"}
-ZEMUN_ZONES = {"3.18", "3.19"}
+NB_ZONES = {"3.13", "3.14", "3.15", "3.17", "4.1", "4.2", "4.3", "4.5"}
+ZEMUN_ZONES = {"3.18", "3.19", "3.20"}
 
 
 def box_for(zone, zemun):
@@ -287,7 +287,7 @@ def main():
         if polys:
             outlines[z] = rings_of(unary_union([p.buffer(6) for p in polys]))
     # zones the official maps draw as single streets: a band along those streets
-    STRIP_ZONES = {"3.12", "3.20", "3.0.7", "4.1", "4.2", "4.3", "4.5", "4.7", "2.0.31"}
+    STRIP_ZONES = {"3.12", "3.20", "3.0.7", "4.1", "4.2", "4.3", "4.5", "4.7", "4.8", "2.0.31"}
     for z in STRIP_ZONES:
         lines = [LineString([xy(*c) for c in s["p"]]) for s in segs if s["z"] == z]
         if lines:

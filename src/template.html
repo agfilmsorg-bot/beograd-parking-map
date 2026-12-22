@@ -424,7 +424,7 @@ function closeSetup(){ setup.hidden = true; }
 $("closeSetup").onclick = closeSetup;
 function zoneCard(z){
   const Z = DATA.zones[z], also = ((Z.permit || {also: []}).also).filter(c => DATA.zones[c] && c !== z);
-  const geo = SEGS.some(s => s.z === z);
+  const geo = ((GEO.outlines || {})[z] || []).length > 0 || SEGS.some(s => s.z === z);
   return `<div class="res"><div class="z"><span class="plate c-${Z.color}" style="background:${zcol(z)}">${esc(zcode(z))}</span><div><h2>${esc(t().found)} ${esc(zcode(z))}</h2><div style="color:var(--mute)">${esc(t().colors[Z.color])}</div></div></div>
     <p>${esc(also.length ? t().also : t().only)}</p>${also.length ? `<div class="chips">${also.map(c => `<span class="chip">${dot(c)}${esc(zcode(c))}</span>`).join("")}</div>` : ""}
     ${geo ? "" : `<p>${esc(t().noGeo(zcode(z)))}</p>`}
