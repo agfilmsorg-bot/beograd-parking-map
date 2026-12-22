@@ -144,7 +144,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 /*__SEARCH__*/
 
 const T = {
- ru:{h1:"Где действует твоя резидентская карта",lede:"Введи адрес, на который выдана карта. Сайт найдёт твою подзону и покажет на карте все улицы, где можно стоять бесплатно.",
+ ru:{m:"м",km:"км",toZone:d=>`До твоей зоны ~${d}.`,h1:"Где действует твоя резидентская карта",lede:"Введи адрес, на который выдана карта. Сайт найдёт твою подзону и покажет на карте все улицы, где можно стоять бесплатно.",
   street:"Улица",num:"Дом",ph:"например, Вишњићева",phn:"4а",found:"Твоя подзона",also:"Карта действует ещё в",only:"Только в своей подзоне",go:"Открыть карту",
   pick:"По списку этот адрес попадает в несколько подзон. Выбери ту, что указана в твоей карте:",
   noNum:n=>`Дома ${n} нет в списке зон`,noNumP:"Проверь номер или выбери подзону из своей карты ниже.",
@@ -162,7 +162,7 @@ const T = {
   noGeo:z=>`Подзону ${z} на карте пока не нарисовал: в списке там блоки, а не улицы.`,
   legendOff:"чужая зона",note:v=>`Только зоны по списку Паркинг сервиса, неофициально. Знаки, часы и запреты на месте важнее. Версия ${v}`,
   me:"Где я",colors:{purple:"фиолетовая",red:"красная",white:"белая",yellow:"жёлтая",green:"зелёная",blue:"синяя"}},
- lat:{h1:"Gde važi tvoja povlašćena karta",lede:"Upiši adresu na koju je izdata karta. Sajt će naći tvoju podzonu i na mapi pokazati sve ulice gde možeš besplatno da parkiraš.",
+ lat:{m:"m",km:"km",toZone:d=>`Do tvoje zone ~${d}.`,h1:"Gde važi tvoja povlašćena karta",lede:"Upiši adresu na koju je izdata karta. Sajt će naći tvoju podzonu i na mapi pokazati sve ulice gde možeš besplatno da parkiraš.",
   street:"Ulica",num:"Broj",ph:"npr. Višnjićeva",phn:"4a",found:"Tvoja podzona",also:"Karta važi i u",only:"Samo u svojoj podzoni",go:"Otvori mapu",
   pick:"Po spisku ova adresa spada u više podzona. Izaberi onu koja piše na tvojoj karti:",
   noNum:n=>`Broja ${n} nema na spisku zona`,noNumP:"Proveri broj ili izaberi podzonu sa svoje karte ispod.",
@@ -180,7 +180,7 @@ const T = {
   noGeo:z=>`Podzona ${z} još nije nacrtana: na spisku su blokovi, ne ulice.`,
   legendOff:"druga zona",note:v=>`Samo zone sa spiska Parking servisa, nezvanično. Znakovi i oznake na ulici imaju prednost. Verzija ${v}`,
   me:"Gde sam",colors:{purple:"ljubičasta",red:"crvena",white:"bela",yellow:"žuta",green:"zelena",blue:"plava"}},
- cyr:{h1:"Где важи твоја повлашћена карта",lede:"Упиши адресу на коју је издата карта. Сајт ће наћи твоју подзону и на мапи показати све улице где можеш бесплатно да паркираш.",
+ cyr:{m:"м",km:"км",toZone:d=>`До твоје зоне ~${d}.`,h1:"Где важи твоја повлашћена карта",lede:"Упиши адресу на коју је издата карта. Сајт ће наћи твоју подзону и на мапи показати све улице где можеш бесплатно да паркираш.",
   street:"Улица",num:"Број",ph:"нпр. Вишњићева",phn:"4а",found:"Твоја подзона",also:"Карта важи и у",only:"Само у својој подзони",go:"Отвори мапу",
   pick:"По списку ова адреса спада у више подзона. Изабери ону која пише на твојој карти:",
   noNum:n=>`Броја ${n} нема на списку зона`,noNumP:"Провери број или изабери подзону са своје карте испод.",
@@ -198,7 +198,7 @@ const T = {
   noGeo:z=>`Подзона ${z} још није нацртана: на списку су блокови, не улице.`,
   legendOff:"друга зона",note:v=>`Само зоне са списка Паркинг сервиса, незванично. Знаци и ознаке на улици имају предност. Верзија ${v}`,
   me:"Где сам",colors:{purple:"љубичаста",red:"црвена",white:"бела",yellow:"жута",green:"зелена",blue:"плава"}},
- en:{h1:"Where your resident permit works",lede:"Enter the address your permit was issued for. The site finds your subzone and shows every street on the map where you can park for free.",
+ en:{m:"m",km:"km",toZone:d=>`Your zone is ~${d} away.`,h1:"Where your resident permit works",lede:"Enter the address your permit was issued for. The site finds your subzone and shows every street on the map where you can park for free.",
   street:"Street",num:"No.",ph:"e.g. Višnjićeva",phn:"4a",found:"Your subzone",also:"The permit also works in",only:"Only in your own subzone",go:"Open the map",
   pick:"On the list this address falls into more than one subzone. Pick the one printed on your permit:",
   noNum:n=>`No. ${n} isn't on the zone list`,noNumP:"Check the number, or pick your permit's subzone below.",
@@ -247,19 +247,22 @@ function distSeg(px, py, a, b){
   const x = a[0] + u*dx - px, y = a[1] + u*dy - py; return Math.sqrt(x*x + y*y);
 }
 function segDist(s, px, py){ let d = 1e9; for (let i = 1; i < s.xy.length; i++) d = Math.min(d, distSeg(px, py, s.xy[i-1], s.xy[i])); return d; }
-function check(la, lo){
+function fmtDist(m){ return m < 950 ? `${Math.round(m/10)*10} ${t().m}` : `${(m/1000).toFixed(1).replace(".", lang === "en" ? "." : ",")} ${t().km}`; }
+function check(la, lo, acc){
+  // radius: GPS error indoors can put you in a courtyard, so look a bit wider when the fix is rough
+  const R = acc ? Math.min(70, Math.max(30, acc)) : 30;
   const V = new Set(validZones()), [px, py] = XY(la, lo);
-  let best = null, bd = 22, bestV = null, bdV = 16;
+  let best = null, bd = 1e9, bestV = null, bdV = 1e9;
   for (const s of SEGS){
     const d = segDist(s, px, py);
     if (d < bd){ bd = d; best = s; }
     if (V.has(s.z) && d < bdV){ bdV = d; bestV = s; }
   }
   const nm = s => cyrUI() ? s.c : s.s;
-  if (bestV) return {k: "ok", title: t().can, sub: t().onStreet(nm(bestV), zcode(bestV.z))};
-  if (!best) return {k: "warn", title: t().none, sub: t().noneP};
-  if (V.has(best.z)) return {k: "ok", title: t().can, sub: t().onStreet(nm(best), zcode(best.z))};
-  return {k: "no", title: t().cannot, sub: t().otherZone(nm(best), zcode(best.z))};
+  const far = bestV ? " " + t().toZone(fmtDist(bdV)) : "";
+  if (bestV && bdV <= R && bdV <= bd + 12) return {k: "ok", title: t().can, sub: t().onStreet(nm(bestV), zcode(bestV.z))};
+  if (best && bd <= R) return {k: "no", title: t().cannot, sub: t().otherZone(nm(best), zcode(best.z)) + "." + far};
+  return {k: "warn", title: t().none, sub: t().noneP + far};
 }
 
 /* ---------- map ---------- */
@@ -305,10 +308,12 @@ function topBar(){
   $("back").textContent = t().backMe;
 }
 const meIcon = () => L.divIcon({className: "", iconSize: [40, 40], iconAnchor: [20, 20], html: '<svg width="40" height="40" viewBox="0 0 40 40"><circle class="me-halo" cx="20" cy="20" r="16" fill="#2f6fde" opacity=".3"/><circle cx="20" cy="20" r="8" fill="#2f6fde" stroke="#fff" stroke-width="3"/></svg>'});
-function setMe(la, lo){
-  meLL = [la, lo];
-  if (!meMarker) meMarker = L.marker(meLL, {icon: meIcon(), interactive: false}).addTo(map); else meMarker.setLatLng(meLL);
-  if (mode === "loc") show(check(la, lo), t().here);
+let meAcc = 0;
+function setMe(la, lo, acc){
+  meLL = [la, lo]; if (acc) meAcc = acc;
+  if (!meMarker){ meMarker = L.marker(meLL, {icon: meIcon(), interactive: false}).addTo(map); if (mode === "loc") map.setView(meLL, 16); }
+  else meMarker.setLatLng(meLL);
+  if (mode === "loc") show(check(la, lo, meAcc), t().here);
 }
 map.on("click", e => {
   mode = "tap";
@@ -316,16 +321,16 @@ map.on("click", e => {
   show(check(e.latlng.lat, e.latlng.lng), t().point);
   $("back").hidden = !meLL;
 });
-$("back").onclick = () => { mode = "loc"; if (tapMarker){ map.removeLayer(tapMarker); tapMarker = null; } $("back").hidden = true; if (meLL){ setMe(meLL[0], meLL[1]); map.panTo(meLL); } };
+$("back").onclick = () => { mode = "loc"; if (tapMarker){ map.removeLayer(tapMarker); tapMarker = null; } $("back").hidden = true; if (meLL){ setMe(meLL[0], meLL[1], meAcc); map.panTo(meLL); } };
 let watching = false;
 function locate(user){
   if (!navigator.geolocation){ show({title: t().tap, sub: t().tapP}); return; }
   if (!meLL && mode === "loc") show({title: t().locating, sub: t().locatingP});
-  const ok = p => { setMe(p.coords.latitude, p.coords.longitude); if (user){ mode = "loc"; map.setView(meLL, Math.max(map.getZoom(), 16)); show(check(meLL[0], meLL[1]), t().here); $("back").hidden = true; } };
+  const ok = p => { setMe(p.coords.latitude, p.coords.longitude, p.coords.accuracy); if (user){ mode = "loc"; map.setView(meLL, Math.max(map.getZoom(), 16)); show(check(meLL[0], meLL[1], meAcc), t().here); $("back").hidden = true; } };
   const bad = err => { if (meLL || mode === "tap") return; show(err && err.code === 1 ? {title: t().denied, sub: t().deniedP} : {title: t().tap, sub: t().tapP}); };
   try {
     navigator.geolocation.getCurrentPosition(ok, bad, {enableHighAccuracy: true, timeout: 12000, maximumAge: 15000});
-    if (!watching){ watching = true; navigator.geolocation.watchPosition(p => setMe(p.coords.latitude, p.coords.longitude), () => {}, {enableHighAccuracy: true, maximumAge: 10000}); }
+    if (!watching){ watching = true; navigator.geolocation.watchPosition(p => setMe(p.coords.latitude, p.coords.longitude, p.coords.accuracy), () => {}, {enableHighAccuracy: true, maximumAge: 10000}); }
   } catch (e) { bad(); }
 }
 $("me").onclick = () => locate(true);
@@ -409,7 +414,7 @@ function applyLang(){
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   if (current){ street.value = sname(current); seen = street.value; }
   if (choice) choose(choice);
-  if (permit){ topBar(); if (meLL && mode === "loc") show(check(meLL[0], meLL[1]), L.here); }
+  if (permit){ topBar(); if (meLL && mode === "loc") show(check(meLL[0], meLL[1], meAcc), L.here); }
 }
 document.querySelectorAll(".langs button").forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem("pz-lang", lang); } catch (e) {} applyLang(); });
 
