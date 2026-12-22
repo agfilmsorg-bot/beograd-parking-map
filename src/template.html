@@ -92,7 +92,6 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.05;letter-spacing:-.02em;margin:
 .msg{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 0 0 1px var(--line)}
 .msg h2{margin:0 0 4px;font-size:18px}
 .msg p{margin:0;color:var(--mute);font-size:15px}
-.manual{margin-top:20px}
 .small{margin-top:24px;font-size:13px;color:var(--mute)}
 .close{border:0;background:none;color:var(--mute);font-weight:700;cursor:pointer;padding:8px 0;margin-bottom:8px}
 </style>
@@ -128,7 +127,6 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.05;letter-spacing:-.02em;margin:
   </form>
   <ul id="sugg" role="listbox" hidden></ul>
   <div id="found" aria-live="polite"></div>
-  <div class="manual field"><label for="manual" id="t-manual"></label><select id="manual"></select></div>
   <p class="small" id="t-small"></p>
 </div>
 </section>
@@ -152,7 +150,6 @@ const T = {
   noNum:n=>`Дома ${n} нет в списке зон`,noNumP:"Проверь номер или выбери подзону из своей карты ниже.",
   enterNum:"Введи номер дома",enterNumP:"Улица проходит через несколько подзон.",
   notFound:"Такой улицы нет в списке",notFoundP:"Проверь написание или выбери подзону ниже.",
-  manual:"Или выбери подзону из своей карты",manualPh:"Выбрать подзону",
   small:"Неофициальный сайт по данным ЈКП «Паркинг сервис». На месте решают знаки и разметка.",
   change:"Адрес",close:"← К карте",here:"Ты здесь",home:"Твой адрес",move:"Сменить адрес",homeBtn:"Мой адрес",homeSub:(a,z)=>`${a}, твоя подзона ${z}. Здесь и на всех цветных улицах можно стоять бесплатно.`,point:"Точка на карте",backMe:"К моему месту",
   can:"Можно бесплатно",cannot:"Нельзя бесплатно",none:"Платной зоны нет",
@@ -170,7 +167,6 @@ const T = {
   noNum:n=>`Broja ${n} nema na spisku zona`,noNumP:"Proveri broj ili izaberi podzonu sa svoje karte ispod.",
   enterNum:"Upiši kućni broj",enterNumP:"Ulica prolazi kroz više podzona.",
   notFound:"Nema takve ulice na spisku",notFoundP:"Proveri kako je napisano ili izaberi podzonu ispod.",
-  manual:"Ili izaberi podzonu sa svoje karte",manualPh:"Izaberi podzonu",
   small:"Nezvanični sajt po podacima JKP „Parking servis“. Važe znakovi i oznake na ulici.",
   change:"Adresa",close:"← Na mapu",here:"Ovde si",home:"Tvoja adresa",move:"Promeni adresu",homeBtn:"Moja adresa",homeSub:(a,z)=>`${a}, tvoja podzona ${z}. Ovde i na svim obojenim ulicama parkiraš besplatno.`,point:"Tačka na mapi",backMe:"Moja lokacija",
   can:"Besplatno možeš",cannot:"Ne možeš besplatno",none:"Nema naplatne zone",
@@ -188,7 +184,6 @@ const T = {
   noNum:n=>`Броја ${n} нема на списку зона`,noNumP:"Провери број или изабери подзону са своје карте испод.",
   enterNum:"Упиши кућни број",enterNumP:"Улица пролази кроз више подзона.",
   notFound:"Нема такве улице на списку",notFoundP:"Провери како је написано или изабери подзону испод.",
-  manual:"Или изабери подзону са своје карте",manualPh:"Изабери подзону",
   small:"Незванични сајт по подацима ЈКП „Паркинг сервис“. Важе знаци и ознаке на улици.",
   change:"Адреса",close:"← На мапу",here:"Овде си",home:"Твоја адреса",move:"Промени адресу",homeBtn:"Моја адреса",homeSub:(a,z)=>`${a}, твоја подзона ${z}. Овде и на свим обојеним улицама паркираш бесплатно.`,point:"Тачка на мапи",backMe:"Моја локација",
   can:"Бесплатно можеш",cannot:"Не можеш бесплатно",none:"Нема наплатне зоне",
@@ -206,7 +201,6 @@ const T = {
   noNum:n=>`No. ${n} isn't on the zone list`,noNumP:"Check the number, or pick your permit's subzone below.",
   enterNum:"Enter the house number",enterNumP:"This street runs through several subzones.",
   notFound:"That street isn't on the list",notFoundP:"Check the spelling, or pick your subzone below.",
-  manual:"Or pick the subzone from your permit",manualPh:"Pick a subzone",
   small:"Unofficial site based on JKP Parking servis data. Street signs and markings always take priority.",
   change:"Address",close:"← Back to map",here:"You are here",home:"Your address",move:"Change address",homeBtn:"My address",homeSub:(a,z)=>`${a}, your subzone ${z}. You can park free here and on every coloured street.`,point:"Point on the map",backMe:"My location",
   can:"Free for you",cannot:"Not free for you",none:"No paid zone",
@@ -235,7 +229,7 @@ const $ = id => document.getElementById(id);
 /* ---------- saved permit ---------- */
 let permit = null;
 try { permit = JSON.parse(localStorage.getItem("pz-permit") || "null"); } catch (e) {}
-if (permit && !DATA.zones[permit.zone]) permit = null;
+if (permit && (!DATA.zones[permit.zone] || !permit.street)) permit = null;
 const validZones = () => permit ? [permit.zone].concat(((DATA.zones[permit.zone].permit || {also: []}).also).filter(z => DATA.zones[z] && z !== permit.zone)) : [];
 function savePermit(p){ permit = p; try { localStorage.setItem("pz-permit", JSON.stringify(p)); } catch (e) {} }
 
@@ -381,7 +375,7 @@ function locate(user){
 $("me").onclick = () => locate(true);
 
 /* ---------- address setup ---------- */
-const setup = $("setup"), street = $("street"), num = $("num"), sugg = $("sugg"), found = $("found"), manual = $("manual");
+const setup = $("setup"), street = $("street"), num = $("num"), sugg = $("sugg"), found = $("found");
 let current = null, list = [], active = -1, choice = null, seen = "", poll = null;
 function openSetup(){ setup.hidden = false; $("closeSetup").hidden = !permit; applyLang(); }
 function closeSetup(){ setup.hidden = true; }
@@ -447,15 +441,13 @@ sugg.addEventListener("click", e => { const li = e.target.closest("li"); if (li)
 num.addEventListener("input", () => { if (current) renderFound(); });
 num.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); num.blur(); } });
 $("form").addEventListener("submit", e => e.preventDefault());
-manual.addEventListener("change", () => { if (manual.value){ choose(manual.value); manual.value = ""; } });
 
 /* ---------- language ---------- */
 function applyLang(){
   const L = t();
   document.documentElement.lang = {lat:"sr-Latn",cyr:"sr-Cyrl",ru:"ru",en:"en"}[lang];
   $("t-h1").textContent = L.h1; $("t-lede").textContent = L.lede; $("t-street").textContent = L.street; $("t-num").textContent = L.num;
-  street.placeholder = L.ph; num.placeholder = L.phn; $("t-manual").textContent = L.manual; $("t-small").textContent = L.small; $("closeSetup").textContent = L.close;
-  manual.innerHTML = `<option value="">${esc(L.manualPh)}</option>` + Object.keys(DATA.zones).map(z => `<option value="${esc(z)}">${esc(zcode(z))}, ${esc(L.colors[DATA.zones[z].color])}</option>`).join("");
+  street.placeholder = L.ph; num.placeholder = L.phn; $("t-small").textContent = L.small; $("closeSetup").textContent = L.close;
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   if (current){ street.value = sname(current); seen = street.value; }
   if (choice) choose(choice);
