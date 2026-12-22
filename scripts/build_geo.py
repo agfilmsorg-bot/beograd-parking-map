@@ -262,7 +262,27 @@ def main():
             coords = [[round(c[0], 6), round(c[1], 6)] for c in (ll(x, y) for x, y in g.simplify(1.5).coords)]
             segs.append({"z": z, "s": st["lat"], "c": st["cyr"], "e": e["raw"], "p": coords})
 
-    # 3) a light area per zone for display
+    # 3) an outline per zone: the street pieces closed into one shape, gaps between blocks filled
+    def outline(z):
+        geom = unary_union([LineString([xy(*c) for c in s["p"]]).buffer(12) for s in segs if s["z"] == z])
+        geom = geom.buffer(110, join_style=2, mitre_limit=2).buffer(-110, join_style=2, mitre_limit=2).buffer(-10, join_style=2)
+        geom = geom.buffer(-30, join_style=1).buffer(30, join_style=1)  # cut thin spikes
+        polys = list(geom.geoms) if geom.geom_type == "MultiPolygon" else [geom]
+        out = []
+        for p in polys:
+            if p.area < 4000:
+                continue
+            p = Polygon(p.exterior).simplify(5)
+            out.append([[round(a, 6), round(b, 6)] for a, b in (ll(x, y) for x, y in p.exterior.coords)])
+        return out
+    outlines = {z: outline(z) for z in sorted({s["z"] for s in segs})}
+    # hand-checked outlines win where we have them (1.2 and B.1)
+    hp = ROOT / "data" / "hand" / "outlines.geojson"
+    if hp.exists():
+        for f in json.loads(hp.read_text(encoding="utf-8"))["features"]:
+            outlines[f["properties"]["zone"]] = [[[round(b, 6), round(a, 6)] for a, b in r] for r in f["geometry"]["coordinates"][:1]]
+
+    # 3b) a light area per zone for display
     areas = {}
     for z in sorted({s["z"] for s in segs}):
         geom = unary_union([LineString([xy(*c) for c in s["p"]]).buffer(14) for s in segs if s["z"] == z])
@@ -290,7 +310,7 @@ def main():
             addr[st["lat"]] = "|".join(seen.values())
 
     out = {"note": "Street pieces per subzone, built from the Parking servis street list and OpenStreetMap (ODbL). Approximate.",
-           "segments": segs, "areas": areas, "addr": addr,
+           "segments": segs, "outlines": outlines, "addr": addr,
            "coverage": {z: {"entries": r["entries"], "drawn": r["drawn"]} for z, r in report.items()}}
     (ROOT / "data" / "geo.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (ROOT / "data" / "geo_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
