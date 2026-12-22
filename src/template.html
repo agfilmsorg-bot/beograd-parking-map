@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stanarski parking · Beograd</title>
+<meta name="claude:search" content="Karta za vlasnike povlašćene (stanarske) parking-karte u Beogradu. Upišeš adresu na koju je karta izdata, sajt nađe tvoju podzonu i na mapi grada pokaže sve ulice gde možeš besplatno da parkiraš. Dugme Gde sam i dodir na mapu daju veliki status: može ili ne može. Minimalistička mapa preko celog ekrana sa karticom statusa na dnu.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Parking">
+<meta name="theme-color" content="#eef0f2">
+<!--PWA-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light;--ink:#172433;--mute:#5d6b7a;--line:rgba(23,36,51,.12);--blue:#2f6fde;--paper:#eef0f2;--off:#9aa5b1}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font:16px/1.4 Onest,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#map{position:fixed;inset:0;background:var(--paper)}
+.leaflet-tile-pane{filter:saturate(.3) brightness(1.05) contrast(.92)}
+.leaflet-container{font:12px Onest,system-ui,sans-serif;background:var(--paper)}
+.leaflet-control-attribution{background:rgba(255,255,255,.7)!important;border-radius:8px 0 0 0;color:var(--mute)!important}
+.leaflet-control-attribution a{color:var(--mute)!important}
+#top{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:500;align-items:flex-start}
+.tag{display:flex;align-items:center;gap:7px;padding:7px 11px 7px 9px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 1px 2px rgba(23,36,51,.12),0 0 0 1px var(--line);font-weight:700;font-size:14px;border:0}
+.tag.btn{cursor:pointer;font-weight:500}
+.tag.own{box-shadow:0 1px 2px rgba(23,36,51,.12),0 0 0 2px var(--ink)}
+.sw{flex:none;width:12px;height:12px;border-radius:4px}
+.ln{display:inline-block;flex:none;width:18px;border-top:3px dotted var(--off)}
+#tools{position:fixed;right:12px;bottom:var(--tools-bottom,200px);display:grid;gap:10px;z-index:700}
+.fab{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(23,36,51,.18),0 0 0 1px var(--line);cursor:pointer}
+.fab svg{width:22px;height:22px}
+#sheet{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:600;border-radius:24px;padding:18px 20px 16px;background:#fff;box-shadow:0 10px 30px rgba(23,36,51,.18),0 0 0 1px var(--line);transition:background-color .25s,color .25s;--dot:#9aa5b1}
+#sheet.ok{background:#e6f5ee;color:#0d5c3d;--dot:#1e9e6a}
+#sheet.warn{background:#fff3d3;color:#6e4d00;--dot:#e0a100}
+#sheet.no{background:#fde9e8;color:#8f1d1d;--dot:#d93a3a}
+#where{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:500;opacity:.75;margin-bottom:6px;min-height:18px}
+#where span{display:flex;align-items:center;gap:8px}
+#where i{width:8px;height:8px;border-radius:50%;background:var(--dot)}
+#back{border:0;background:none;color:inherit;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-weight:700;font-size:13px}
+#title{font-size:clamp(28px,8vw,36px);font-weight:700;line-height:1.04;letter-spacing:-.02em}
+#sub{margin-top:6px;font-size:15px;line-height:1.35}
+#note{margin-top:12px;padding-top:10px;border-top:1px solid rgba(23,36,51,.12);font-size:12px;opacity:.65}
+@media(min-width:700px){#sheet{left:auto;width:420px;right:16px}}
+.me-halo{animation:halo 2.4s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes halo{0%{opacity:.45;transform:scale(.6)}100%{opacity:0;transform:scale(1.8)}}
+@media(prefers-reduced-motion:reduce){.me-halo{animation:none;opacity:.25}#sheet{transition:none}}
+
+#setup{position:fixed;inset:0;z-index:900;background:rgba(238,240,242,.98);overflow:auto;padding:calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 24px)}
+#setup[hidden]{display:none}
+.card{max-width:520px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:clamp(28px,7vw,38px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.lede{color:var(--mute);margin:10px 0 22px}
+.langs{display:flex;flex:none;border-radius:10px;background:rgba(23,36,51,.07);padding:3px}
+.langs button{border:0;background:none;padding:6px 8px;border-radius:8px;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
+.langs button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(23,36,51,.15)}
+.row{display:grid;grid-template-columns:1fr 96px;gap:8px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:0 0 6px 2px}
+.field input,.field select{width:100%;height:54px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:0 14px;font-size:17px}
+.field input:focus,.field select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,111,222,.18)}
+#num{text-align:center}
+#sugg{margin:8px 0 0;padding:6px;list-style:none;background:#fff;border-radius:14px;box-shadow:0 10px 28px rgba(23,36,51,.16),0 0 0 1px var(--line)}
+#sugg[hidden]{display:none}
+#sugg li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 12px;border-radius:10px;cursor:pointer}
+#sugg li[aria-selected="true"]{background:rgba(47,111,222,.1)}
+#sugg .alt{color:var(--mute);font-size:14px}
+#sugg b{color:var(--blue)}
+.dots{display:flex;gap:3px;flex:none}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+#found{margin-top:18px}
+#found:empty{display:none}
+.res{background:#fff;border-radius:20px;padding:18px;box-shadow:0 0 0 1px var(--line)}
+.res .z{display:flex;align-items:center;gap:12px}
+.res .plate{flex:none;min-width:74px;height:56px;padding:0 12px;border-radius:14px;display:grid;place-items:center;font-size:28px;font-weight:700;letter-spacing:-.02em;color:#fff}
+.res .plate.c-white{background:#fff!important;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.res .plate.c-yellow{color:var(--ink)}
+.res h2{margin:0;font-size:20px;line-height:1.2}
+.res p{margin:12px 0 0;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 8px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:15px;font-weight:700}
+.go{margin-top:16px;width:100%;height:54px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+.alts{margin-top:10px;display:grid;gap:6px}
+.alts button{height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:10px;padding:0 14px}
+.msg{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 0 0 1px var(--line)}
+.msg h2{margin:0 0 4px;font-size:18px}
+.msg p{margin:0;color:var(--mute);font-size:15px}
+.manual{margin-top:20px}
+.small{margin-top:24px;font-size:13px;color:var(--mute)}
+.close{border:0;background:none;color:var(--mute);font-weight:700;cursor:pointer;padding:8px 0;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div id="map" role="application" aria-label="Map"></div>
+<div id="top"></div>
+<div id="tools">
+<button class="fab" id="me" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+</div>
+<section id="sheet" aria-live="polite">
+<div id="where"><span><i></i><b id="src"></b></span><button id="back" type="button" hidden></button></div>
+<div id="title"></div>
+<div id="sub"></div>
+<div id="note"></div>
+</section>
+
+<section id="setup" hidden>
+<div class="card">
+  <button class="close" id="closeSetup" type="button" hidden></button>
+  <div class="head">
+    <h1 id="t-h1"></h1>
+    <div class="langs" role="group" aria-label="Jezik / Језик / Язык / Language">
+      <button type="button" data-lang="lat">SR</button><button type="button" data-lang="cyr">СР</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+  <p class="lede" id="t-lede"></p>
+  <form id="form" autocomplete="off">
+    <div class="row">
+      <div class="field"><label for="street" id="t-street"></label><input id="street" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="next"></div>
+      <div class="field"><label for="num" id="t-num"></label><input id="num" type="text" spellcheck="false" maxlength="8" enterkeyhint="done"></div>
+    </div>
+  </form>
+  <ul id="sugg" role="listbox" hidden></ul>
+  <div id="found" aria-live="polite"></div>
+  <div class="manual field"><label for="manual" id="t-manual"></label><select id="manual"></select></div>
+  <p class="small" id="t-small"></p>
+</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const DATA = __DATA__;
+const GEO = __GEO__;
+const BASE = __BASE__;
+const BUILD = "__BUILD__";
+const CYR_ORDER = "абвгдђежзијклљмнњопрстћуфхцчџш";
+const LAT_LETTER = {a:"а",b:"б",v:"в",g:"г",d:"д","đ":"ђ",e:"е","ž":"ж",z:"з",i:"и",j:"ј",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",r:"р",s:"с",t:"т","ć":"ћ",u:"у",f:"ф",h:"х","č":"ч","š":"ш"};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/*__SEARCH__*/
+
+const T = {
+ ru:{h1:"Где действует твоя резидентская карта",lede:"Введи адрес, на который выдана карта. Сайт найдёт твою подзону и покажет на карте все улицы, где можно стоять бесплатно.",
+  street:"Улица",num:"Дом",ph:"например, Вишњићева",phn:"4а",found:"Твоя подзона",also:"Карта действует ещё в",only:"Только в своей подзоне",go:"Открыть карту",
+  pick:"По списку этот адрес попадает в несколько подзон. Выбери ту, что указана в твоей карте:",
+  noNum:n=>`Дома ${n} нет в списке зон`,noNumP:"Проверь номер или выбери подзону из своей карты ниже.",
+  enterNum:"Введи номер дома",enterNumP:"Улица проходит через несколько подзон.",
+  notFound:"Такой улицы нет в списке",notFoundP:"Проверь написание или выбери подзону ниже.",
+  manual:"Или выбери подзону из своей карты",manualPh:"Выбрать подзону",
+  small:"Неофициальный сайт по данным ЈКП «Паркинг сервис». На месте решают знаки и разметка.",
+  change:"Адрес",close:"← К карте",here:"Ты здесь",point:"Точка на карте",backMe:"К моему месту",
+  can:"Можно бесплатно",cannot:"Нельзя бесплатно",none:"Зоны нет в списке",
+  onStreet:(s,z)=>`${s}, подзона ${z}`,otherZone:(s,z)=>`${s}: подзона ${z}, твоя карта здесь не действует`,
+  noneP:"Рядом нет улиц из списка зон. Проверь знаки на месте.",
+  locating:"Ищу, где ты",locatingP:"Разреши доступ к геопозиции, когда браузер спросит",
+  denied:"Доступ к геопозиции запрещён",deniedP:"Включи его в настройках браузера или нажми на карту.",
+  tap:"Нажми на карту",tapP:"или кнопку «Где я», чтобы проверить место.",
+  noGeo:z=>`Подзону ${z} на карте пока не нарисовал: в списке там блоки, а не улицы.`,
+  legendOff:"чужая зона",note:v=>`Только зоны по списку Паркинг сервиса, неофициально. Знаки, часы и запреты на месте важнее. Версия ${v}`,
+  me:"Где я",colors:{purple:"фиолетовая",red:"красная",white:"белая",yellow:"жёлтая",green:"зелёная",blue:"синяя"}},
+ lat:{h1:"Gde važi tvoja povlašćena karta",lede:"Upiši adresu na koju je izdata karta. Sajt će naći tvoju podzonu i na mapi pokazati sve ulice gde možeš besplatno da parkiraš.",
+  street:"Ulica",num:"Broj",ph:"npr. Višnjićeva",phn:"4a",found:"Tvoja podzona",also:"Karta važi i u",only:"Samo u svojoj podzoni",go:"Otvori mapu",
+  pick:"Po spisku ova adresa spada u više podzona. Izaberi onu koja piše na tvojoj karti:",
+  noNum:n=>`Broja ${n} nema na spisku zona`,noNumP:"Proveri broj ili izaberi podzonu sa svoje karte ispod.",
+  enterNum:"Upiši kućni broj",enterNumP:"Ulica prolazi kroz više podzona.",
+  notFound:"Nema takve ulice na spisku",notFoundP:"Proveri kako je napisano ili izaberi podzonu ispod.",
+  manual:"Ili izaberi podzonu sa svoje karte",manualPh:"Izaberi podzonu",
+  small:"Nezvanični sajt po podacima JKP „Parking servis“. Važe znakovi i oznake na ulici.",
+  change:"Adresa",close:"← Na mapu",here:"Ovde si",point:"Tačka na mapi",backMe:"Moja lokacija",
+  can:"Besplatno možeš",cannot:"Ne možeš besplatno",none:"Nema zone na spisku",
+  onStreet:(s,z)=>`${s}, podzona ${z}`,otherZone:(s,z)=>`${s}: podzona ${z}, tvoja karta ovde ne važi`,
+  noneP:"U blizini nema ulica sa spiska zona. Proveri znakove.",
+  locating:"Tražim gde si",locatingP:"Dozvoli pristup lokaciji kada te pregledač pita",
+  denied:"Pristup lokaciji je zabranjen",deniedP:"Uključi ga u podešavanjima pregledača ili dodirni mapu.",
+  tap:"Dodirni mapu",tapP:"ili dugme „Gde sam“ da proveriš mesto.",
+  noGeo:z=>`Podzona ${z} još nije nacrtana: na spisku su blokovi, ne ulice.`,
+  legendOff:"druga zona",note:v=>`Samo zone sa spiska Parking servisa, nezvanično. Znakovi i oznake na ulici imaju prednost. Verzija ${v}`,
+  me:"Gde sam",colors:{purple:"ljubičasta",red:"crvena",white:"bela",yellow:"žuta",green:"zelena",blue:"plava"}},
+ cyr:{h1:"Где важи твоја повлашћена карта",lede:"Упиши адресу на коју је издата карта. Сајт ће наћи твоју подзону и на мапи показати све улице где можеш бесплатно да паркираш.",
+  street:"Улица",num:"Број",ph:"нпр. Вишњићева",phn:"4а",found:"Твоја подзона",also:"Карта важи и у",only:"Само у својој подзони",go:"Отвори мапу",
+  pick:"По списку ова адреса спада у више подзона. Изабери ону која пише на твојој карти:",
+  noNum:n=>`Броја ${n} нема на списку зона`,noNumP:"Провери број или изабери подзону са своје карте испод.",
+  enterNum:"Упиши кућни број",enterNumP:"Улица пролази кроз више подзона.",
+  notFound:"Нема такве улице на списку",notFoundP:"Провери како је написано или изабери подзону испод.",
+  manual:"Или изабери подзону са своје карте",manualPh:"Изабери подзону",
+  small:"Незванични сајт по подацима ЈКП „Паркинг сервис“. Важе знаци и ознаке на улици.",
+  change:"Адреса",close:"← На мапу",here:"Овде си",point:"Тачка на мапи",backMe:"Моја локација",
+  can:"Бесплатно можеш",cannot:"Не можеш бесплатно",none:"Нема зоне на списку",
+  onStreet:(s,z)=>`${s}, подзона ${z}`,otherZone:(s,z)=>`${s}: подзона ${z}, твоја карта овде не важи`,
+  noneP:"У близини нема улица са списка зона. Провери знаке.",
+  locating:"Тражим где си",locatingP:"Дозволи приступ локацији када те прегледач пита",
+  denied:"Приступ локацији је забрањен",deniedP:"Укључи га у подешавањима прегледача или додирни мапу.",
+  tap:"Додирни мапу",tapP:"или дугме „Где сам“ да провериш место.",
+  noGeo:z=>`Подзона ${z} још није нацртана: на списку су блокови, не улице.`,
+  legendOff:"друга зона",note:v=>`Само зоне са списка Паркинг сервиса, незванично. Знаци и ознаке на улици имају предност. Верзија ${v}`,
+  me:"Где сам",colors:{purple:"љубичаста",red:"црвена",white:"бела",yellow:"жута",green:"зелена",blue:"плава"}},
+ en:{h1:"Where your resident permit works",lede:"Enter the address your permit was issued for. The site finds your subzone and shows every street on the map where you can park for free.",
+  street:"Street",num:"No.",ph:"e.g. Višnjićeva",phn:"4a",found:"Your subzone",also:"The permit also works in",only:"Only in your own subzone",go:"Open the map",
+  pick:"On the list this address falls into more than one subzone. Pick the one printed on your permit:",
+  noNum:n=>`No. ${n} isn't on the zone list`,noNumP:"Check the number, or pick your permit's subzone below.",
+  enterNum:"Enter the house number",enterNumP:"This street runs through several subzones.",
+  notFound:"That street isn't on the list",notFoundP:"Check the spelling, or pick your subzone below.",
+  manual:"Or pick the subzone from your permit",manualPh:"Pick a subzone",
+  small:"Unofficial site based on JKP Parking servis data. Street signs and markings always take priority.",
+  change:"Address",close:"← Back to map",here:"You are here",point:"Point on the map",backMe:"My location",
+  can:"Free for you",cannot:"Not free for you",none:"No listed zone",
+  onStreet:(s,z)=>`${s}, subzone ${z}`,otherZone:(s,z)=>`${s}: subzone ${z}, your permit doesn't work here`,
+  noneP:"No streets from the zone list nearby. Check the signs.",
+  locating:"Finding you",locatingP:"Allow location access when the browser asks",
+  denied:"Location access is blocked",deniedP:"Turn it on in browser settings, or tap the map.",
+  tap:"Tap the map",tapP:"or the location button to check a spot.",
+  noGeo:z=>`Subzone ${z} isn't drawn yet: the list gives blocks there, not streets.`,
+  legendOff:"other zone",note:v=>`Listed Parking servis zones only, unofficial. Signs and markings always take priority. Version ${v}`,
+  me:"My location",colors:{purple:"purple",red:"red",white:"white",yellow:"yellow",green:"green",blue:"blue"}}
+};
+let lang = "ru";
+try { const s = localStorage.getItem("pz-lang"); if (s && T[s]) lang = s; else throw 0; }
+catch (e) { const n = (navigator.language||"").toLowerCase(); lang = n.startsWith("ru") ? "ru" : n.startsWith("sr-latn") ? "lat" : n.startsWith("sr") ? "cyr" : n.startsWith("en") ? "en" : "lat"; }
+const cyrUI = () => lang === "cyr" || lang === "ru";
+const t = () => T[lang];
+const zcode = z => cyrUI() ? DATA.zones[z].cyr : z;
+const sname = s => cyrUI() ? s.cyr : s.lat;
+const salt = s => cyrUI() ? s.lat : s.cyr;
+const COL = {purple:"#7b3fb0",red:"#d93a3a",white:"#2a8fd6",yellow:"#e3a600",green:"#1f9a5b",blue:"#2363c9"};
+const zcol = z => COL[DATA.zones[z].color];
+const dot = z => `<i class="dot" style="background:${zcol(z)}"></i>`;
+const $ = id => document.getElementById(id);
+
+/* ---------- saved permit ---------- */
+let permit = null;
+try { permit = JSON.parse(localStorage.getItem("pz-permit") || "null"); } catch (e) {}
+if (permit && !DATA.zones[permit.zone]) permit = null;
+const validZones = () => permit ? [permit.zone].concat(((DATA.zones[permit.zone].permit || {also: []}).also).filter(z => DATA.zones[z] && z !== permit.zone)) : [];
+function savePermit(p){ permit = p; try { localStorage.setItem("pz-permit", JSON.stringify(p)); } catch (e) {} }
+
+/* ---------- geometry ---------- */
+const LAT0 = 44.81, LON0 = 20.46, MO = 111320 * Math.cos(LAT0 * Math.PI / 180), ML = 111320;
+const XY = (la, lo) => [(lo - LON0) * MO, (la - LAT0) * ML];
+const SEGS = GEO.segments.map(s => ({z: s.z, s: s.s, c: s.c, p: s.p, xy: s.p.map(q => XY(q[0], q[1]))}));
+function distSeg(px, py, a, b){
+  const dx = b[0]-a[0], dy = b[1]-a[1], L2 = dx*dx + dy*dy;
+  let u = L2 ? ((px-a[0])*dx + (py-a[1])*dy) / L2 : 0; u = Math.max(0, Math.min(1, u));
+  const x = a[0] + u*dx - px, y = a[1] + u*dy - py; return Math.sqrt(x*x + y*y);
+}
+function segDist(s, px, py){ let d = 1e9; for (let i = 1; i < s.xy.length; i++) d = Math.min(d, distSeg(px, py, s.xy[i-1], s.xy[i])); return d; }
+function check(la, lo){
+  const V = new Set(validZones()), [px, py] = XY(la, lo);
+  let best = null, bd = 22, bestV = null, bdV = 16;
+  for (const s of SEGS){
+    const d = segDist(s, px, py);
+    if (d < bd){ bd = d; best = s; }
+    if (V.has(s.z) && d < bdV){ bdV = d; bestV = s; }
+  }
+  const nm = s => cyrUI() ? s.c : s.s;
+  if (bestV) return {k: "ok", title: t().can, sub: t().onStreet(nm(bestV), zcode(bestV.z))};
+  if (!best) return {k: "warn", title: t().none, sub: t().noneP};
+  if (V.has(best.z)) return {k: "ok", title: t().can, sub: t().onStreet(nm(best), zcode(best.z))};
+  return {k: "no", title: t().cannot, sub: t().otherZone(nm(best), zcode(best.z))};
+}
+
+/* ---------- map ---------- */
+const map = L.map("map", {zoomControl: false, preferCanvas: true}).setView([44.814, 20.462], 15);
+map.setView([44.814, 20.462], 15);
+const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "© OpenStreetMap"}).addTo(map);
+const baseLayer = L.layerGroup().addTo(map);
+try {
+  const r = L.canvas({padding: .5});
+  BASE.forEach(f => { const pts = []; for (let i = 0; i < f.length; i += 2) pts.push([f[i], f[i+1]]); L.polyline(pts, {renderer: r, color: "#c9cfd6", weight: 2, interactive: false}).addTo(baseLayer); });
+} catch (e) {}
+let tileOk = false;
+tiles.on("tileload", () => { if (!tileOk){ tileOk = true; map.removeLayer(baseLayer); } });
+const zoneLayer = L.layerGroup().addTo(map);
+function drawZones(){
+  zoneLayer.clearLayers();
+  const V = new Set(validZones()), r = L.canvas({padding: .5});
+  try {
+    Object.keys(GEO.areas).forEach(z => { if (!V.has(z)) return;
+      GEO.areas[z].forEach(p => L.polygon(p, {renderer: r, stroke: false, fillColor: zcol(z), fillOpacity: .12, interactive: false}).addTo(zoneLayer)); });
+    SEGS.forEach(s => { if (!V.has(s.z)) L.polyline(s.p, {renderer: r, color: "#9aa5b1", weight: 2, dashArray: "2 5", interactive: false}).addTo(zoneLayer); });
+    SEGS.forEach(s => { if (V.has(s.z)) L.polyline(s.p, {renderer: r, color: zcol(s.z), weight: 5, opacity: .9, lineCap: "round", interactive: false}).addTo(zoneLayer); });
+  } catch (e) {}
+}
+function fitOwn(){
+  const own = SEGS.filter(s => permit && s.z === permit.zone);
+  if (own.length) try { map.fitBounds(L.latLngBounds(own.flatMap(s => s.p)), {padding: [40, 40], maxZoom: 16}); } catch (e) {}
+}
+
+/* ---------- status sheet ---------- */
+const sheet = $("sheet");
+let mode = "loc", meLL = null, tapMarker = null, meMarker = null;
+function show(st, src){ sheet.className = st.k || ""; $("title").textContent = st.title; $("sub").textContent = st.sub; $("src").textContent = src || ""; placeTools(); }
+function placeTools(){ const h = sheet.getBoundingClientRect(); document.documentElement.style.setProperty("--tools-bottom", Math.max(80, innerHeight - h.top + 12) + "px"); }
+addEventListener("resize", placeTools);
+function topBar(){
+  const V = validZones();
+  $("top").innerHTML = V.map((z, i) => `<span class="tag${i === 0 ? " own" : ""}"><i class="sw" style="background:${zcol(z)}"></i>${esc(zcode(z))}</span>`).join("") +
+    `<span class="tag" style="font-weight:500"><i class="ln"></i>${esc(t().legendOff)}</span><button class="tag btn" id="chg" type="button">${esc(t().change)}</button>`;
+  $("chg").onclick = openSetup;
+  $("me").setAttribute("aria-label", t().me); $("me").title = t().me;
+  $("note").textContent = t().note(BUILD);
+  $("back").textContent = t().backMe;
+}
+const meIcon = () => L.divIcon({className: "", iconSize: [40, 40], iconAnchor: [20, 20], html: '<svg width="40" height="40" viewBox="0 0 40 40"><circle class="me-halo" cx="20" cy="20" r="16" fill="#2f6fde" opacity=".3"/><circle cx="20" cy="20" r="8" fill="#2f6fde" stroke="#fff" stroke-width="3"/></svg>'});
+function setMe(la, lo){
+  meLL = [la, lo];
+  if (!meMarker) meMarker = L.marker(meLL, {icon: meIcon(), interactive: false}).addTo(map); else meMarker.setLatLng(meLL);
+  if (mode === "loc") show(check(la, lo), t().here);
+}
+map.on("click", e => {
+  mode = "tap";
+  if (!tapMarker) tapMarker = L.circleMarker(e.latlng, {radius: 8, color: "#172433", weight: 3, fillColor: "#fff", fillOpacity: 1}).addTo(map); else tapMarker.setLatLng(e.latlng);
+  show(check(e.latlng.lat, e.latlng.lng), t().point);
+  $("back").hidden = !meLL;
+});
+$("back").onclick = () => { mode = "loc"; if (tapMarker){ map.removeLayer(tapMarker); tapMarker = null; } $("back").hidden = true; if (meLL){ setMe(meLL[0], meLL[1]); map.panTo(meLL); } };
+let watching = false;
+function locate(user){
+  if (!navigator.geolocation){ show({title: t().tap, sub: t().tapP}); return; }
+  if (!meLL && mode === "loc") show({title: t().locating, sub: t().locatingP});
+  const ok = p => { setMe(p.coords.latitude, p.coords.longitude); if (user){ mode = "loc"; map.setView(meLL, Math.max(map.getZoom(), 16)); show(check(meLL[0], meLL[1]), t().here); $("back").hidden = true; } };
+  const bad = err => { if (meLL || mode === "tap") return; show(err && err.code === 1 ? {title: t().denied, sub: t().deniedP} : {title: t().tap, sub: t().tapP}); };
+  try {
+    navigator.geolocation.getCurrentPosition(ok, bad, {enableHighAccuracy: true, timeout: 12000, maximumAge: 15000});
+    if (!watching){ watching = true; navigator.geolocation.watchPosition(p => setMe(p.coords.latitude, p.coords.longitude), () => {}, {enableHighAccuracy: true, maximumAge: 10000}); }
+  } catch (e) { bad(); }
+}
+$("me").onclick = () => locate(true);
+
+/* ---------- address setup ---------- */
+const setup = $("setup"), street = $("street"), num = $("num"), sugg = $("sugg"), found = $("found"), manual = $("manual");
+let current = null, list = [], active = -1, choice = null, seen = "", poll = null;
+function openSetup(){ setup.hidden = false; $("closeSetup").hidden = !permit; applyLang(); }
+function closeSetup(){ setup.hidden = true; }
+$("closeSetup").onclick = closeSetup;
+function zoneCard(z){
+  const Z = DATA.zones[z], also = ((Z.permit || {also: []}).also).filter(c => DATA.zones[c] && c !== z);
+  const geo = SEGS.some(s => s.z === z);
+  return `<div class="res"><div class="z"><span class="plate c-${Z.color}" style="background:${zcol(z)}">${esc(zcode(z))}</span><div><h2>${esc(t().found)} ${esc(zcode(z))}</h2><div style="color:var(--mute)">${esc(t().colors[Z.color])}</div></div></div>
+    <p>${esc(also.length ? t().also : t().only)}</p>${also.length ? `<div class="chips">${also.map(c => `<span class="chip">${dot(c)}${esc(zcode(c))}</span>`).join("")}</div>` : ""}
+    ${geo ? "" : `<p>${esc(t().noGeo(zcode(z)))}</p>`}
+    <button class="go" type="button" id="go">${esc(t().go)}</button></div>`;
+}
+function choose(z){
+  choice = z; found.innerHTML = zoneCard(z);
+  $("go").onclick = () => { savePermit({zone: z, street: current ? current.lat : null, num: num.value.trim()}); closeSetup(); start(); };
+}
+function renderFound(){
+  choice = null;
+  if (!current){ found.innerHTML = ""; return; }
+  const s = current, h = parseNum(num.value);
+  let zs;
+  if (!h){
+    if (s.zones.length === 1) zs = s.zones;
+    else { found.innerHTML = `<div class="msg"><h2>${esc(t().enterNum)}</h2><p>${esc(t().enterNumP)}</p></div>`; return; }
+  } else {
+    zs = [...new Set(s.entries.filter(e => matches(e, h)).map(e => e.zone))];
+    if (!zs.length){ found.innerHTML = `<div class="msg"><h2>${esc(t().noNum(h.text))}</h2><p>${esc(t().noNumP)}</p></div>`; return; }
+  }
+  if (zs.length === 1){ choose(zs[0]); return; }
+  found.innerHTML = `<div class="msg"><p>${esc(t().pick)}</p><div class="alts">${zs.map(z => `<button type="button" data-z="${esc(z)}">${dot(z)}${esc(zcode(z))}</button>`).join("")}</div></div>`;
+  found.querySelectorAll("[data-z]").forEach(b => b.onclick = () => choose(b.dataset.z));
+}
+function closeSugg(){ sugg.hidden = true; street.setAttribute("aria-expanded","false"); }
+function showSugg(items){
+  list = items; active = items.length ? 0 : -1;
+  if (!items.length){ closeSugg(); return; }
+  sugg.innerHTML = items.map((s,i) => `<li role="option" data-i="${s.i}" aria-selected="${i===active}"><span><span>${hl(sname(s))}</span><br><span class="alt">${hl(salt(s))}</span></span><span class="dots">${s.zones.map(dot).join("")}</span></li>`).join("");
+  sugg.hidden = false; street.setAttribute("aria-expanded","true");
+}
+function setActive(i){ if (!list.length) return; active = (i + list.length) % list.length; [...sugg.children].forEach((li,k) => li.setAttribute("aria-selected", k === active)); }
+function splitInput(q){ const m = q.match(/^(.*?\D)\s+(\d+\s*[^\d\s]?)$/); return m ? [m[1], m[2].replace(/\s+/g,"")] : [q, null]; }
+function pickStreet(s, n){ current = s; street.value = sname(s); seen = street.value; if (n != null) num.value = n; closeSugg(); renderFound(); if (!num.value) num.focus(); }
+function onType(){
+  const v = street.value; if (v === seen) return; seen = v;
+  if (current && v === sname(current)) return;
+  current = null; found.innerHTML = "";
+  let items = suggest(v);
+  if (!items.length){ const [a] = splitInput(v); if (a !== v) items = suggest(a); }
+  showSugg(items);
+  if (v.trim().length > 2 && !items.length) found.innerHTML = `<div class="msg"><h2>${esc(t().notFound)}</h2><p>${esc(t().notFoundP)}</p></div>`;
+}
+["input","keyup","compositionend","change","paste","cut"].forEach(ev => street.addEventListener(ev, () => setTimeout(onType, 0)));
+street.addEventListener("focus", () => { clearInterval(poll); poll = setInterval(onType, 250); });
+street.addEventListener("blur", () => clearInterval(poll));
+street.addEventListener("keydown", e => {
+  if (e.key === "ArrowDown"){ e.preventDefault(); setActive(active+1); }
+  else if (e.key === "ArrowUp"){ e.preventDefault(); setActive(active-1); }
+  else if (e.key === "Escape") closeSugg();
+  else if (e.key === "Enter"){ e.preventDefault(); if (!sugg.hidden && list[active]) pickStreet(list[active], splitInput(street.value)[1]); }
+});
+sugg.addEventListener("mousedown", e => e.preventDefault());
+sugg.addEventListener("click", e => { const li = e.target.closest("li"); if (li) pickStreet(DATA.streets[+li.dataset.i], splitInput(street.value)[1]); });
+num.addEventListener("input", () => { if (current) renderFound(); });
+num.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); num.blur(); } });
+$("form").addEventListener("submit", e => e.preventDefault());
+manual.addEventListener("change", () => { if (manual.value){ choose(manual.value); manual.value = ""; } });
+
+/* ---------- language ---------- */
+function applyLang(){
+  const L = t();
+  document.documentElement.lang = {lat:"sr-Latn",cyr:"sr-Cyrl",ru:"ru",en:"en"}[lang];
+  $("t-h1").textContent = L.h1; $("t-lede").textContent = L.lede; $("t-street").textContent = L.street; $("t-num").textContent = L.num;
+  street.placeholder = L.ph; num.placeholder = L.phn; $("t-manual").textContent = L.manual; $("t-small").textContent = L.small; $("closeSetup").textContent = L.close;
+  manual.innerHTML = `<option value="">${esc(L.manualPh)}</option>` + Object.keys(DATA.zones).map(z => `<option value="${esc(z)}">${esc(zcode(z))}, ${esc(L.colors[DATA.zones[z].color])}</option>`).join("");
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  if (current){ street.value = sname(current); seen = street.value; }
+  if (choice) choose(choice);
+  if (permit){ topBar(); if (meLL && mode === "loc") show(check(meLL[0], meLL[1]), L.here); }
+}
+document.querySelectorAll(".langs button").forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem("pz-lang", lang); } catch (e) {} applyLang(); });
+
+function start(){
+  drawZones(); topBar(); fitOwn();
+  show({title: t().tap, sub: t().tapP});
+  locate(false);
+}
+applyLang();
+if (permit) start(); else { topBar && 0; openSetup(); }
+window.__pz = {DATA, GEO, check, suggest, parseNum, matches, savePermit, start, validZones};
+}
+</script>
+</body>
+</html>

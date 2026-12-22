@@ -1,0 +1,27 @@
+name: Refresh Parking servis data
+on:
+  schedule:
+    - cron: "17 4 * * 1"   # every Monday 04:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download pages and rebuild
+        run: python3 scripts/build.py --fetch --pwa
+      - name: Commit if the street list or rules changed
+        run: |
+          git add -A data site
+          if git diff --cached --quiet -- data/raw; then
+            echo "No changes on Parking servis pages"; exit 0
+          fi
+          git config user.name "parking-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Refresh Parking servis data $(date -u +%Y-%m-%d)"
+          git push

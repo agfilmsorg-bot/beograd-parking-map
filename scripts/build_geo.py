@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Turn the official street list (data/zones.json) into map geometry.
+
+For every street entry of every subzone:
+  - find the street in OpenStreetMap (data/osm/streets.json) by name,
+  - keep only the part of Belgrade where that subzone lies,
+  - if the entry lists house numbers, cut the street between the first and
+    last matching address (data/osm/addresses.json),
+  - write the street pieces per subzone to data/geo.json.
+
+Needs: shapely (pip install shapely).
+OSM data © OpenStreetMap contributors, ODbL.
+"""
+import json, math, re, sys, unicodedata
+from pathlib import Path
+from shapely.geometry import LineString, MultiLineString, Point
+from shapely.ops import linemerge, unary_union, substring
+
+ROOT = Path(__file__).resolve().parent.parent
+LAT0, LON0 = 44.81, 20.46
+ML = 111320.0
+MO = ML * math.cos(math.radians(LAT0))
+
+
+def xy(la, lo):
+    return ((lo - LON0) * MO, (la - LAT0) * ML)
+
+
+def ll(x, y):
+    return (LAT0 + y / ML, LON0 + x / MO)
+
+
+C2L = {"а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "ђ": "dj", "е": "e", "ж": "z", "з": "z", "и": "i",
+       "ј": "j", "к": "k", "л": "l", "љ": "lj", "м": "m", "н": "n", "њ": "nj", "о": "o", "п": "p", "р": "r",
+       "с": "s", "т": "t", "ћ": "c", "у": "u", "ф": "f", "х": "h", "ц": "c", "ч": "c", "џ": "dz", "ш": "s"}
+
+
+def fold(s):
+    s = s.lower()
+    s = "".join(C2L.get(ch, ch) for ch in s)
+    s = s.replace("dž", "dz").replace("č", "c").replace("ć", "c").replace("š", "s").replace("ž", "z").replace("đ", "dj")
+    s = unicodedata.normalize("NFD", s)
+    s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+    s = s.replace("dj", "d")
+    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
+    return s
+
+
+def loose(s):
+    return fold(s).replace("dz", "d").replace("j", "")
+
+
+CYR_ORDER = "абвгдђежзијклљмнњопрстћуфхцчџш"
+LAT_LETTER = {"a": "а", "b": "б", "v": "в", "g": "г", "d": "д", "đ": "ђ", "e": "е", "ž": "ж", "z": "з", "i": "и",
+              "j": "ј", "k": "к", "l": "л", "m": "м", "n": "н", "o": "о", "p": "п", "r": "р", "s": "с", "t": "т",
+              "ć": "ћ", "u": "у", "f": "ф", "h": "х", "č": "ч", "š": "ш"}
+
+
+def parse_hn(s):
+    m = re.match(r"^\s*(\d+)\s*([^\d\s/,;\-]?)", s.lower())
+    if not m:
+        return None
+    ch = m.group(2)
+    li = 0
+    if ch:
+        if ch == "c":
+            li = 3
+        else:
+            cy = LAT_LETTER.get(ch, ch)
+            li = CYR_ORDER.index(cy) + 1 if cy in CYR_ORDER else 0
+    return int(m.group(1)), li
+
+
+def in_range(r, h):
+    a, al, b, bl = r
+    n, l = h
+    if b is None:
+        return n == a and (al == 0 or l == al)
+    if a % 2 == b % 2 and n % 2 != a % 2:
+        return False
+    lo = n >= a if al == 0 else (n > a or (n == a and l >= al))
+    hi = n <= b if bl == 0 else (n < b or (n == b and l <= bl))
+    return lo and hi
+
+
+# Where each group of subzones lies (lat0, lon0, lat1, lon1)
+BOX_OLD = (44.765, 20.433, 44.840, 20.520)
+BOX_NB = (44.783, 20.378, 44.836, 20.440)
+BOX_ZEMUN = (44.828, 20.390, 44.860, 20.425)
+NB_ZONES = {"3.13", "3.14", "3.15", "3.17", "3.20", "4.1", "4.2", "4.3", "4.5"}
+ZEMUN_ZONES = {"3.18", "3.19"}
+
+
+def box_for(zone, zemun):
+    if zemun or zone in ZEMUN_ZONES:
+        return BOX_ZEMUN
+    if zone in NB_ZONES:
+        return BOX_NB
+    return BOX_OLD
+
+
+def inside(box, la, lo):
+    return box[0] <= la <= box[2] and box[1] <= lo <= box[3]
+
+
+def main():
+    zones = json.loads((ROOT / "data" / "zones.json").read_text(encoding="utf-8"))
+    osm = json.loads((ROOT / "data" / "osm" / "streets.json").read_text(encoding="utf-8"))
+    adr = json.loads((ROOT / "data" / "osm" / "addresses.json").read_text(encoding="utf-8"))
+
+    by_fold, by_loose, by_tight = {}, {}, {}
+    for name in osm:
+        by_fold.setdefault(fold(name), []).append(name)
+        by_loose.setdefault(loose(name), []).append(name)
+        by_tight.setdefault(loose(name).replace(" ", ""), []).append(name)
+    adr_fold = {}
+    for name, items in adr.items():
+        adr_fold.setdefault(fold(name), []).extend(items)
+        adr_fold.setdefault(loose(name).replace(" ", ""), []).extend(items)
+
+    # 1) collect candidate ways per entry
+    cand = []  # (zone, street, entry, [LineString...])
+    for st in zones["streets"]:
+        zemun = st["lat"].endswith("(Zemun)")
+        base = re.sub(r"\s*\(.*\)$", "", st["lat"])
+        names = by_fold.get(fold(base)) or by_loose.get(loose(base)) or by_tight.get(loose(base).replace(" ", "")) or []
+        for e in st["entries"]:
+            box = box_for(e["zone"], zemun)
+            lines = []
+            for nm in names:
+                rec = osm[nm]
+                for wid, refs in rec["ways"].items():
+                    pts = [rec["nodes"][r] for r in refs if r in rec["nodes"]]
+                    if len(pts) < 2:
+                        continue
+                    mid = pts[len(pts) // 2]
+                    if not inside(box, mid[0], mid[1]):
+                        continue
+                    lines.append((wid, LineString([xy(*p) for p in pts])))
+            cand.append((e["zone"], st, e, lines))
+
+    # 2) per zone: drop far-away clusters (same street name elsewhere in town)
+    zone_pts = {}
+    for z, st, e, lines in cand:
+        for _, ln in lines:
+            c = ln.centroid
+            zone_pts.setdefault(z, []).append((c.x, c.y))
+    med = {}
+    for z, pts in zone_pts.items():
+        xs = sorted(p[0] for p in pts); ys = sorted(p[1] for p in pts)
+        med[z] = (xs[len(xs) // 2], ys[len(ys) // 2])
+
+    segs, report, raw = [], {}, []
+    for z, st, e, lines in cand:
+        rep = report.setdefault(z, {"entries": 0, "drawn": 0, "missing": []})
+        rep["entries"] += 1
+        mz = med.get(z)
+        lines = [ln for _, ln in lines if mz and Point(mz).distance(ln.centroid) < 2600]
+        if not lines:
+            rep["missing"].append(e["raw"] + " (no street in OSM)")
+            continue
+        u = unary_union(lines)
+        merged = linemerge(u) if u.geom_type == "MultiLineString" else u
+        parts = list(merged.geoms) if hasattr(merged, "geoms") else [merged]
+        if e.get("all"):
+            pieces = parts
+        elif e.get("ranges"):
+            base = re.sub(r"\s*\(.*\)$", "", st["lat"])
+            pts = []
+            for hn, la, lo in adr_fold.get(fold(base)) or adr_fold.get(loose(base).replace(" ", ""), []):
+                h = parse_hn(hn)
+                if h and any(in_range(r, h) for r in e["ranges"]):
+                    pts.append(Point(*xy(la, lo)))
+            pieces = []
+            for part in parts:
+                near = [part.project(p) for p in pts if part.distance(p) < 70]
+                if not near:
+                    continue
+                a = max(0.0, min(near) - 25); b = min(part.length, max(near) + 25)
+                if b - a < 30:
+                    mid = (a + b) / 2; a = max(0.0, mid - 30); b = min(part.length, mid + 30)
+                pieces.append(substring(part, a, b))
+            if not pieces:
+                rep["missing"].append(e["raw"] + " (no matching house numbers in OSM)")
+                continue
+        else:
+            rep["missing"].append(e["raw"] + " (by block, not drawn)")
+            continue
+        rep["drawn"] += 1
+        for p in pieces:
+            if p.length >= 5:
+                raw.append((z, st, e, p))
+
+    # A street listed whole can run far beyond the zone (Dunavska, long boulevards):
+    # keep only the part near the zone's other streets.
+    LONG = 700
+    core = {}
+    for z in {r[0] for r in raw}:
+        short = [p for zz, st, e, p in raw if zz == z and not (e.get("all") and p.length > LONG)]
+        if len(short) >= 3:
+            core[z] = unary_union(short).convex_hull.buffer(60)
+    for z, st, e, p in raw:
+        geoms = [p]
+        if e.get("all") and p.length > LONG and z in core:
+            c = p.intersection(core[z])
+            geoms = [g for g in (c.geoms if hasattr(c, "geoms") else [c]) if g.geom_type == "LineString" and g.length >= 5]
+            if not geoms:
+                continue
+        for g in geoms:
+            coords = [[round(c[0], 6), round(c[1], 6)] for c in (ll(x, y) for x, y in g.simplify(1.5).coords)]
+            segs.append({"z": z, "s": st["lat"], "c": st["cyr"], "e": e["raw"], "p": coords})
+
+    # 3) a light area per zone for display
+    areas = {}
+    for z in sorted({s["z"] for s in segs}):
+        geom = unary_union([LineString([xy(*c) for c in s["p"]]).buffer(14) for s in segs if s["z"] == z])
+        area = geom.buffer(70, join_style=2).buffer(-60, join_style=2).simplify(4)
+        def ring(r):
+            return [[round(a, 6), round(b, 6)] for a, b in (ll(x, y) for x, y in r.coords)]
+        polys = list(area.geoms) if area.geom_type == "MultiPolygon" else [area]
+        areas[z] = [[ring(p.exterior)] + [ring(h) for h in p.interiors if h.length > 300] for p in polys if p.area > 2000]
+
+    out = {"note": "Street pieces per subzone, built from the Parking servis street list and OpenStreetMap (ODbL). Approximate.",
+           "segments": segs, "areas": areas,
+           "coverage": {z: {"entries": r["entries"], "drawn": r["drawn"]} for z, r in report.items()}}
+    (ROOT / "data" / "geo.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (ROOT / "data" / "geo_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    tot_e = sum(r["entries"] for r in report.values()); tot_d = sum(r["drawn"] for r in report.values())
+    print(f"{len(segs)} pieces; drew {tot_d} of {tot_e} street entries")
+    for z, r in report.items():
+        print(f"  {z:7s} {r['drawn']:3d}/{r['entries']:3d}")
+
+
+if __name__ == "__main__":
+    main()
+
+
+def basemap():
+    """Grey street lines for the map background (used when map tiles can't load)."""
+    from shapely.geometry import LineString as LS
+    osm = json.loads((ROOT / "data" / "osm" / "streets.json").read_text(encoding="utf-8"))
+    out = []
+    for rec in osm.values():
+        for refs in rec["ways"].values():
+            pts = [rec["nodes"][r] for r in refs if r in rec["nodes"]]
+            if len(pts) < 2:
+                continue
+            ln = LS([xy(*p) for p in pts]).simplify(3)
+            flat = []
+            for x, y in ln.coords:
+                la, lo = ll(x, y)
+                flat += [round(la, 5), round(lo, 5)]
+            out.append(flat)
+    (ROOT / "data" / "basemap.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+    print("basemap lines:", len(out))
+
+
+if __name__ == "__main__" and "--basemap" in sys.argv:
+    basemap()

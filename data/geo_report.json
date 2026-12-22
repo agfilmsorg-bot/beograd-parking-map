@@ -1,0 +1,304 @@
+{
+ "2.0": {
+  "entries": 61,
+  "drawn": 55,
+  "missing": [
+   "BRAĆE KRSMANOVIĆA (no street in OSM)",
+   "KARNEDŽIJEVA (no street in OSM)",
+   "KOSOVSKA (BB) (by block, not drawn)",
+   "MOSTARSKA (no street in OSM)",
+   "SAVSKI TRG (2) (no matching house numbers in OSM)",
+   "ZVORNIČKA (1-3) (no matching house numbers in OSM)"
+  ]
+ },
+ "3.19": {
+  "entries": 26,
+  "drawn": 24,
+  "missing": [
+   "SAVSKA-ZEMUN (no street in OSM)",
+   "ŠTROSMAJEROVA (no street in OSM)"
+  ]
+ },
+ "3.8": {
+  "entries": 37,
+  "drawn": 36,
+  "missing": [
+   "HVARSKA (no street in OSM)"
+  ]
+ },
+ "2.1": {
+  "entries": 23,
+  "drawn": 17,
+  "missing": [
+   "BULEVAR KR. A. I KARAĐORĐEVIĆA (1-17 2-8) (no street in OSM)",
+   "BULEVAR KR. A. I KARAĐORĐEVIĆA (17A-27 10-34) (no street in OSM)",
+   "BULEVAR KR. A. I KARAĐORĐEVIĆA (31-37 36-70) (no street in OSM)",
+   "SAVSKA (1-17 2) (no street in OSM)",
+   "SAVSKA (17A-27 4-12) (no street in OSM)",
+   "SAVSKA (31 - 37) (no street in OSM)"
+  ]
+ },
+ "3.14": {
+  "entries": 20,
+  "drawn": 0,
+  "missing": [
+   "ALEKSANDRA TIJANIĆA(blok 30) (by block, not drawn)",
+   "ANTIFAŠISTIČKE BORBE (blok 21) (by block, not drawn)",
+   "ANTIFAŠISTIČKE BORBE (blok 22) (by block, not drawn)",
+   "ANTIFAŠISTIČKE BORBE (blok 25) (by block, not drawn)",
+   "BULEVAR ARSENIJA ČARNOJEVIĆA (blok 22) (by block, not drawn)",
+   "BULEVAR ARSENIJA ČARNOJEVIĆA(blok 25) (by block, not drawn)",
+   "BULEVAR ARSENIJA ČARNOJEVIĆA(blok 29) (by block, not drawn)",
+   "BULEVAR MIHAJLA PUPINA (Blok 12) (by block, not drawn)",
+   "BULEVAR MIHAJLA PUPINA (blok 21) (by block, not drawn)",
+   "BULEVAR MIHAJLA PUPINA (blok 30) (by block, not drawn)",
+   "BULEVAR UMETNOSTI(blok 29) (by block, not drawn)",
+   "BULEVAR UMETNOSTI(blok 30) (by block, not drawn)",
+   "BULEVAR ZORANA ĐINĐIĆA (blok 21) (by block, not drawn)",
+   "BULEVAR ZORANA ĐINĐIĆA (blok 22) (by block, not drawn)",
+   "BULEVAR ZORANA ĐINĐIĆA (blok 29) (by block, not drawn)",
+   "BULEVAR ZORANA ĐINĐIĆA (blok 30) (by block, not drawn)",
+   "MILENTIJA POPOVIĆA (blok 21) (by block, not drawn)",
+   "MILENTIJA POPOVIĆA (blok 22) (by block, not drawn)",
+   "ŠPANSKIH BORACA(blok 29) (by block, not drawn)",
+   "ŠPANSKIH BORACA(blok 30) (by block, not drawn)"
+  ]
+ },
+ "2.2": {
+  "entries": 34,
+  "drawn": 33,
+  "missing": [
+   "CARA NIKOLAJA DRUGOG (1-25) (no street in OSM)"
+  ]
+ },
+ "3.10": {
+  "entries": 34,
+  "drawn": 31,
+  "missing": [
+   "NOVA 501 (no street in OSM)",
+   "RIJEČKA (no street in OSM)",
+   "VOJVODE HRVOJA (no street in OSM)"
+  ]
+ },
+ "A.3": {
+  "entries": 42,
+  "drawn": 42,
+  "missing": []
+ },
+ "3.4": {
+  "entries": 57,
+  "drawn": 55,
+  "missing": [
+   "IGMANSKA (15-17 10-12) (no street in OSM)",
+   "IGMANSKA(1-13 2-8) (no street in OSM)"
+  ]
+ },
+ "3.15": {
+  "entries": 15,
+  "drawn": 0,
+  "missing": [
+   "ANTIFAŠISTIČKE BORBE (blok 23) (by block, not drawn)",
+   "BULEVAR ARSENIJA ČARNOJEVIĆA (blok 19a) (by block, not drawn)",
+   "BULEVAR ARSENIJA ČARNOJEVIĆA (blok 23) (by block, not drawn)",
+   "BULEVAR ARSENIJA ČARNOJEVIĆA (blok 24) (by block, not drawn)",
+   "BULEVAR ARSENIJA ČARNOJEVIĆA(blok 28) (by block, not drawn)",
+   "BULEVAR UMETNOSTI(blok 28) (by block, not drawn)",
+   "MILENTIJA POPOVIĆA (blok 19a) (by block, not drawn)",
+   "MILENTIJA POPOVIĆA (blok 23) (by block, not drawn)",
+   "MILUTINA MILANKOVIĆA (blok 23) (by block, not drawn)",
+   "MILUTINA MILANKOVIĆA (blok 24) (by block, not drawn)",
+   "MILUTINA MILANKOVIĆA (blok 43) (by block, not drawn)",
+   "MILUTINA MILANKOVIĆA(blok 28) (by block, not drawn)",
+   "VLADIMIRA POPOVIĆA (blok 19a) (by block, not drawn)",
+   "ŠPANSKIH BORACA (blok 24) (by block, not drawn)",
+   "ŠPANSKIH BORACA(blok 28) (by block, not drawn)"
+  ]
+ },
+ "4.2": {
+  "entries": 19,
+  "drawn": 18,
+  "missing": [
+   "BULEVAR ZORANA ĐINĐIĆA (BB) (by block, not drawn)"
+  ]
+ },
+ "3.11": {
+  "entries": 33,
+  "drawn": 32,
+  "missing": [
+   "NOVA (no street in OSM)"
+  ]
+ },
+ "3.1": {
+  "entries": 48,
+  "drawn": 43,
+  "missing": [
+   "AVALSKA (no street in OSM)",
+   "MAKENZIJEVA PLATO (no street in OSM)",
+   "NEBOJŠINA (1-25) (no matching house numbers in OSM)",
+   "OHRIDSKA (no street in OSM)",
+   "SKVER SLOBODANA MARKOVIĆA (no street in OSM)"
+  ]
+ },
+ "3.18": {
+  "entries": 26,
+  "drawn": 25,
+  "missing": [
+   "PETRA ZRINJSKOG (no street in OSM)"
+  ]
+ },
+ "1.3": {
+  "entries": 7,
+  "drawn": 7,
+  "missing": []
+ },
+ "3.7": {
+  "entries": 21,
+  "drawn": 20,
+  "missing": [
+   "ŠIBENIČKA (1-9 2-14) (no street in OSM)"
+  ]
+ },
+ "B.1": {
+  "entries": 58,
+  "drawn": 57,
+  "missing": [
+   "MIKE ALASA PLATO (no street in OSM)"
+  ]
+ },
+ "3.3": {
+  "entries": 48,
+  "drawn": 45,
+  "missing": [
+   "BOJANSKA (1-7 2-10) (no street in OSM)",
+   "CARA NIKOLAJA DRUGOG (27-83 16-92) (no street in OSM)",
+   "VOJVODE DRAGOMIRA PLATO (no street in OSM)"
+  ]
+ },
+ "3.6": {
+  "entries": 70,
+  "drawn": 69,
+  "missing": [
+   "BOJANSKA (9-29 12-26) (no street in OSM)"
+  ]
+ },
+ "A.1": {
+  "entries": 21,
+  "drawn": 18,
+  "missing": [
+   "FRUŠKOGORSKA (no street in OSM)",
+   "MALE STEPENICE (no street in OSM)",
+   "VELIKE STEPENICE (no street in OSM)"
+  ]
+ },
+ "3.9": {
+  "entries": 32,
+  "drawn": 30,
+  "missing": [
+   "STANKA VRAZA (1-57 2-42) (no street in OSM)",
+   "STANKA VRAZA (59-65 44-44V) (no street in OSM)"
+  ]
+ },
+ "3.12": {
+  "entries": 5,
+  "drawn": 4,
+  "missing": [
+   "ŽELEZNIČKA (no street in OSM)"
+  ]
+ },
+ "3.17": {
+  "entries": 7,
+  "drawn": 0,
+  "missing": [
+   "BULEVAR ARSENIJA ČARNOJEVIĆA (Blok 33) (by block, not drawn)",
+   "BULEVAR ARSENIJA ČARNOJEVIĆA (Blok 34) (by block, not drawn)",
+   "BULEVAR ZORANA ĐINĐIĆA (blok 34) (by block, not drawn)",
+   "BULEVAR ZORANA ĐINĐIĆA(blok 33) (by block, not drawn)",
+   "NARODNIH HEROJA (Blok 33) (by block, not drawn)",
+   "OMLADINSKIH BRIGADA (Blok 33) (by block, not drawn)",
+   "TOŠIN BUNAR (Blok 34) (by block, not drawn)"
+  ]
+ },
+ "3.13": {
+  "entries": 2,
+  "drawn": 2,
+  "missing": []
+ },
+ "1.1": {
+  "entries": 7,
+  "drawn": 7,
+  "missing": []
+ },
+ "1.2": {
+  "entries": 54,
+  "drawn": 53,
+  "missing": [
+   "TADEUŠA KOŠĆUŠKA (26-42A) (no matching house numbers in OSM)"
+  ]
+ },
+ "4.1": {
+  "entries": 2,
+  "drawn": 1,
+  "missing": [
+   "PALMIRA TOLJATIJA (11) (no matching house numbers in OSM)"
+  ]
+ },
+ "4.3": {
+  "entries": 5,
+  "drawn": 3,
+  "missing": [
+   "BULEVAR UMETNOSTI 20 (no matching house numbers in OSM)",
+   "VLADIMIRA POPOVIĆA (44-50) (no matching house numbers in OSM)"
+  ]
+ },
+ "4.7": {
+  "entries": 2,
+  "drawn": 2,
+  "missing": []
+ },
+ "A.2": {
+  "entries": 17,
+  "drawn": 17,
+  "missing": []
+ },
+ "B.2": {
+  "entries": 5,
+  "drawn": 5,
+  "missing": []
+ },
+ "3.5": {
+  "entries": 26,
+  "drawn": 26,
+  "missing": []
+ },
+ "2.0.31": {
+  "entries": 2,
+  "drawn": 2,
+  "missing": []
+ },
+ "4.8": {
+  "entries": 3,
+  "drawn": 0,
+  "missing": [
+   "NOVA 6 (AUTOKOMANDA) (no street in OSM)",
+   "NOVA 7 (no street in OSM)",
+   "NOVA 8 (no street in OSM)"
+  ]
+ },
+ "3.0.7": {
+  "entries": 1,
+  "drawn": 1,
+  "missing": []
+ },
+ "3.20": {
+  "entries": 1,
+  "drawn": 0,
+  "missing": [
+   "TOŠIN BUNAR (10-34) (no matching house numbers in OSM)"
+  ]
+ },
+ "4.5": {
+  "entries": 2,
+  "drawn": 2,
+  "missing": []
+ }
+}
