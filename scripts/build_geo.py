@@ -307,6 +307,10 @@ def main():
         for f in json.loads(hp.read_text(encoding="utf-8"))["features"]:
             outlines[f["properties"]["zone"]] = [[[round(b, 6), round(a, 6)] for a, b in r] for r in f["geometry"]["coordinates"][:1]]
 
+    # 3c) snap: cut the city into blocks along OSM streets and give each block to one subzone,
+    #     so neighbouring subzones share one border along a street and never overlap
+    outlines = snap_to_blocks(outlines, osm, segs, skip=BLOCK_ZONES | STRIP_ZONES)
+
     # 3b) a light area per zone for display
     areas = {}
     for z in sorted({s["z"] for s in segs}):
@@ -343,6 +347,66 @@ def main():
     print(f"{len(segs)} pieces; drew {tot_d} of {tot_e} street entries")
     for z, r in report.items():
         print(f"  {z:7s} {r['drawn']:3d}/{r['entries']:3d}")
+
+
+def snap_to_blocks(outlines, osm, segs, skip=()):
+    from shapely.ops import polygonize
+    from shapely.strtree import STRtree
+    zones = {z: unary_union([Polygon([xy(*q) for q in r]).buffer(0) for r in rings]) for z, rings in outlines.items() if rings and z not in skip}
+    if not zones:
+        return outlines
+    env = unary_union(list(zones.values())).buffer(400)
+    lines = []
+    for rec in osm.values():
+        for refs in rec["ways"].values():
+            pts = [xy(*rec["nodes"][r]) for r in refs if r in rec["nodes"]]
+            if len(pts) > 1:
+                ln = LineString(pts)
+                if ln.intersects(env):
+                    lines.append(ln)
+    faces = [f for f in polygonize(unary_union(lines)) if f.area > 200]
+    # street pieces of each zone, for breaking ties between two maps that claim the same block
+    zl = {}
+    for sg in segs:
+        zl.setdefault(sg["z"], []).append(LineString([xy(*c) for c in sg["p"]]))
+    zl = {z: unary_union(v) for z, v in zl.items()}
+    owned = {z: [] for z in zones}
+    ztree_keys = list(zones)
+    tree = STRtree([zones[z] for z in ztree_keys])
+    for f in faces:
+        cand = []
+        for i in tree.query(f):
+            z = ztree_keys[int(i)]
+            a = f.intersection(zones[z]).area / f.area
+            if a > 0.35:
+                ring = f.exterior.buffer(15)
+                near = zl[z].intersection(ring).length if z in zl else 0
+                cand.append((a, near, z))
+        if not cand:
+            continue
+        if len(cand) > 1:
+            # two maps claim this block: the one whose listed streets run along it wins, else the bigger share
+            cand.sort(key=lambda c: (c[1] > 30, c[0], c[1]), reverse=True)
+        a, near, z = max(cand) if len(cand) == 1 else cand[0]
+        if a > 0.5 or len(cand) > 1:
+            owned[z].append(f)
+    out = dict(outlines)
+    for z, fs in owned.items():
+        if not fs:
+            continue
+        g = unary_union([f.buffer(1.5, join_style=2) for f in fs]).buffer(-1.5, join_style=2)
+        g = g.buffer(-10, join_style=2).buffer(10, join_style=2)  # drop thin slivers left along streets
+        polys = list(g.geoms) if g.geom_type == "MultiPolygon" else [g]
+        big = max((pg.area for pg in polys), default=0)
+        rings = []
+        for pg in polys:
+            if pg.area < 1500 or (pg.area < 6000 and pg.area < 0.08 * big):
+                continue  # stray bits left from a map that is a little off
+            pg = Polygon(pg.exterior)  # fill holes such as parks inside the zone
+            rings.append([[round(a, 6), round(b, 6)] for a, b in (ll(x, y) for x, y in pg.simplify(2).exterior.coords)])
+        if rings:
+            out[z] = rings
+    return out
 
 
 if __name__ == "__main__":
