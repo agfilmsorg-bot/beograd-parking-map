@@ -170,17 +170,21 @@ def main():
             # the drawing is the official map's own corridors (clean, even); the OSM centrelines inside them only
             # decide which pieces between crossings the list names (solid) and which it doesn't (pale, dashed)
             _, _, _, on, off = even_strips(osm_inside(offp.buffer(10)), band)
-            allg = offp.buffer(5, join_style=1).buffer(-5, join_style=1).buffer(-3, join_style=1).buffer(3, join_style=1).simplify(2.0)
+            # the answers keep the shape they were checked with; only the drawing is straightened
+            ansg = offp.buffer(5, join_style=1).buffer(-5, join_style=1).buffer(-3, join_style=1).buffer(3, join_style=1).simplify(2.0)
+            allg = offp.buffer(7, join_style=2, mitre_limit=3).buffer(-7, join_style=2, mitre_limit=3).buffer(-4, join_style=2, mitre_limit=3).buffer(4, join_style=2, mitre_limit=3).simplify(5.0, preserve_topology=True).buffer(0)
             ong = allg.intersection(unary_union([l.buffer(18, cap_style=2, join_style=1) for l in on])) if on else Polygon()
             ong = unary_union([g for g in getattr(ong, "geoms", [ong]) if g.geom_type == "Polygon" and g.area > 300]).buffer(-0.8).buffer(0.8) if on else ong
             offg = allg.difference(ong.buffer(0.3)).buffer(-0.6).buffer(0.6)
             shape = allg
-            only = allg.difference(band.buffer(2))
+            only = ansg.difference(band.buffer(2))
             pdfonly[z] = rings_of(only.buffer(-0.5).buffer(0.5))
             stripon[z], stripoff[z] = rings_of(ong), rings_of(offg)
             sl = lambda ls: [[[round(a, 6), round(b, 6)] for a, b in (ll(x, y) for x, y in l.simplify(1.5).coords)] for l in ls]
             # the solid "free" line: listed pieces only, without the short turning lanes and ramps at crossings
-            striplines[z] = {"on": sl([l for l in on if l.length >= 35]), "off": sl(off)}
+            from shapely.geometry import Point
+            straight = lambda l: Point(l.coords[0]).distance(Point(l.coords[-1])) >= 0.85 * l.length
+            striplines[z] = {"on": sl([l for l in on if l.length >= 35 and (l.length >= 90 or straight(l))]), "off": sl(off)}
             tails = band.difference(allg.buffer(4)).area
             rep[z] += (f"; drawn like the official map: {len(on)} listed pieces, {len(off)} not in the list, "
                        f"{only.area / allg.area:.0%} of the drawing answers 'check the signs', {tails:.0f} m2 of listed band not drawn")
