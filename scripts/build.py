@@ -267,8 +267,23 @@ def main():
         except Exception as ex:  # keep the last good file
             print("block_houses failed:", ex)
     if bh_p.exists():
-        sys.path.insert(0, str(ROOT / "scripts"))
-        from build_geo import parse_hn
+        CYR = "абвгдђежзијклљмнњопрстћуфхцчџш"
+        LATL = {"a": "а", "b": "б", "v": "в", "g": "г", "d": "д", "đ": "ђ", "e": "е", "ž": "ж", "z": "з", "i": "и", "j": "ј",
+                "k": "к", "l": "л", "m": "м", "n": "н", "o": "о", "p": "п", "r": "р", "s": "с", "t": "т", "ć": "ћ", "u": "у",
+                "f": "ф", "h": "х", "č": "ч", "š": "ш"}
+        def parse_hn(x):  # same as build_geo.parse_hn and the page's parseNum, without shapely (weekly refresh has none)
+            m = re.match(r"^\s*(\d+)\s*([^\d\s/,;\-]?)", x.lower())
+            if not m:
+                return None
+            ch = m.group(2)
+            li = 0
+            if ch:
+                if ch == "c":
+                    li = 3
+                else:
+                    cy = LATL.get(ch, ch)
+                    li = CYR.index(cy) + 1 if cy in CYR else 0
+            return int(m.group(1)), li
         bh = json.loads(bh_p.read_text(encoding="utf-8"))
         for st in data["streets"]:
             for e in st["entries"]:
