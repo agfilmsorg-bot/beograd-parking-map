@@ -11,8 +11,8 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const { JSDOM, VirtualConsole } = require(path.join(__dirname, 'node_modules', 'jsdom'));
 const leaf = fs.readFileSync(path.join(__dirname, 'node_modules', 'leaflet', 'dist', 'leaflet.js'), 'utf8');
 let html = fs.readFileSync(path.join(ROOT, 'site', 'index.html'), 'utf8');
-html = html.replace(/<script src="https:\/\/cdnjs[^"]+leaflet[^"]+"><\/script>/, '<script>' + leaf + '</script>')
-           .replace(/<script src="https:\/\/cdn.jsdelivr[^"]+"><\/script>/g, '').replace(/<link[^>]+>/g, '');
+html = html.replace(/<script src="https:\/\/cdnjs[^"]+leaflet[^"]+"[^>]*><\/script>/, '<script>' + leaf + '</script>')
+           .replace(/<script src="https:\/\/cdn.jsdelivr[^"]+"[^>]*><\/script>/g, '').replace(/<link[^>]+>/g, '');
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'zones.json'), 'utf8'));
 const G = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'geo.json'), 'utf8'));
 const BASE = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'basemap.json'), 'utf8'));
