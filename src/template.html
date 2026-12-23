@@ -394,7 +394,6 @@ const map = L.map("map", {zoomControl: false, preferCanvas: true}).setView([44.8
 map.setView([44.814, 20.462], 15);
 map.attributionControl.setPrefix(false);
 // the finer line of street-strip zones follows the zoom
-map.on("zoomend", () => { if (typeof applyZoom === "function") applyZoom(); });
 const baseLayer = L.layerGroup().addTo(map);
 try {
   const r = L.canvas({padding: .5});
@@ -434,6 +433,8 @@ function applyZoom(){
   else { if (zoneLayer.hasLayer(FAR)) zoneLayer.removeLayer(FAR); if (!zoneLayer.hasLayer(NEAR)) zoneLayer.addLayer(NEAR); }
   if (b !== zoneBand){ const w = stripW(zm); stripLines.forEach(([l, solid]) => l.setStyle({weight: solid ? w : Math.max(1.4, w - .4)})); zoneBand = b; }
 }
+// registered only here, after the layers above exist: an early zoom during start-up must not hit them unmade
+map.on("zoomend", () => { try { applyZoom(); } catch (e) {} });
 function drawZones(){
   zoneLayer.clearLayers(); FAR.clearLayers(); NEAR.clearLayers(); stripLines = []; zoneBand = null;
   const V = new Set(validZones()), r = ZR;
