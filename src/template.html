@@ -152,6 +152,7 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.05;letter-spacing:-.02em;margin:
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<script>if (/[?&]debug=1/.test(location.search)) addEventListener("error", e => { const d = document.createElement("pre"); d.style.cssText = "position:fixed;top:60px;left:8px;right:8px;z-index:99999;background:#fff;color:#b00;font:12px monospace;white-space:pre-wrap;padding:8px"; d.textContent = "ERR " + e.message + " @" + e.lineno + ":" + e.colno + "\n" + (e.error && e.error.stack || ""); document.body.appendChild(d); });</script>
 <script>
 {
 const DATA = __DATA__;
