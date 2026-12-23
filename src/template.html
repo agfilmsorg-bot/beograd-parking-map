@@ -408,17 +408,23 @@ function useRaster(){
   raster = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "© OpenStreetMap"}).addTo(map);
   raster.on("tileload", markOk);
 }
+let gl = null;
 try {
   if (!window.maplibregl || !L.maplibreGL) throw 0;
-  const gl = L.maplibreGL({
+  // no WebGL (some browsers, privacy modes): the vector map can't start, and its half-made layer would
+  // break every later move of the map, so go straight to the plain tiles
+  const probe = document.createElement("canvas");
+  if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) throw 0;
+  gl = L.maplibreGL({
     style: "https://tiles.openfreemap.org/styles/liberty",
     attributionControl: {customAttribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>'}
   }).addTo(map);
   const m = gl.getMaplibreMap();
+  if (!m) throw 0;
   m.on("load", markOk);
   m.on("error", () => { if (!tileOk) useRaster(); });
   setTimeout(() => { if (!tileOk) useRaster(); }, 8000);
-} catch (e) { useRaster(); }
+} catch (e) { if (gl) try { map.removeLayer(gl); } catch (_) {} gl = null; useRaster(); }
 const zoneLayer = L.layerGroup().addTo(map);
 // one canvas for all zone layers, made once (a new canvas per redraw would pile up on the map)
 const ZR = L.canvas({padding: .5});
