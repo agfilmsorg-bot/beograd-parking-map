@@ -81,8 +81,17 @@ function inRange(r, h){
 const matches = (e, h) => !!(e.all || (e.ranges || []).some(r => inRange(r, h)));
 // "2-18" and "18A-22" both hold 18a; the entry that names 18A wins
 const exact = (e, h) => (e.ranges || []).some(r => (r[0] === h.n && r[1] > 0 && h.l >= r[1]) || (r[2] === h.n && r[3] > 0 && h.l <= r[3]));
+// rows given by block: house numbers of this street that stand in the block (from the map), "12" also finds 12a
+const inHouses = (list, h) => (list || []).some(p => p[0] === h.n && (p[1] === h.l || h.l === 0));
+const blockRows = entries => entries.filter(e => e.note && e.note.blok);
+/* a number or range named in the list wins; then the block the house stands in; then a whole-street row */
 function matchEntries(entries, h){
-  const m = entries.filter(e => matches(e, h));
-  const x = m.filter(e => exact(e, h));
-  return x.length ? x : m;
+  const all = entries.filter(e => e.all);
+  const m = entries.filter(e => (e.ranges || []).some(r => inRange(r, h)));
+  if (m.length){ const x = m.filter(e => exact(e, h)); return x.length ? x : m.concat(all); }
+  const b = entries.filter(e => inHouses(e.houses, h));
+  if (b.length) return b.concat(all);
+  return all;
 }
+/* house close to a block's edge: can't tell the block for sure */
+const edgeEntries = (entries, h) => entries.filter(e => inHouses(e.edge, h));

@@ -181,5 +181,72 @@
    ],
    "free": true
   }
+ ],
+ "_about_addresses": "Addresses checked by hand: the address search must give exactly these subzones (several = the site asks to pick).",
+ "addresses": [
+  {
+   "street": "Narodnih Heroja",
+   "num": "35",
+   "zones": [
+    "3.17"
+   ],
+   "why": "Blok 33 по списку, дом внутри блока (вопрос из Threads)"
+  },
+  {
+   "street": "Narodnih Heroja",
+   "num": "19a",
+   "zones": [
+    "3.17"
+   ],
+   "why": "Blok 33"
+  },
+  {
+   "street": "Narodnih Heroja",
+   "num": "41",
+   "zones": [
+    "4.2"
+   ],
+   "why": "41-43 названы прямо, это важнее блока"
+  },
+  {
+   "street": "Narodnih Heroja",
+   "num": "2",
+   "zones": [
+    "4.2"
+   ],
+   "why": "2-40A"
+  },
+  {
+   "street": "Narodnih Heroja",
+   "num": "45",
+   "zones": [
+    "4.3"
+   ],
+   "why": "45-63A"
+  },
+  {
+   "street": "Omladinskih Brigada",
+   "num": "30",
+   "zones": [
+    "3.17"
+   ],
+   "why": "Blok 33"
+  },
+  {
+   "street": "Višnjićeva",
+   "num": "4a",
+   "zones": [
+    "1.2"
+   ],
+   "why": "обычный диапазон"
+  },
+  {
+   "street": "Kneza Miloša",
+   "num": "10",
+   "zones": [
+    "A.3"
+   ],
+   "why": "обычный диапазон"
+  }
  ]
 }

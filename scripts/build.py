@@ -257,6 +257,26 @@ def main():
     if "--date" in sys.argv:
         data["updated"] = sys.argv[sys.argv.index("--date") + 1]
     (ROOT / "data" / "zones.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    # rows given by block ("Blok 33"): which house numbers stand in that block (OSM addresses + block outlines)
+    bh_p = ROOT / "data" / "block_houses.json"
+    if (ROOT / "data" / "osm" / "blocks.json").exists() and (ROOT / "data" / "osm" / "addresses.json").exists():
+        try:
+            sys.path.insert(0, str(ROOT / "scripts"))
+            import block_houses
+            block_houses.main()
+        except Exception as ex:  # keep the last good file
+            print("block_houses failed:", ex)
+    if bh_p.exists():
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from build_geo import parse_hn
+        bh = json.loads(bh_p.read_text(encoding="utf-8"))
+        for st in data["streets"]:
+            for e in st["entries"]:
+                v = bh.get(st["lat"] + "|" + e["raw"])
+                if v is None or not (e.get("note") or {}).get("blok"):
+                    continue
+                e["houses"] = [list(h) for h in (parse_hn(x) for x in v["in"]) if h]
+                e["edge"] = [list(h) for h in (parse_hn(x) for x in v["edge"]) if h]
     tpl = (ROOT / "src" / "template.html").read_text(encoding="utf-8")
     core = (ROOT / "src" / "search_core.js").read_text(encoding="utf-8")
     geo_p, base_p = ROOT / "data" / "geo.json", ROOT / "data" / "basemap.json"

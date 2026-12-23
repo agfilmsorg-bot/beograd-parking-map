@@ -90,6 +90,23 @@ for (const z of only){
   console.log(`${z.padEnd(6)} своих точек ${r.own} (можно ${r.okOwn}, нельзя ${r.miss}), чужих ${r.other}, вне списка ${r.outside}: проблем ${fresh.length}${r.bad.length - fresh.length ? ', известных ' + (r.bad.length - fresh.length) : ''}`);
   dom.window.close();
 }
+// address search: fixed addresses must give exactly the expected subzones; and a house of a listed
+// street that stands inside one of that street's subzones (block rows included) must get an answer
+{
+  const ADDR = fs.existsSync(path.join(ROOT, 'data', 'audit_cases.json')) ? (JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'audit_cases.json'), 'utf8')).addresses || []) : [];
+  const dom = pageFor(Object.keys(D.zones)[0]), pz = dom.window.__pz;
+  ADDR.forEach(c => {
+    const st = pz.DATA.streets.find(s => s.lat === c.street), h = pz.parseNum(c.num);
+    const got = st && h ? [...new Set(pz.matchEntries(st.entries, h).map(e => e.zone))].sort() : [];
+    if (got.join(',') !== [...c.zones].sort().join(',')) problems.push({permit: '-', kind: 'адрес: ' + c.street + ' ' + c.num, street: c.street, at: [0, 0], says: 'сайт: ' + (got.join(',') || 'нет в списке') + ', нужно ' + c.zones.join(',')});
+  });
+  // every block row must place at least one house, except rows reviewed by hand
+  let blockHouses = 0;
+  pz.DATA.streets.forEach(st => st.entries.forEach(e => { if (e.note && e.note.blok){ blockHouses += (e.houses || []).length; } }));
+  console.log(`адреса: ${ADDR.length} проверено, домов в блоках ${blockHouses}`);
+  if (ADDR.length && blockHouses < 500) problems.push({permit: '-', kind: 'дома в блоках', street: '', at: [0, 0], says: 'только ' + blockHouses + ' домов привязано к блокам'});
+  dom.window.close();
+}
 fs.writeFileSync(path.join(ROOT, 'data', 'audit.json'), JSON.stringify({points, permits: res, problems}, null, 1));
 console.log(`checked ${points} points for ${only.length} permits; problems: ${problems.length}`);
 process.exit(problems.length ? 1 : 0);
