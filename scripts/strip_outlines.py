@@ -167,14 +167,15 @@ def main():
         if z in OFFICIAL:
             # even strips along the official corridors only: no yard tails, one edge style per piece between crossings
             offp = mask_polygon(z, geo) or unary_union([Polygon([xy(*c) for c in o["outer"]], [[xy(*c) for c in h] for h in o["holes"]]).buffer(0) for o in OFFICIAL[z]])
-            # the drawing is the official map's own corridors (clean, even); the OSM centrelines inside them only
-            # decide which pieces between crossings the list names (solid) and which it doesn't (pale, dashed)
-            _, _, _, on, off = even_strips(osm_inside(offp.buffer(10)), band)
-            # the answers keep the shape they were checked with; only the drawing is straightened
+            # the answers keep the shape they were checked with (the official corridors, lightly smoothed)
             ansg = offp.buffer(5, join_style=1).buffer(-5, join_style=1).buffer(-3, join_style=1).buffer(3, join_style=1).simplify(2.0)
-            allg = offp.buffer(7, join_style=2, mitre_limit=3).buffer(-7, join_style=2, mitre_limit=3).buffer(-4, join_style=2, mitre_limit=3).buffer(4, join_style=2, mitre_limit=3).simplify(5.0, preserve_topology=True).buffer(0)
-            ong = allg.intersection(unary_union([l.buffer(18, cap_style=2, join_style=1) for l in on])) if on else Polygon()
-            ong = unary_union([g for g in getattr(ong, "geoms", [ong]) if g.geom_type == "Polygon" and g.area > 300]).buffer(-0.8).buffer(0.8) if on else ong
+            # even bands of one width along the street centrelines inside the official corridors; two carriageways
+            # of one boulevard close into one band
+            allg0, _, _, on, off = even_strips(osm_inside(offp.buffer(10)), band, half=9)
+            ev = lambda g: g.buffer(18, join_style=1).buffer(-18, join_style=1).simplify(3.0, preserve_topology=True).buffer(0)
+            allg = ev(allg0)
+            ong = ev(unary_union([l.buffer(9, cap_style=2, join_style=1) for l in on])).intersection(allg) if on else Polygon()
+            ong = unary_union([g for g in getattr(ong, "geoms", [ong]) if g.geom_type == "Polygon" and g.area > 400]) if on else ong
             offg = allg.difference(ong.buffer(0.3)).buffer(-0.6).buffer(0.6)
             shape = allg
             only = ansg.difference(band.buffer(2))

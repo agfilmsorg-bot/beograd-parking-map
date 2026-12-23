@@ -407,6 +407,49 @@ def main():
             if add:
                 outlines[z] = rings_of(unary_union([base] + add))
 
+    # 3f) gaps the official map colours, and pieces on the wrong side of a border street (data/pdf_review.json)
+    if rv.exists():
+        from shapely.ops import split
+        rvj = json.loads(rv.read_text(encoding="utf-8"))
+        poly = lambda z: unary_union([Polygon([xy(*c) for c in r]).buffer(0) for r in outlines.get(z, [])])
+        for c in rvj.get("cut", []):
+            rec = osm.get(c["street"])
+            if not rec or not outlines.get(c["zone"]):
+                continue
+            L = unary_union([LineString([xy(*rec["nodes"][r]) for r in refs if r in rec["nodes"]]) for refs in rec["ways"].values()])
+            P = Point(*xy(*c["at"]))
+            moved = [g for g in split(poly(c["zone"]), L).geoms if g.buffer(1).contains(P)]
+            if moved:
+                m = unary_union(moved)
+                outlines[c["zone"]] = rings_of(poly(c["zone"]).difference(m.buffer(0.5)))
+                outlines[c["to"]] = rings_of(unary_union([poly(c["to"]), m.buffer(1)]).buffer(2).buffer(-2))
+        if rvj.get("fill"):
+            U = unary_union([poly(z) for z in outlines if outlines.get(z) and z not in STRIP_ZONES]).buffer(3).buffer(-3)
+            holes = [Polygon(h) for g in getattr(U, "geoms", [U]) for h in g.interiors]
+            for la, lo, z in rvj["fill"]:
+                P = Point(*xy(la, lo))
+                H = next((h for h in holes if h.contains(P)), None)
+                if H is not None and outlines.get(z):
+                    outlines[z] = rings_of(unary_union([poly(z), H.buffer(0.4)]).buffer(2).buffer(-2))
+
+    # 3g) thin gaps along a border street between neighbouring subzones (the boulevard itself): each side grows
+    #     to the middle of the street, so the two subzones meet on the street as on the official map
+    def _poly(z):
+        return unary_union([Polygon([xy(*c) for c in r]).buffer(0) for r in outlines.get(z, [])])
+    area_z = [z for z in outlines if outlines.get(z) and z not in STRIP_ZONES]
+    PZ = {z: _poly(z) for z in area_z}
+    U = unary_union(list(PZ.values())).buffer(3).buffer(-3)
+    for g in getattr(U, "geoms", [U]):
+        for h in g.interiors:
+            H = Polygon(h)
+            width = 2 * H.area / max(H.length, 1)
+            if H.area < 150 or width > 40:
+                continue
+            for z in [z for z in area_z if PZ[z].distance(H) < 4]:
+                grow = H.intersection(PZ[z].buffer(width + 3, join_style=2))
+                PZ[z] = unary_union([PZ[z], grow]).buffer(5, join_style=2, mitre_limit=2).buffer(-5, join_style=2, mitre_limit=2).simplify(1.0)
+                outlines[z] = rings_of(PZ[z])
+
     # 3e) listed streets end at their zone: a street listed whole can run on far beyond the subzone
     #     (Dunavska, Žorža Klemansoa, Južni bulevar); keep only what lies within 25 m of the zone
     clip_skip = BLOCK_ZONES | STRIP_ZONES | {"3.13"}
@@ -459,8 +502,33 @@ def main():
         if seen:
             addr[st["lat"]] = "|".join(seen.values())
 
+    # same-name streets elsewhere in the city (e.g. Cara Dušana in Zemun): house numbers that also stand on a street
+    # of this name more than 2 km from every listed piece of the listed street; the page warns instead of
+    # naming the subzone without a word
+    twins = {}
+    lines_by = {}
+    for sg in segs:
+        lines_by.setdefault(sg["s"], []).append(LineString([xy(*c) for c in sg["p"]]))
+    zemun_names = {loose(re.sub(r"\s*\(.*\)$", "", s2["lat"])).replace(" ", "") for s2 in zones["streets"] if s2["lat"].endswith("(Zemun)")}
+    for st in zones["streets"]:
+        if st["lat"].endswith("(Zemun)") or st["lat"] not in lines_by:
+            continue
+        base = RENAMED.get((fold(st["lat"]), False), st["lat"])
+        items = adr_fold.get(fold(base)) or adr_fold.get(loose(base).replace(" ", ""), [])
+        U = unary_union(lines_by[st["lat"]])
+        far = {}
+        for hn, la, lo in items:
+            p = Point(*xy(la, lo))
+            if U.distance(p) > 2000:
+                place = "zemun" if (lo < 20.42 and la > 44.83) else "nbg" if lo < 20.43 else "other"
+                far.setdefault(place, set()).add(hn.strip().lower())
+        # only Zemun counts as another street: far houses elsewhere are the same long street beyond the paid zone
+        far = {k: v for k, v in far.items() if k == "zemun" and loose(st["lat"]).replace(" ", "") not in zemun_names}
+        if far:
+            twins[st["lat"]] = {k: "|".join(sorted(v)) for k, v in far.items()}
+
     out = {"note": "Street pieces per subzone, built from the Parking servis street list and OpenStreetMap (ODbL). Approximate.",
-           "segments": segs, "outlines": outlines, "addr": addr, "strip": sorted(z for z in STRIP_ZONES if outlines.get(z)),
+           "segments": segs, "outlines": outlines, "addr": addr, "twins": twins, "strip": sorted(z for z in STRIP_ZONES if outlines.get(z)),
            "coverage": {z: {"entries": r["entries"], "drawn": r["drawn"]} for z, r in report.items()}}
     (ROOT / "data" / "geo.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (ROOT / "data" / "geo_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -1,9 +1,61 @@
 {
  "_about": "Places checked by hand against the official subzone maps (data/pdf). spurs: listed streets the map draws inside the zone to their end, beyond the main outline. reach: border streets the map draws inside the zone that our outline stopped short of.",
  "spurs": {
-  "B.1": ["Mihizova", "Miće Popovića", "Bulevar Vojvode Bojovića", "Tadeuša Košćuška"]
+  "B.1": [
+   "Mihizova",
+   "Miće Popovića",
+   "Bulevar Vojvode Bojovića",
+   "Tadeuša Košćuška"
+  ]
  },
  "reach": {
-  "3.4": ["Dimitrija Tucovića"]
- }
+  "3.4": [
+   "Dimitrija Tucovića"
+  ]
+ },
+ "_fill": "gaps between subzones that the official map colours: the gap holding the point goes to that subzone",
+ "fill": [
+  [
+   44.81487,
+   20.46313,
+   "1.2"
+  ],
+  [
+   44.81793,
+   20.47722,
+   "3.8"
+  ],
+  [
+   44.8014,
+   20.47582,
+   "2.2"
+  ],
+  [
+   44.81415,
+   20.45751,
+   "1.3"
+  ],
+  [
+   44.81646,
+   20.46996,
+   "B.2"
+  ],
+  [
+   44.79346,
+   20.48753,
+   "3.6"
+  ]
+ ],
+ "_cut": "a subzone's piece on the wrong side of the street the official map runs its border along moves to the other subzone",
+ "cut": [
+  {
+   "zone": "B.2",
+   "to": "3.5",
+   "street": "Таковска",
+   "at": [
+    44.81539,
+    20.47587
+   ]
+  }
+ ]
 }
