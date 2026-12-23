@@ -60,7 +60,9 @@ def pdf_area(z, geo):
 def main():
     G = json.loads((ROOT / "data" / "geo.json").read_text(encoding="utf-8"))
     geo = json.loads((ROOT / "data" / "pdf" / "georef.json").read_text())
-    out, rep = {}, {}
+    out, rep, pdfonly = {}, {}, {}
+    sp = ROOT / "data" / "pdf_strips.json"
+    OFFICIAL = {k: v for k, v in json.loads(sp.read_text(encoding="utf-8")).items() if not k.startswith("_")} if sp.exists() else {}
     for z in STRIP_ZONES:
         lines = [LineString([xy(*c) for c in s["p"]]) for s in G["segments"] if s["z"] == z and len(s["p"]) > 1]
         if not lines:
@@ -79,6 +81,15 @@ def main():
             # subzone would look like "можно" where the site answers "нельзя"; the share is only reported
         else:
             rep[z] = "no georeferenced official map: listed band only"
+        # where the official map's own corridors were traced (data/pdf_strips.json), draw like the map:
+        # its corridors plus the listed pieces; the corridors the list doesn't name are kept apart ("pdfonly"),
+        # where the page draws a dashed edge and answers "check the signs"
+        if z in OFFICIAL:
+            off = unary_union([Polygon([xy(*c) for c in o["outer"]], [[xy(*c) for c in h] for h in o["holes"]]).buffer(0) for o in OFFICIAL[z]])
+            shape = unary_union([off, band]).buffer(6, join_style=1).buffer(-6, join_style=1)
+            only = off.difference(band.buffer(2))
+            pdfonly[z] = rings_of(only.buffer(-0.5).buffer(0.5))
+            rep[z] += f"; drawn like the official map, {only.area / off.area:.0%} of its corridors not in the list"
         shape = shape.simplify(1.2)
         out[z] = rings_of(shape)
         rep[z] += f", {len(out[z])} parts"
@@ -87,6 +98,7 @@ def main():
     # so a nicer drawing never changes what the site says
     V = G.get("vstrip") or {z: G["outlines"][z] for z in G.get("strip", []) if z in G["outlines"]}
     G["vstrip"] = V
+    G["pdfonly"] = {z: r for z, r in pdfonly.items() if r}
     for z, rings in out.items():
         if rings and z in V:
             G["outlines"][z] = rings

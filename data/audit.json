@@ -1,5 +1,5 @@
 {
- "points": 273795,
+ "points": 274706,
  "permits": {
   "A.1": {
    "own_points": 4398,
@@ -278,10 +278,10 @@
   },
   "3.14": {
    "own_points": 4992,
-   "own_ok": 4633,
+   "own_ok": 4175,
    "own_no": 0,
-   "other_points": 3026,
-   "outside_points": 363,
+   "other_points": 3058,
+   "outside_points": 482,
    "cases": 0,
    "problems": 0,
    "known": 0,
@@ -300,10 +300,10 @@
   },
   "3.17": {
    "own_points": 2664,
-   "own_ok": 2653,
+   "own_ok": 2554,
    "own_no": 0,
-   "other_points": 4866,
-   "outside_points": 371,
+   "other_points": 5386,
+   "outside_points": 482,
    "cases": 0,
    "problems": 0,
    "known": 0,
@@ -355,10 +355,10 @@
   },
   "4.2": {
    "own_points": 5646,
-   "own_ok": 5281,
+   "own_ok": 4724,
    "own_no": 0,
-   "other_points": 2372,
-   "outside_points": 385,
+   "other_points": 2404,
+   "outside_points": 482,
    "cases": 0,
    "problems": 0,
    "known": 0,
