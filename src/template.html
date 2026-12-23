@@ -394,7 +394,7 @@ const map = L.map("map", {zoomControl: false, preferCanvas: true}).setView([44.8
 map.setView([44.814, 20.462], 15);
 map.attributionControl.setPrefix(false);
 // the finer line of street-strip zones follows the zoom
-let lastZ = null; map.on("zoomend", () => { const zm = map.getZoom(); const band = v => v >= 16 ? 2 : v >= 15 ? 1 : 0; if (lastZ !== null && band(zm) !== band(lastZ) && permit) drawZones(); lastZ = zm; });
+map.on("zoomend", () => { if (typeof applyZoom === "function") applyZoom(); });
 const baseLayer = L.layerGroup().addTo(map);
 try {
   const r = L.canvas({padding: .5});
@@ -420,48 +420,76 @@ try {
   setTimeout(() => { if (!tileOk) useRaster(); }, 8000);
 } catch (e) { useRaster(); }
 const zoneLayer = L.layerGroup().addTo(map);
+// one canvas for all zone layers, made once (a new canvas per redraw would pile up on the map)
+const ZR = L.canvas({padding: .5});
+// street-strip zones: far out (zoom < 15) a soft band, close up the corridor with its outline.
+// Both are built once per permit; zooming only switches the group or restyles the fine lines.
+const FAR = L.layerGroup(), NEAR = L.layerGroup();
+let stripLines = [], zoneBand = null;
+const bandOf = v => v >= 16 ? 2 : v >= 15 ? 1 : 0;
+const stripW = zm => zm >= 16 ? 3 : zm >= 15 ? 2.2 : 1.6;
+function applyZoom(){
+  const zm = map.getZoom(), b = bandOf(zm), soft = zm < 15;
+  if (soft){ if (zoneLayer.hasLayer(NEAR)) zoneLayer.removeLayer(NEAR); if (!zoneLayer.hasLayer(FAR)) zoneLayer.addLayer(FAR); }
+  else { if (zoneLayer.hasLayer(FAR)) zoneLayer.removeLayer(FAR); if (!zoneLayer.hasLayer(NEAR)) zoneLayer.addLayer(NEAR); }
+  if (b !== zoneBand){ const w = stripW(zm); stripLines.forEach(([l, solid]) => l.setStyle({weight: solid ? w : Math.max(1.4, w - .4)})); zoneBand = b; }
+}
 function drawZones(){
-  zoneLayer.clearLayers();
-  const V = new Set(validZones()), r = L.canvas({padding: .5}), r_ = r;
+  zoneLayer.clearLayers(); FAR.clearLayers(); NEAR.clearLayers(); stripLines = []; zoneBand = null;
+  const V = new Set(validZones()), r = ZR;
   try {
     const O = GEO.outlines || {};
-    const zmNow = map.getZoom(), soft = zmNow < 15;   // street-strip zones far out: a soft band along the listed streets
     const segLL = z => SEGS.filter(sg => sg.z === z).map(sg => sg.p);
-    Object.keys(O).forEach(z => { if (V.has(z)) return; if (soft && STRIP.has(z) && segLL(z).length) return;
-      O[z].forEach(p => L.polygon(p, {renderer: r, color: "#7d8894", weight: 1.5, dashArray: "2 5", fill: false, interactive: false}).addTo(zoneLayer)); });
+    const softZ = z => STRIP.has(z) && segLL(z).length > 0;   // drawn as a soft band when far out
+    Object.keys(O).forEach(z => { if (V.has(z)) return;
+      O[z].forEach(p => L.polygon(p, {renderer: r, color: "#7d8894", weight: 1.5, dashArray: "2 5", fill: false, interactive: false}).addTo(softZ(z) ? NEAR : zoneLayer)); });
     // a street-strip zone is one shape whose inner rings are holes (even-odd fill)
     [...V].reverse().forEach(z => { const rs = O[z] || []; if (!rs.length) return;
-      if (soft && STRIP.has(z) && segLL(z).length){
-        // one path for all pieces, so overlaps don't darken; about the street's real width, never thinner than 6 px
-        const mpp = 156543.03 * Math.cos(LAT0 * Math.PI / 180) / Math.pow(2, zmNow);
-        L.polyline(segLL(z), {renderer: r, color: zcol(z), weight: Math.max(6, 18 / mpp), opacity: .42, lineCap: "round", lineJoin: "round", interactive: false}).addTo(zoneLayer);
+      if (softZ(z)){
+        // one path for all pieces, so overlaps don't darken; 6 px (wider than the street itself at these zooms)
+        L.polyline(segLL(z), {renderer: r, color: zcol(z), weight: 6, opacity: .42, lineCap: "round", lineJoin: "round", interactive: false}).addTo(FAR);
+        L.polygon(rs, {renderer: r, stroke: false, fillColor: zcol(z), fillOpacity: .28, fillRule: "evenodd", interactive: false}).addTo(NEAR);
         return;
       }
       (STRIP.has(z) ? [rs] : rs).forEach(p => L.polygon(p, {renderer: r, stroke: false, fillColor: zcol(z), fillOpacity: STRIP.has(z) ? .28 : .16, fillRule: "evenodd", interactive: false}).addTo(zoneLayer)); });
     // border: zone colour only where the border street itself is listed in a zone the permit covers
     const toLL = p => [LAT0 + p[1] / ML, LON0 + p[0] / MO];
     // solid in the zone colour where you may park; dashed in the same colour where you may not.
-    // where two of your zones share a border, the dashes are drawn once, in the first zone's colour
-    const drawn = [];
-    const onDrawn = (pc) => drawn.some(q => distSeg(pc.m[0], pc.m[1], q.a, q.b) < 7);
-    buildBorder().slice().sort((a, b) => (b.st ? 1 : 0) - (a.st ? 1 : 0)).forEach(r => {
-      if (soft && STRIP.has(r.z) && segLL(r.z).length) return;
-      let run = [];
-      const flush = () => {
-        if (run.length){
-          const pts = [toLL(run[0].a), ...run.map(pc => toLL(pc.b))];
-          // narrow street-strip zones get a finer line, so a corridor reads as outline and fill, not a thick stroke
-          const thin = STRIP.has(r.z), zm = map.getZoom(), w = thin ? (zm >= 16 ? 3 : zm >= 15 ? 2.2 : 1.6) : 5;
-          L.polyline(pts, r.st ? {renderer: r_, color: zcol(r.st), weight: w, opacity: .95, lineCap: "round", interactive: false}
-                               : {renderer: r_, color: zcol(r.z), weight: thin ? Math.max(1.4, w - .4) : 3.5, opacity: .95, dashArray: thin ? "3 6" : "4 9", lineCap: "butt", interactive: false}).addTo(zoneLayer);
-        }
-        run = [];
-      };
-      r.pcs.forEach(pc => { if (onDrawn(pc)) flush(); else run.push(pc); });
-      flush();
-      drawn.push(...r.pcs);
-    });
+    // where two of your zones share a border, the dashes are drawn once, in the first zone's colour.
+    // Far out the soft-band zones have no border, so the de-duplication is done twice: without them (FAR)
+    // and with them (NEAR); lines of other zones that come out the same both ways go on the shared layer.
+    const runs = buildBorder().slice().sort((a, b) => (b.st ? 1 : 0) - (a.st ? 1 : 0));
+    const CELL = 10, key = (x, y) => Math.floor(x / CELL) + "," + Math.floor(y / CELL);
+    function lines(skipSoft){
+      const grid = new Map(), out = [];
+      const add = pc => { const k = key(pc.m[0], pc.m[1]); (grid.get(k) || grid.set(k, []).get(k)).push(pc); };
+      const onDrawn = pc => { const cx = Math.floor(pc.m[0] / CELL), cy = Math.floor(pc.m[1] / CELL);
+        for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++){ const g = grid.get((cx + i) + "," + (cy + j)); if (g && g.some(q => distSeg(pc.m[0], pc.m[1], q.a, q.b) < 7)) return true; }
+        return false; };
+      runs.forEach(rn => {
+        if (skipSoft && softZ(rn.z)) return;
+        let run = [];
+        const flush = () => { if (run.length) out.push({rn, pts: [toLL(run[0].a), ...run.map(pc => toLL(pc.b))]}); run = []; };
+        rn.pcs.forEach(pc => { if (onDrawn(pc)) flush(); else run.push(pc); });
+        flush();
+        rn.pcs.forEach(add);
+      });
+      return out;
+    }
+    const far = lines(true), near = lines(false);
+    const sig = l => l.rn.z + "|" + (l.rn.st || "") + "|" + JSON.stringify(l.pts);
+    const farSet = new Set(far.map(sig)), nearSet = new Set(near.map(sig));
+    const zm0 = map.getZoom();
+    const put = (l, group) => {
+      const thin = STRIP.has(l.rn.z), w = thin ? stripW(zm0) : 5, st = l.rn.st;
+      const pl = L.polyline(l.pts, st ? {renderer: r, color: zcol(st), weight: w, opacity: .95, lineCap: "round", interactive: false}
+                                     : {renderer: r, color: zcol(l.rn.z), weight: thin ? Math.max(1.4, w - .4) : 3.5, opacity: .95, dashArray: thin ? "3 6" : "4 9", lineCap: "butt", interactive: false});
+      pl.addTo(group); if (thin) stripLines.push([pl, !!st]);
+    };
+    near.forEach(l => put(l, farSet.has(sig(l)) ? zoneLayer : NEAR));
+    far.forEach(l => { if (!nearSet.has(sig(l))) put(l, FAR); });
   } catch (e) {}
+  applyZoom();
 }
 function fitOwn(){
   const own = permit ? ((GEO.outlines || {})[permit.zone] || []) : [];

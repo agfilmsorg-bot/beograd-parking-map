@@ -107,6 +107,27 @@ for (const z of only){
   if (ADDR.length && blockHouses < 500) problems.push({permit: '-', kind: 'дома в блоках', street: '', at: [0, 0], says: 'только ' + blockHouses + ' домов привязано к блокам'});
   dom.window.close();
 }
+// speed: the zones are drawn once per permit and zooming only switches layers, so the map never freezes,
+// and no extra canvas piles up on the map
+{
+  const hook = '<script>(function(){const M=L.map;L.map=function(){const m=M.apply(this,arguments);window.__map=m;return m};})();</script>';
+  const h2 = html.replace(leaf + '</script>', leaf + '</script>' + hook);
+  for (const z of ['3.17', '4.2', '1.2']){
+    const st = D.streets.find(s => s.entries.some(e => e.zone === z));
+    const dom = new JSDOM(h2, {runScripts: 'dangerously', url: 'https://x.test/', pretendToBeVisual: true, virtualConsole: new VirtualConsole(), beforeParse(w){
+      w.HTMLCanvasElement.prototype.getContext = function(){ return new Proxy({}, {get: (t, k) => k === 'canvas' ? this : (() => {}), set: () => true}); };
+      w.localStorage.setItem('pz-lang', 'ru'); w.localStorage.setItem('pz-permit', JSON.stringify({zone: z, street: st.lat, num: ''}));
+    }});
+    const w = dom.window, m = w.__map; if (!m){ problems.push({permit: z, kind: 'скорость', street: '', at: [0, 0], says: 'карта не найдена'}); continue; }
+    const canv = () => w.document.querySelectorAll('canvas').length, c0 = canv();
+    let worst = 0;
+    for (const zm of [14.4, 15.3, 16.2, 14.1, 15.6, 16.4, 13.7]){ const t = Date.now(); m.setZoom(zm, {animate: false}); worst = Math.max(worst, Date.now() - t); }
+    console.log(`скорость ${z}: самый долгий зум ${worst} мс, canvas ${c0} -> ${canv()}`);
+    if (worst > 1000) problems.push({permit: z, kind: 'скорость', street: '', at: [0, 0], says: 'зум занял ' + worst + ' мс'});
+    if (canv() !== c0) problems.push({permit: z, kind: 'canvas', street: '', at: [0, 0], says: 'canvas ' + c0 + ' -> ' + canv()});
+    w.close();
+  }
+}
 fs.writeFileSync(path.join(ROOT, 'data', 'audit.json'), JSON.stringify({points, permits: res, problems}, null, 1));
 console.log(`checked ${points} points for ${only.length} permits; problems: ${problems.length}`);
 process.exit(problems.length ? 1 : 0);
