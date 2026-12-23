@@ -500,6 +500,60 @@ def main():
                 PZ[z] = newp
                 outlines[z] = rings_of(newp)
 
+    # 3i) neighbouring subzones that overlap along their border street (each outline reached the far kerb):
+    #     for drawing, the overlap is split down its middle, so both share one border line (data/pdf_review.json
+    #     "overlap_keep" lists pairs left as they were)
+    from shapely.ops import voronoi_diagram as _vor
+    from shapely.geometry import MultiPoint as _MP
+    keep = {tuple(sorted(p)) for p in (json.loads(rv.read_text(encoding="utf-8")).get("overlap_keep", []) if rv.exists() else [])}
+    ovz = [z for z in area_z if z not in BLOCK_ZONES and not PZ[z].is_empty]
+    split_log = []
+    for i, a in enumerate(ovz):
+        for b in ovz[i + 1:]:
+            if (a, b) in keep or (b, a) in keep or not PZ[a].intersects(PZ[b]):
+                continue
+            I = PZ[a].intersection(PZ[b])
+            I = unary_union([g for g in getattr(I, "geoms", [I]) if g.geom_type == "Polygon" and g.area > 20])
+            if I.is_empty:
+                continue
+            Ao, Bo = PZ[a].difference(PZ[b]), PZ[b].difference(PZ[a])
+            near = I.buffer(40)
+            pts, lab = [], []
+            for lbl, G0 in (("a", Ao), ("b", Bo)):
+                edge = G0.boundary.intersection(near)
+                for g in getattr(edge, "geoms", [edge]):
+                    if g.is_empty or g.length == 0:
+                        continue
+                    n = max(2, int(g.length / 1.5))
+                    for k in range(n + 1):
+                        q = g.interpolate(k / n, normalized=True)
+                        pts.append((q.x, q.y)); lab.append(lbl)
+            if not pts or len(set(lab)) < 2:
+                continue
+            idx = {}
+            for (x, y), l in zip(pts, lab):
+                idx[(round(x, 3), round(y, 3))] = l
+            cells = _vor(_MP(pts), envelope=near.envelope.buffer(10))
+            # assign cells by the label of the nearest sample point
+            from shapely.strtree import STRtree as _T
+            P = [Point(x, y) for x, y in pts]
+            tr = _T(P)
+            Ia, Ib = [], []
+            for c in cells.geoms:
+                inter = c.intersection(I)
+                if inter.is_empty:
+                    continue
+                j = tr.nearest(c.representative_point())
+                (Ia if lab[j] == "a" else Ib).append(inter)
+            Ia, Ib = unary_union(Ia), unary_union(Ib)
+            PZ[a] = unary_union([Ao, Ia]).buffer(0.05).buffer(-0.05)
+            PZ[b] = unary_union([Bo, Ib]).buffer(0.05).buffer(-0.05)
+            split_log.append(f"{a}/{b} {I.area:.0f} m2")
+    # drawing only: answers keep the outlines as they were (a street shared by two subzones answers for both)
+    outlines_draw = {z: rings_of(PZ[z]) for z in ovz if any(z in e.split(" ")[0].split("/") for e in split_log)}
+    if split_log:
+        print("  overlaps split down the middle:", ", ".join(split_log))
+
     # 3b) a light area per zone for display
     areas = {}
     for z in sorted({s["z"] for s in segs}):
@@ -554,7 +608,7 @@ def main():
             twins[st["lat"]] = {k: "|".join(sorted(v)) for k, v in far.items()}
 
     out = {"note": "Street pieces per subzone, built from the Parking servis street list and OpenStreetMap (ODbL). Approximate.",
-           "segments": segs, "outlines": outlines, "addr": addr, "twins": twins, "strip": sorted(z for z in STRIP_ZONES if outlines.get(z)),
+           "segments": segs, "outlines": outlines, "outlines_draw": outlines_draw, "addr": addr, "twins": twins, "strip": sorted(z for z in STRIP_ZONES if outlines.get(z)),
            "coverage": {z: {"entries": r["entries"], "drawn": r["drawn"]} for z, r in report.items()}}
     (ROOT / "data" / "geo.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (ROOT / "data" / "geo_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")

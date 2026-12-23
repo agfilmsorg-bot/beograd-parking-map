@@ -318,11 +318,16 @@ function fmtDist(m){ return m < 950 ? `${Math.round(m/10)*10} ${t().m}` : `${(m/
 /* border of the permit's zones, split into coloured and grey runs (rebuilt when the permit changes) */
 let BORDER = [], BORDER_KEY = "";
 function nearSeg(list, x, y, lim){ let best = null, d = lim; list.forEach(sg => { const q = segDist(sg, x, y); if (q < d){ d = q; best = sg; } }); return best; }
-function buildBorder(){
+// outlines as drawn: where two subzones overlap along their border street the drawing splits the street down
+// the middle (GEO.outlines_draw); answers keep GEO.outlines, where the shared street answers for both
+const DRAW_O = Object.assign({}, GEO.outlines || {}, GEO.outlines_draw || {});
+let BORDER_D = [], BORDER_D_KEY = "";
+function buildBorder(draw){
   const V = new Set(validZones()), key = [...V].join(",");
-  if (key === BORDER_KEY) return BORDER;
-  BORDER_KEY = key; BORDER = [];
-  const VS = SEGS.filter(x => V.has(x.z)), O = GEO.outlines || {};
+  if (draw){ if (key === BORDER_D_KEY) return BORDER_D; }
+  else if (key === BORDER_KEY) return BORDER;
+  const OUTB = []; if (draw){ BORDER_D_KEY = key; BORDER_D = OUTB; } else { BORDER_KEY = key; BORDER = OUTB; }
+  const VS = SEGS.filter(x => V.has(x.z)), O = draw ? DRAW_O : (GEO.outlines || {});
   [...V].forEach(z => (O[z] || []).forEach(ring => {
     const P = ring.map(q => XY(q[0], q[1])), pcs = [];
     for (let i = 1; i < P.length; i++){
@@ -355,9 +360,9 @@ function buildBorder(){
       if (merged.length > 1 && merged[0].st === merged[merged.length - 1].st){ const f = merged.shift(); const l = merged[merged.length - 1]; l.pcs.push(...f.pcs); l.len += f.len; }
       runs = merged;
     }
-    runs.forEach(r => BORDER.push({z, st: r.st, len: r.len, pcs: r.pcs, solo: runs.length === 1}));
+    runs.forEach(r => OUTB.push({z, st: r.st, len: r.len, pcs: r.pcs, solo: runs.length === 1}));
   }));
-  return BORDER;
+  return OUTB;
 }
 function onSolidEdge(V, px, py){
   // is the nearest point of your zones' border on a stretch drawn in colour?
@@ -461,7 +466,7 @@ function drawZones(){
   zoneLayer.clearLayers(); FAR.clearLayers(); NEAR.clearLayers(); stripLines = []; zoneBand = null;
   const V = new Set(validZones()), r = ZR;
   try {
-    const O = GEO.outlines || {};
+    const O = DRAW_O;
     const segLL = z => SEGS.filter(sg => sg.z === z).map(sg => sg.p);
     const softZ = z => STRIP.has(z) && segLL(z).length > 0;   // drawn as a soft band when far out
     Object.keys(O).forEach(z => { if (V.has(z)) return;
@@ -497,7 +502,7 @@ function drawZones(){
     // where two of your zones share a border, the dashes are drawn once, in the first zone's colour.
     // Far out the soft-band zones have no border, so the de-duplication is done twice: without them (FAR)
     // and with them (NEAR); lines of other zones that come out the same both ways go on the shared layer.
-    const runs = buildBorder().slice().sort((a, b) => (b.st ? 1 : 0) - (a.st ? 1 : 0));
+    const runs = buildBorder(true).slice().sort((a, b) => (b.st ? 1 : 0) - (a.st ? 1 : 0));
     const CELL = 10, key = (x, y) => Math.floor(x / CELL) + "," + Math.floor(y / CELL);
     function lines(skipSoft){
       const grid = new Map(), out = [];
