@@ -724,7 +724,9 @@ function applyLang(){
 }
 document.querySelectorAll(".langs button").forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem("pz-lang", lang); } catch (e) {} applyLang(); });
 
-function start(){
+function dbg(where, e){ if (!/[?&]debug=1/.test(location.search)) return; const d = document.createElement("pre"); d.style.cssText = "position:fixed;top:110px;left:8px;right:8px;z-index:99999;background:#fff;color:#b00;font:11px monospace;white-space:pre-wrap;padding:8px;max-height:50vh;overflow:auto"; d.textContent = where + ": " + (e && e.message) + "\n" + (e && e.stack || ""); document.body.appendChild(d); }
+function start(){ try { start_(); } catch (e) { dbg("start", e); } }
+function start_(){
   drawZones(); topBar(); placeHome();
   if (tapMarker){ map.removeLayer(tapMarker); tapMarker = null; }
   if (meLL){ mode = "loc"; map.setView(meLL, 16); show(check(meLL[0], meLL[1], meAcc), t().here); $("homeBtn").hidden = !home; $("back").hidden = true; }
