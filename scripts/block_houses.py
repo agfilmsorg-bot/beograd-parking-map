@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_geo import ROOT, xy, fold, loose, RENAMED
 
 EDGE = 12
+EDGE_OUT = 30
 
 
 def main():
@@ -41,7 +42,9 @@ def main():
                 p = Point(*xy(la, lo))
                 d = blk.exterior.distance(p)
                 hn = str(hn).strip().lower().replace(" ", "")
-                if d <= EDGE:
+                # near the outline on either side, or a little outside it (a big building's point can sit in the
+                # street): the block is not certain, the page offers the choice instead of saying "not in the block"
+                if d <= EDGE or (not blk.contains(p) and d <= EDGE_OUT):
                     edge.add(hn)
                 elif blk.contains(p):
                     inn.add(hn)

@@ -481,7 +481,9 @@ function drawZones(){
         // one path for all pieces, so overlaps don't darken; 6 px (wider than the street itself at these zooms)
         L.polyline(segLL(z), {renderer: r, color: zcol(z), weight: 6, opacity: .42, lineCap: "round", lineJoin: "round", interactive: false}).addTo(FAR);
         if ((GEO.pdfonly || {})[z]) L.polygon(GEO.pdfonly[z], {renderer: r, color: zcol(z), weight: 1.4, opacity: .7, dashArray: "3 5", fillColor: zcol(z), fillOpacity: .18, fillRule: "evenodd", interactive: false}).addTo(FAR);
-        L.polygon(rs, {renderer: r, stroke: false, fillColor: zcol(z), fillOpacity: .28, fillRule: "evenodd", interactive: false}).addTo(NEAR);
+        // same look as the corridors drawn from the official maps: a pale band, the listed street in it as a solid line
+        L.polygon(rs, {renderer: r, color: zcol(z), weight: 1, opacity: .45, lineJoin: "round", fillColor: zcol(z), fillOpacity: .14, fillRule: "evenodd", interactive: false}).addTo(NEAR);
+        { const pl = L.polyline(segLL(z), {renderer: r, color: zcol(z), weight: stripW(map.getZoom()) + 2, opacity: .9, lineCap: "round", lineJoin: "round", interactive: false}).addTo(NEAR); stripLines.push([pl, true, 2]); }
         return;
       }
       (STRIP.has(z) ? [rs] : rs).forEach(p => L.polygon(p, {renderer: r, stroke: false, fillColor: zcol(z), fillOpacity: STRIP.has(z) ? .28 : .16, fillRule: "evenodd", interactive: false}).addTo(zoneLayer)); });
@@ -500,7 +502,7 @@ function drawZones(){
         for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++){ const g = grid.get((cx + i) + "," + (cy + j)); if (g && g.some(q => distSeg(pc.m[0], pc.m[1], q.a, q.b) < 7)) return true; }
         return false; };
       runs.forEach(rn => {
-        if (OFFZ.has(rn.z)) return;   // drawn with their own even edges above
+        if (OFFZ.has(rn.z) || softZ(rn.z)) return;   // street-strip zones are drawn with their own band and line above
         if (skipSoft && softZ(rn.z)) return;
         let run = [];
         const flush = () => { if (run.length) out.push({rn, pts: [toLL(run[0].a), ...run.map(pc => toLL(pc.b))]}); run = []; };
@@ -655,7 +657,8 @@ function renderFound(){
     if (!zs.length){
       const ed = edgeEntries(s.entries, h), bl = blockRows(s.entries);
       // the house is on the map but outside every block that the list names for this street
-      const onMap = !ed.length && bl.length && ((GEO.addr || {})[s.lat] || "").split("|").some(x => { const q = parseNum(x.split(",")[0] || ""); return q && q.n === h.n && (q.l === h.l || h.l === 0); });
+      // only when every block row of this street has its houses on the map; otherwise the block can't be ruled out
+      const onMap = !ed.length && bl.length && bl.every(e => (e.houses || []).length || (e.edge || []).length) && ((GEO.addr || {})[s.lat] || "").split("|").some(x => { const q = parseNum(x.split(",")[0] || ""); return q && q.n === h.n && (q.l === h.l || h.l === 0); });
       if (onMap){ found.innerHTML = `<div class="msg"><h2>${esc(t().blockOut(h.text))}</h2><p>${esc(t().blockOutP)}</p></div>`; return; }
       if (ed.length || bl.length){
         const oz = [...new Set((ed.length ? ed : bl).map(e => e.zone))];

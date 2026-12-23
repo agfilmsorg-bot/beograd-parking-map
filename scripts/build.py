@@ -318,6 +318,9 @@ def main():
             r = subprocess.run(["node", str(aud / "audit.cjs")], cwd=ROOT)
             if r.returncode:
                 sys.exit("audit found problems: see data/audit.json (or add a reviewed place to data/audit_known.json)")
+            r = subprocess.run(["node", str(aud / "addresses.cjs")], cwd=ROOT)
+            if r.returncode:
+                sys.exit("address check found problems: see data/address_audit.json")
 
 
 if __name__ == "__main__":

@@ -80,7 +80,8 @@ function inRange(r, h){
 }
 const matches = (e, h) => !!(e.all || (e.ranges || []).some(r => inRange(r, h)));
 // "2-18" and "18A-22" both hold 18a; the entry that names 18A wins
-const exact = (e, h) => (e.ranges || []).some(r => (r[0] === h.n && r[1] > 0 && h.l >= r[1]) || (r[2] === h.n && r[3] > 0 && h.l <= r[3]));
+// (only for a number with a letter: a plain "43" named as "1-43A" in one row and "43-73" in another stays a choice)
+const exact = (e, h) => h.l > 0 && (e.ranges || []).some(r => (r[0] === h.n && r[1] > 0 && h.l >= r[1]) || (r[2] === h.n && r[3] > 0 && h.l <= r[3]));
 // rows given by block: house numbers of this street that stand in the block (from the map), "12" also finds 12a
 const inHouses = (list, h) => (list || []).some(p => p[0] === h.n && (p[1] === h.l || h.l === 0));
 const blockRows = entries => entries.filter(e => e.note && e.note.blok);
