@@ -1,5 +1,5 @@
 {
- "points": 273752,
+ "points": 273795,
  "permits": {
   "A.1": {
    "own_points": 4398,
@@ -302,7 +302,7 @@
    "own_points": 2664,
    "own_ok": 2653,
    "own_no": 0,
-   "other_points": 4850,
+   "other_points": 4866,
    "outside_points": 371,
    "cases": 0,
    "problems": 0,
@@ -391,7 +391,7 @@
    "own_ok": 144,
    "own_no": 0,
    "other_points": 62,
-   "outside_points": 111,
+   "outside_points": 138,
    "cases": 0,
    "problems": 0,
    "known": 0,

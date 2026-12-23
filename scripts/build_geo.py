@@ -17,6 +17,7 @@ from shapely.geometry import LineString, MultiLineString, Point, Polygon
 from shapely.ops import linemerge, unary_union, substring
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 LAT0, LON0 = 44.81, 20.46
 ML = 111320.0
 MO = ML * math.cos(math.radians(LAT0))
@@ -463,6 +464,9 @@ def main():
            "coverage": {z: {"entries": r["entries"], "drawn": r["drawn"]} for z, r in report.items()}}
     (ROOT / "data" / "geo.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (ROOT / "data" / "geo_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    # the drawn shape of street-strip zones (corridor with outline and fill); answers keep the listed band
+    import strip_outlines
+    strip_outlines.main()
     tot_e = sum(r["entries"] for r in report.values()); tot_d = sum(r["drawn"] for r in report.values())
     print(f"{len(segs)} pieces; drew {tot_d} of {tot_e} street entries")
     for z, r in report.items():
