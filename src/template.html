@@ -263,7 +263,8 @@ function distSeg(px, py, a, b){
   const x = a[0] + u*dx - px, y = a[1] + u*dy - py; return Math.sqrt(x*x + y*y);
 }
 const STRIP = new Set(GEO.strip || []);  // zones that are single streets or one parking area: the drawn shape is the street itself
-const OUT = Object.entries(GEO.outlines || {}).map(([z, rings]) => ({z, rings: rings.map(r => r.map(q => XY(q[0], q[1])))}));
+// answers use the listed band of street-strip zones (GEO.vstrip); the map draws the calmer corridor
+const OUT = Object.entries(Object.assign({}, GEO.outlines || {}, GEO.vstrip || {})).map(([z, rings]) => ({z, rings: rings.map(r => r.map(q => XY(q[0], q[1])))}));
 function inRing(px, py, r){
   let ins = false;
   for (let i = 0, j = r.length - 1; i < r.length; j = i++){
@@ -277,6 +278,12 @@ function edgeDist(z, px, py){
   let d = 1e9; const o = OUT.find(x => x.z === z); if (!o) return d;
   o.rings.forEach(r => { for (let i = 1; i < r.length; i++) d = Math.min(d, distSeg(px, py, r[i-1], r[i])); });
   return d;
+}
+const BAND = {}; OUT.forEach(o => { if (STRIP.has(o.z)) BAND[o.z] = o; });
+function inBand(z, px, py){
+  const o = BAND[z]; if (!o) return true;
+  if (o.rings.some(r => inRing(px, py, r))) return true;
+  return o.rings.some(r => { for (let i = 1; i < r.length; i++) if (distSeg(px, py, r[i-1], r[i]) < 5) return true; return false; });
 }
 function alongValid(VS, x, y, dx, dy){
   const L0 = Math.hypot(dx, dy) || 1;
@@ -309,7 +316,8 @@ function buildBorder(){
       const [x0, y0] = P[i-1], [x1, y1] = P[i], L0 = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(L0 / 6));
       for (let k = 1; k <= n; k++){
         const a = (k - .5) / n, mx = x0 + (x1 - x0) * a, my = y0 + (y1 - y0) * a;
-        const sg = STRIP.has(z) ? {z} : alongValid(VS, mx, my, x1 - x0, y1 - y0);
+        // street-strip zone: solid where the answer there is "можно" (the listed band), dashed elsewhere
+        const sg = STRIP.has(z) ? (inBand(z, mx, my) ? {z} : null) : alongValid(VS, mx, my, x1 - x0, y1 - y0);
         pcs.push({st: sg ? sg.z : "", len: L0 / n, a: [x0 + (x1 - x0) * (k - 1) / n, y0 + (y1 - y0) * (k - 1) / n], b: [x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n], m: [mx, my]});
       }
     }
@@ -341,7 +349,9 @@ function buildBorder(){
 function onSolidEdge(V, px, py){
   // is the nearest point of your zones' border on a stretch drawn in colour?
   let best = null, bd = 1e9;
-  buildBorder().forEach(r => r.pcs.forEach(pc => { const d = distSeg(px, py, pc.a, pc.b); if (d < bd){ bd = d; best = r; } }));
+  // street-strip zones answer from their listed band (all of it "можно"), not from the drawn corridor
+  buildBorder().forEach(r => { if (STRIP.has(r.z)) return; r.pcs.forEach(pc => { const d = distSeg(px, py, pc.a, pc.b); if (d < bd){ bd = d; best = r; } }); });
+  V.forEach(z => { const o = BAND[z]; if (!o) return; o.rings.forEach(rg => { for (let i = 1; i < rg.length; i++){ const d = distSeg(px, py, rg[i-1], rg[i]); if (d < bd){ bd = d; best = {st: z}; } } }); });
   return !!(best && best.st);
 }
 function check(la, lo, acc){
@@ -383,6 +393,8 @@ function check(la, lo, acc){
 const map = L.map("map", {zoomControl: false, preferCanvas: true}).setView([44.814, 20.462], 15);
 map.setView([44.814, 20.462], 15);
 map.attributionControl.setPrefix(false);
+// the finer line of street-strip zones follows the zoom
+let lastZ = null; map.on("zoomend", () => { const zm = map.getZoom(); const band = v => v >= 16 ? 2 : v >= 15 ? 1 : 0; if (lastZ !== null && band(zm) !== band(lastZ) && permit && validZones().some(z => STRIP.has(z))) drawZones(); lastZ = zm; });
 const baseLayer = L.layerGroup().addTo(map);
 try {
   const r = L.canvas({padding: .5});
@@ -415,7 +427,9 @@ function drawZones(){
     const O = GEO.outlines || {};
     Object.keys(O).forEach(z => { if (V.has(z)) return;
       O[z].forEach(p => L.polygon(p, {renderer: r, color: "#7d8894", weight: 1.5, dashArray: "2 5", fill: false, interactive: false}).addTo(zoneLayer)); });
-    [...V].reverse().forEach(z => (O[z] || []).forEach(p => L.polygon(p, {renderer: r, stroke: false, fillColor: zcol(z), fillOpacity: .16, interactive: false}).addTo(zoneLayer)));
+    // a street-strip zone is one shape whose inner rings are holes (even-odd fill)
+    [...V].reverse().forEach(z => { const rs = O[z] || []; if (!rs.length) return;
+      (STRIP.has(z) ? [rs] : rs).forEach(p => L.polygon(p, {renderer: r, stroke: false, fillColor: zcol(z), fillOpacity: STRIP.has(z) ? .28 : .16, fillRule: "evenodd", interactive: false}).addTo(zoneLayer)); });
     // border: zone colour only where the border street itself is listed in a zone the permit covers
     const toLL = p => [LAT0 + p[1] / ML, LON0 + p[0] / MO];
     // solid in the zone colour where you may park; dashed in the same colour where you may not.
@@ -427,8 +441,10 @@ function drawZones(){
       const flush = () => {
         if (run.length){
           const pts = [toLL(run[0].a), ...run.map(pc => toLL(pc.b))];
-          L.polyline(pts, r.st ? {renderer: r_, color: zcol(r.st), weight: 5, opacity: .95, lineCap: "round", interactive: false}
-                               : {renderer: r_, color: zcol(r.z), weight: 3.5, opacity: .95, dashArray: "4 9", lineCap: "butt", interactive: false}).addTo(zoneLayer);
+          // narrow street-strip zones get a finer line, so a corridor reads as outline and fill, not a thick stroke
+          const thin = STRIP.has(r.z), zm = map.getZoom(), w = thin ? (zm >= 16 ? 3 : zm >= 15 ? 2.2 : 1.6) : 5;
+          L.polyline(pts, r.st ? {renderer: r_, color: zcol(r.st), weight: w, opacity: .95, lineCap: "round", interactive: false}
+                               : {renderer: r_, color: zcol(r.z), weight: thin ? Math.max(1.4, w - .4) : 3.5, opacity: .95, dashArray: thin ? "3 6" : "4 9", lineCap: "butt", interactive: false}).addTo(zoneLayer);
         }
         run = [];
       };
