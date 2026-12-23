@@ -474,6 +474,32 @@ def main():
         if m >= 20:
             report.setdefault(z, {}).setdefault("clipped", []).append(f"{st}: {round(m)} m beyond the zone left out")
 
+    # 3h) (after 3e, so the listed street pieces stay as they were) crossings where several subzones meet (data/pdf_review.json "junctions"): inside a small circle the
+    #     outlines are redrawn from the street centre lines, each piece going to the subzone the official maps give
+    #     it, so all borders meet at the crossings instead of crossing each other
+    if rv.exists():
+        from shapely.ops import polygonize as _polygonize
+        for jn in json.loads(rv.read_text(encoding="utf-8")).get("junctions", []):
+            D = Point(*xy(*jn["at"])).buffer(jn["r"], 64)
+            if jn.get("along"):   # and a strip along the border street beyond the crossing
+                D = unary_union([D, LineString([xy(*c) for c in jn["along"]]).buffer(jn["w"], cap_style=2, join_style=2)])
+            net = unary_union([D.boundary] + [LineString([xy(*c) for c in ln]).intersection(D.buffer(2)) for ln in jn["lines"]])
+            faces = [f.intersection(D) for f in _polygonize(net) if f.intersection(D).area > 1]
+            own = {}
+            for f in faces:
+                z = next((s[2] for s in jn["seeds"] if f.buffer(0.01).contains(Point(*xy(s[0], s[1])))), None)
+                if z is None and f.area > 40:
+                    print(f"  junction {jn['at']}: piece of {f.area:.0f} m2 with no seed")
+                if z:
+                    own.setdefault(z, []).append(f)
+            touched = [z for z in area_z if PZ[z].intersects(D)] + [z for z in own if z not in PZ]
+            for z in touched:
+                base = PZ.get(z, Polygon()).difference(D)
+                newp = unary_union([base] + [f.buffer(0.3) for f in own.get(z, [])]).buffer(0.6, join_style=2).buffer(-0.6, join_style=2)
+                newp = unary_union([g for g in getattr(newp, "geoms", [newp]) if g.area > 30])
+                PZ[z] = newp
+                outlines[z] = rings_of(newp)
+
     # 3b) a light area per zone for display
     areas = {}
     for z in sorted({s["z"] for s in segs}):

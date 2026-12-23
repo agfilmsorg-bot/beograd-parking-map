@@ -10,7 +10,7 @@
    "ZVORNIČKA (1-3) (no matching house numbers in OSM)"
   ],
   "clipped": [
-   "Starine Novaka: 56 m beyond the zone left out",
+   "Starine Novaka: 55 m beyond the zone left out",
    "Resavska: 55 m beyond the zone left out",
    "Braće Krsmanovića: 40 m beyond the zone left out"
   ]
@@ -83,7 +83,6 @@
   "missing": [],
   "clipped": [
    "Varovnička: 164 m beyond the zone left out",
-   "Branka Krsmanovića: 28 m beyond the zone left out",
    "Dalmatinska: 21 m beyond the zone left out"
   ]
  },
@@ -123,7 +122,7 @@
    "NEBOJŠINA (1-25) (drawn by the other side's house numbers)"
   ],
   "clipped": [
-   "Dr Subotića-Starijeg: 348 m beyond the zone left out",
+   "Dr Subotića-Starijeg: 346 m beyond the zone left out",
    "Nebojšina: 272 m beyond the zone left out",
    "Kneza Miloša: 179 m beyond the zone left out",
    "Deligradska: 143 m beyond the zone left out",
@@ -174,7 +173,7 @@
   ],
   "clipped": [
    "Maksima Gorkog: 63 m beyond the zone left out",
-   "Branka Krsmanovića: 56 m beyond the zone left out"
+   "Branka Krsmanovića: 41 m beyond the zone left out"
   ]
  },
  "3.6": {
@@ -184,16 +183,11 @@
    "BOJANSKA (9-29 12-26) (no street in OSM)"
   ],
   "clipped": [
-   "Južni Bulevar: 2862 m beyond the zone left out",
+   "Južni Bulevar: 1472 m beyond the zone left out",
    "Bulevar Oslobođenja: 172 m beyond the zone left out",
    "Bokeljska: 154 m beyond the zone left out",
-   "Vojvode Tankosića: 146 m beyond the zone left out",
-   "Grčića Milenka: 89 m beyond the zone left out",
-   "Šumatovačka: 87 m beyond the zone left out",
-   "Vardarska: 77 m beyond the zone left out",
    "Mihaila Gavrilovića: 75 m beyond the zone left out",
    "Milorada Mitrovića: 69 m beyond the zone left out",
-   "Jadranska: 60 m beyond the zone left out",
    "Nebojšina: 47 m beyond the zone left out"
   ]
  },
@@ -212,7 +206,6 @@
   "missing": [],
   "clipped": [
    "Živojina Žujovića: 131 m beyond the zone left out",
-   "Ruzveltova: 98 m beyond the zone left out",
    "Krfska: 69 m beyond the zone left out",
    "Svetog Nikole: 60 m beyond the zone left out"
   ]
@@ -244,7 +237,7 @@
   "drawn": 54,
   "missing": [],
   "clipped": [
-   "Dobračina: 273 m beyond the zone left out"
+   "Dobračina: 274 m beyond the zone left out"
   ]
  },
  "4.1": {
@@ -284,7 +277,7 @@
   "missing": [],
   "clipped": [
    "Ljube Didića: 287 m beyond the zone left out",
-   "Ruzveltova: 111 m beyond the zone left out",
+   "Ruzveltova: 72 m beyond the zone left out",
    "Dalmatinska: 67 m beyond the zone left out"
   ]
  },
