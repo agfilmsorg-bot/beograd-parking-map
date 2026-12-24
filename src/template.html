@@ -807,7 +807,7 @@ function choose(z){
   choice = z; found.innerHTML = zoneCard(z);
   const tn = twinNote(); if (tn) found.querySelector(".res").insertAdjacentHTML("afterbegin", tn);
   addPair();
-  $("go").onclick = () => { savePermit({zone: z, street: current ? current.lat : null, num: num.value.trim()}); closeSetup(); start(true); };
+  $("go").onclick = () => { savePermit({zone: z, street: current ? current.lat : null, num: num.value.trim()}); closeSetup(); start(); };
 }
 function renderFound(){ renderFound_(); addPair(); }
 function renderFound_(){
@@ -926,14 +926,13 @@ function applyLang(){
 document.querySelectorAll(".langs button").forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem("pz-lang", lang); } catch (e) {} applyLang(); if (new URL(location.href).searchParams.has("lang")) langParam(); });
 
 function dbg(where, e){ if (!/[?&]debug=1/.test(location.search)) return; const d = document.createElement("pre"); d.style.cssText = "position:fixed;top:110px;left:8px;right:8px;z-index:99999;background:#fff;color:#b00;font:11px monospace;white-space:pre-wrap;padding:8px;max-height:50vh;overflow:auto"; d.textContent = where + ": " + (e && e.message) + "\n" + (e && e.stack || ""); document.body.appendChild(d); }
-function start(entered){ try { start_(entered); } catch (e) { dbg("start", e); } }
-// entered: the address was just entered or changed, so the map opens at the house, and a location fix
-// that arrives later only places the blue dot; reopening the site with a saved address keeps the old order
-function start_(entered){
+function start(){ try { start_(); } catch (e) { dbg("start", e); } }
+// the person's location wins as soon as it is known, also right after an address is entered or changed;
+// the house shows only until the location arrives, or when there is none (Andrey, Dec 24)
+function start_(){
   drawZones(); topBar(); placeHome();
   if (tapMarker){ map.removeLayer(tapMarker); tapMarker = null; }
-  if (entered && home) showHome(false);
-  else if (meLL){ mode = "loc"; map.setView(meLL, 16); show(check(meLL[0], meLL[1], meAcc), t().here); $("homeBtn").hidden = !home; $("back").hidden = true; }
+  if (meLL){ mode = "loc"; map.setView(meLL, 16); show(check(meLL[0], meLL[1], meAcc), t().here); $("homeBtn").hidden = !home; $("back").hidden = true; }
   else if (home) showHome(true);
   else { mode = "loc"; fitOwn(); show({title: t().zoneT(zcode(permit.zone)), sub: t().zoneP + (hasOff() ? t().pdfNote : "")}); }
   locate(false);
