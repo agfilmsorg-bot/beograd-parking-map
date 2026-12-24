@@ -61,6 +61,22 @@ button,input,select{font:inherit;color:inherit}
 @keyframes halo{0%{opacity:.45;transform:scale(.6)}100%{opacity:0;transform:scale(1.8)}}
 @media(prefers-reduced-motion:reduce){.me-halo{animation:none;opacity:.25}#sheet{transition:none}}
 
+#repLink{display:block;margin:8px 0 0;padding:4px 0;border:0;background:none;color:inherit;opacity:.7;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#report{position:fixed;inset:0;z-index:950;background:rgba(238,240,242,.98);overflow:auto;padding:calc(env(safe-area-inset-top) + 24px + var(--iab,0px)) 20px calc(env(safe-area-inset-bottom) + 24px)}
+#report[hidden]{display:none}
+.reph{margin:0;font-size:clamp(26px,7vw,32px);line-height:1.05;letter-spacing:-.02em}
+#repText{display:block;width:100%;box-sizing:border-box;min-height:120px;padding:12px 14px;border:0;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line);font:inherit;font-size:16px;line-height:1.4;resize:vertical;color:var(--ink)}
+#repShots{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#repShots:empty{display:none}
+.shot{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:#fff}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot button{position:absolute;top:4px;right:4px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(23,36,51,.78);color:#fff;font-size:17px;line-height:28px;padding:0;cursor:pointer}
+.repadd{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 14px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line);font-weight:600;font-size:15px;cursor:pointer}
+.repadd[hidden]{display:none}
+.repsmall{margin:10px 0 0;font-size:13px;color:var(--mute);line-height:1.4}
+#repStatus{margin:12px 0 0;font-size:15px;font-weight:600;min-height:1.4em}
+#repStatus.bad{color:#8f1d1d}
+#repStatus.good{color:#0d5c3d}
 #setup{position:fixed;inset:0;z-index:900;background:rgba(238,240,242,.98);overflow:auto;padding:calc(env(safe-area-inset-top) + 24px + var(--iab,0px)) 20px calc(env(safe-area-inset-bottom) + 24px)}
 #setup[hidden]{display:none}
 .card{max-width:520px;margin:0 auto}
@@ -128,6 +144,22 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.05;letter-spacing:-.02em;margin:
 <div id="title"></div>
 <div id="sub"></div>
 <div id="note"></div>
+<button id="repLink" type="button"></button>
+</section>
+
+<section id="report" hidden>
+<div class="card">
+  <button class="close" id="repClose" type="button"></button>
+  <h1 id="repH" class="reph"></h1>
+  <p class="lede" id="repLede"></p>
+  <textarea id="repText" rows="5" maxlength="2000"></textarea>
+  <div id="repShots"></div>
+  <label class="repadd" id="repAddWrap"><input id="repFile" type="file" accept="image/*" multiple hidden><span id="repAdd"></span></label>
+  <p class="repsmall" id="repMax"></p>
+  <p class="repsmall" id="repWith"></p>
+  <button class="go" id="repSend" type="button"></button>
+  <p id="repStatus" role="status" aria-live="polite"></p>
+</div>
 </section>
 
 <section id="setup" hidden>
@@ -183,7 +215,7 @@ const T = {
   denied:"Доступ к геопозиции запрещён",deniedP:"Включи его в настройках браузера или нажми на карту.",
   tap:"Нажми на карту",tapP:"или кнопку «Где я», чтобы проверить место.",
   noGeo:z=>`Подзону ${z} на карте пока не нарисовал: в списке там блоки, а не улицы.`,
-  pdfOnlyT:"Проверь знаки",pdfOnlyP:z=>`На официальной карте эта улица в подзоне ${z}, но в списке Паркинг сервиса её нет. Проверь знаки на месте.`,legendOn:"можно",pairZemun:(n,z)=>`В Земуне есть своя улица ${n}, подзона ${z}. Если твой адрес в Земуне, выбери её.`,pairBtn:"Мой адрес в Земуне",twinZemun:n=>`Улица ${n} есть и в Земуне. Эта подзона для улицы в центре города. Если твой адрес в Земуне, этой улицы нет в списке платных зон.`,legendCheck:"проверь знаки",pdfNote:" На бледных полосах проверь знаки.",yardNote:" Этот проезд есть в списке Паркинг сервиса, но на официальной карте он не закрашен, поэтому на нашей карте его нет.",legendOff:"нельзя",unclear:"Непонятно, проверь улицу",between:(a,za,b,zb)=>`Ты между улицами ${a} (подзона ${za}, можно) и ${b} (подзона ${zb}, нельзя). Посмотри, на какой улице стоит машина.`,edgeT:"У границы, проверь знаки",edgeP:z=>`Ты у края подзоны ${z}, а улица рядом не в списке твоих зон. Бесплатно только на улицах из списка.`,note:v=>`Только зоны по списку Паркинг сервиса, неофициально. Знаки, часы и запреты на месте важнее. Версия ${v}`,
+  pdfOnlyT:"Проверь знаки",pdfOnlyP:z=>`На официальной карте эта улица в подзоне ${z}, но в списке Паркинг сервиса её нет. Проверь знаки на месте.`,legendOn:"можно",repLink:"Нашли ошибку?",repLede:"Напиши своими словами, что не так. Мы сверим это со списком Паркинг сервиса.",repPh:"Например: дом 12 на этой улице в подзоне 1.2, а сайт пишет 2.0",repAdd:"Добавить скриншот",repMax:"До трёх картинок.",repPub:" Картинки открываются по прямой ссылке, не оставляй на них личного.",repWith:p=>`Вместе с сообщением уйдут ${p.join(", ")}. Имя и контакты не нужны.`,repAddr:a=>`адрес ${a}`,repZone:z=>`подзона ${z}`,repTap:"точка на карте",repGps:"твоё местоположение",repVer:"версия сайта",repSend:"Отправить",repSending:"Отправляю…",repOk:"Спасибо, отправлено. Мы проверим.",repFail:"Не отправилось. Текст сохранён, попробуй ещё раз.",repEmpty:"Напиши, что не так.",repBad:"Эту картинку не получилось открыть.",repRemove:"Убрать картинку",pairZemun:(n,z)=>`В Земуне есть своя улица ${n}, подзона ${z}. Если твой адрес в Земуне, выбери её.`,pairBtn:"Мой адрес в Земуне",twinZemun:n=>`Улица ${n} есть и в Земуне. Эта подзона для улицы в центре города. Если твой адрес в Земуне, этой улицы нет в списке платных зон.`,legendCheck:"проверь знаки",pdfNote:" На бледных полосах проверь знаки.",yardNote:" Этот проезд есть в списке Паркинг сервиса, но на официальной карте он не закрашен, поэтому на нашей карте его нет.",legendOff:"нельзя",unclear:"Непонятно, проверь улицу",between:(a,za,b,zb)=>`Ты между улицами ${a} (подзона ${za}, можно) и ${b} (подзона ${zb}, нельзя). Посмотри, на какой улице стоит машина.`,edgeT:"У границы, проверь знаки",edgeP:z=>`Ты у края подзоны ${z}, а улица рядом не в списке твоих зон. Бесплатно только на улицах из списка.`,note:v=>`Только зоны по списку Паркинг сервиса, неофициально. Знаки, часы и запреты на месте важнее. Версия ${v}`,
   me:"Где я",colors:{purple:"фиолетовая",red:"красная",white:"белая",yellow:"жёлтая",green:"зелёная",blue:"синяя"}},
  lat:{iabT:"Otvori sajt u običnom pregledaču",iabShort:"U Threads-u „Gde sam“ ne radi",iabShortX:"U ugrađenom pregledaču „Gde sam“ ne radi",iabHow:"Kako otvoriti",iabGeoTap:"I bez toga možeš da dodirneš mesto na mapi i proveriš ga.",iabLess:"Skupi",iabP:a=>`Sajt je otvoren unutar aplikacije${a ? " " + a : ""}. Ovde telefon ne daje sajtu lokaciju, pa „Gde sam“ neće raditi. Možeš da dodirneš mesto na mapi.`,iabIos:"Da bi „Gde sam“ radilo, otvori link u Safariju: preko menija ovog prozora, ili kopiraj link i nalepi ga u Safari. Adresu ćeš tamo uneti ponovo.",iabAnd:"Da bi „Gde sam“ radilo, otvori sajt u Chrome-u. Adresu ćeš tamo uneti ponovo.",iabChrome:"Otvori u Chrome-u",iabCopy:"Kopiraj link",iabCopied:"Link je kopiran",iabManual:"Kopiraj link ručno:",iabGeoT:"„Gde sam“ ovde ne radi",iabGeoP:"Unutar aplikacije telefon ne daje sajtu lokaciju. Otvori sajt u običnom pregledaču ili dodirni mesto na mapi.",iabClose:"Zatvori",m:"m",km:"km",toZone:d=>`Do tvoje zone ~${d}.`,inZone:z=>`U podzoni ${z} si, tvoja karta ovde važi.`,otherIn:z=>`Ovo je podzona ${z}, tvoja karta ovde ne važi.`,h1:"Gde važi tvoja povlašćena karta",lede:"Upiši adresu na koju je izdata karta. Sajt će naći tvoju podzonu i na mapi pokazati sve zone gde možeš besplatno da parkiraš.",
   street:"Ulica",num:"Broj",ph:"npr. Kneza Miloša",phn:"",found:"Tvoja podzona",also:"Karta važi i u",only:"Samo u svojoj podzoni",go:"Otvori mapu",
@@ -200,7 +232,7 @@ const T = {
   denied:"Pristup lokaciji je zabranjen",deniedP:"Uključi ga u podešavanjima pregledača ili dodirni mapu.",
   tap:"Dodirni mapu",tapP:"ili dugme „Gde sam“ da proveriš mesto.",
   noGeo:z=>`Podzona ${z} još nije nacrtana: na spisku su blokovi, ne ulice.`,
-  pdfOnlyT:"Proveri znakove",pdfOnlyP:z=>`Na zvaničnoj mapi ova ulica je u podzoni ${z}, ali je nema na spisku Parking servisa. Proveri znakove na licu mesta.`,legendOn:"može",pairZemun:(n,z)=>`I u Zemunu postoji ulica ${n}, podzona ${z}. Ako ti je adresa u Zemunu, izaberi nju.`,pairBtn:"Adresa je u Zemunu",twinZemun:n=>`Ulica ${n} postoji i u Zemunu. Ova podzona važi za ulicu u centru grada. Ako ti je adresa u Zemunu, ta ulica nije na spisku zona.`,legendCheck:"proveri znakove",pdfNote:" Na bledim trakama proveri znakove.",yardNote:" Ovaj prolaz je na spisku Parking servisa, ali nije obojen na zvaničnoj mapi, pa ga nema ni na našoj mapi.",legendOff:"ne može",unclear:"Nije jasno, proveri ulicu",between:(a,za,b,zb)=>`Između ulica ${a} (podzona ${za}, može) i ${b} (podzona ${zb}, ne može). Pogledaj u kojoj ulici stoji auto.`,edgeT:"Na granici, proveri znakove",edgeP:z=>`Na ivici podzone ${z} si, a ulica pored nije na spisku tvojih zona. Besplatno samo u ulicama sa spiska.`,note:v=>`Samo zone sa spiska Parking servisa, nezvanično. Znakovi i oznake na ulici imaju prednost. Verzija ${v}`,
+  pdfOnlyT:"Proveri znakove",pdfOnlyP:z=>`Na zvaničnoj mapi ova ulica je u podzoni ${z}, ali je nema na spisku Parking servisa. Proveri znakove na licu mesta.`,legendOn:"može",repLink:"Našli ste grešku?",repLede:"Napiši svojim rečima šta nije u redu. Proverićemo to po spisku Parking servisa.",repPh:"Na primer: kuća 12 u ovoj ulici je u podzoni 1.2, a sajt piše 2.0",repAdd:"Dodaj snimak ekrana",repMax:"Do tri slike.",repPub:" Slike se otvaraju preko direktnog linka, ne stavljaj na njih lične podatke.",repWith:p=>`Uz poruku se šalju ${p.join(", ")}. Ime i kontakt nisu potrebni.`,repAddr:a=>`adresa ${a}`,repZone:z=>`podzona ${z}`,repTap:"tačka na mapi",repGps:"tvoja lokacija",repVer:"verzija sajta",repSend:"Pošalji",repSending:"Šaljem…",repOk:"Hvala, poslato. Proverićemo.",repFail:"Nije poslato. Tekst je sačuvan, pokušaj ponovo.",repEmpty:"Napiši šta nije u redu.",repBad:"Ova slika ne može da se otvori.",repRemove:"Ukloni sliku",pairZemun:(n,z)=>`I u Zemunu postoji ulica ${n}, podzona ${z}. Ako ti je adresa u Zemunu, izaberi nju.`,pairBtn:"Adresa je u Zemunu",twinZemun:n=>`Ulica ${n} postoji i u Zemunu. Ova podzona važi za ulicu u centru grada. Ako ti je adresa u Zemunu, ta ulica nije na spisku zona.`,legendCheck:"proveri znakove",pdfNote:" Na bledim trakama proveri znakove.",yardNote:" Ovaj prolaz je na spisku Parking servisa, ali nije obojen na zvaničnoj mapi, pa ga nema ni na našoj mapi.",legendOff:"ne može",unclear:"Nije jasno, proveri ulicu",between:(a,za,b,zb)=>`Između ulica ${a} (podzona ${za}, može) i ${b} (podzona ${zb}, ne može). Pogledaj u kojoj ulici stoji auto.`,edgeT:"Na granici, proveri znakove",edgeP:z=>`Na ivici podzone ${z} si, a ulica pored nije na spisku tvojih zona. Besplatno samo u ulicama sa spiska.`,note:v=>`Samo zone sa spiska Parking servisa, nezvanično. Znakovi i oznake na ulici imaju prednost. Verzija ${v}`,
   me:"Gde sam",colors:{purple:"ljubičasta",red:"crvena",white:"bela",yellow:"žuta",green:"zelena",blue:"plava"}},
  cyr:{iabT:"Отвори сајт у обичном прегледачу",iabShort:"У Threads-у „Где сам“ не ради",iabShortX:"У уграђеном прегледачу „Где сам“ не ради",iabHow:"Како отворити",iabGeoTap:"И без тога можеш да додирнеш место на мапи и провериш га.",iabLess:"Скупи",iabP:a=>`Сајт је отворен унутар апликације${a ? " " + a : ""}. Овде телефон не даје сајту локацију, па „Где сам“ неће радити. Можеш да додирнеш место на мапи.`,iabIos:"Да би „Где сам“ радило, отвори линк у Сафарију: преко менија овог прозора, или копирај линк и налепи га у Сафари. Адресу ћеш тамо унети поново.",iabAnd:"Да би „Где сам“ радило, отвори сајт у Chrome-у. Адресу ћеш тамо унети поново.",iabChrome:"Отвори у Chrome-у",iabCopy:"Копирај линк",iabCopied:"Линк је копиран",iabManual:"Копирај линк ручно:",iabGeoT:"„Где сам“ овде не ради",iabGeoP:"Унутар апликације телефон не даје сајту локацију. Отвори сајт у обичном прегледачу или додирни место на мапи.",iabClose:"Затвори",m:"м",km:"км",toZone:d=>`До твоје зоне ~${d}.`,inZone:z=>`У подзони ${z} си, твоја карта овде важи.`,otherIn:z=>`Ово је подзона ${z}, твоја карта овде не важи.`,h1:"Где важи твоја повлашћена карта",lede:"Упиши адресу на коју је издата карта. Сајт ће наћи твоју подзону и на мапи показати све зоне где можеш бесплатно да паркираш.",
   street:"Улица",num:"Број",ph:"нпр. Кнеза Милоша",phn:"",found:"Твоја подзона",also:"Карта важи и у",only:"Само у својој подзони",go:"Отвори мапу",
@@ -217,7 +249,7 @@ const T = {
   denied:"Приступ локацији је забрањен",deniedP:"Укључи га у подешавањима прегледача или додирни мапу.",
   tap:"Додирни мапу",tapP:"или дугме „Где сам“ да провериш место.",
   noGeo:z=>`Подзона ${z} још није нацртана: на списку су блокови, не улице.`,
-  pdfOnlyT:"Провери знакове",pdfOnlyP:z=>`На званичној мапи ова улица је у подзони ${z}, али је нема на списку Паркинг сервиса. Провери знакове на лицу места.`,legendOn:"може",pairZemun:(n,z)=>`И у Земуну постоји улица ${n}, подзона ${z}. Ако ти је адреса у Земуну, изабери њу.`,pairBtn:"Адреса је у Земуну",twinZemun:n=>`Улица ${n} постоји и у Земуну. Ова подзона важи за улицу у центру града. Ако ти је адреса у Земуну, та улица није на списку зона.`,legendCheck:"провери знакове",pdfNote:" На бледим тракама провери знакове.",yardNote:" Овај пролаз је на списку Паркинг сервиса, али није обојен на званичној мапи, па га нема ни на нашој мапи.",legendOff:"не може",unclear:"Није јасно, провери улицу",between:(a,za,b,zb)=>`Између улица ${a} (подзона ${za}, може) и ${b} (подзона ${zb}, не може). Погледај у којој улици стоји ауто.`,edgeT:"На граници, провери знакове",edgeP:z=>`На ивици подзоне ${z} си, а улица поред није на списку твојих зона. Бесплатно само у улицама са списка.`,note:v=>`Само зоне са списка Паркинг сервиса, незванично. Знаци и ознаке на улици имају предност. Верзија ${v}`,
+  pdfOnlyT:"Провери знакове",pdfOnlyP:z=>`На званичној мапи ова улица је у подзони ${z}, али је нема на списку Паркинг сервиса. Провери знакове на лицу места.`,legendOn:"може",repLink:"Нашли сте грешку?",repLede:"Напиши својим речима шта није у реду. Проверићемо то по списку Паркинг сервиса.",repPh:"На пример: кућа 12 у овој улици је у подзони 1.2, а сајт пише 2.0",repAdd:"Додај снимак екрана",repMax:"До три слике.",repPub:" Слике се отварају преко директног линка, не стављај на њих личне податке.",repWith:p=>`Уз поруку се шаљу ${p.join(", ")}. Име и контакт нису потребни.`,repAddr:a=>`адреса ${a}`,repZone:z=>`подзона ${z}`,repTap:"тачка на мапи",repGps:"твоја локација",repVer:"верзија сајта",repSend:"Пошаљи",repSending:"Шаљем…",repOk:"Хвала, послато. Проверићемо.",repFail:"Није послато. Текст је сачуван, покушај поново.",repEmpty:"Напиши шта није у реду.",repBad:"Ова слика не може да се отвори.",repRemove:"Уклони слику",pairZemun:(n,z)=>`И у Земуну постоји улица ${n}, подзона ${z}. Ако ти је адреса у Земуну, изабери њу.`,pairBtn:"Адреса је у Земуну",twinZemun:n=>`Улица ${n} постоји и у Земуну. Ова подзона важи за улицу у центру града. Ако ти је адреса у Земуну, та улица није на списку зона.`,legendCheck:"провери знакове",pdfNote:" На бледим тракама провери знакове.",yardNote:" Овај пролаз је на списку Паркинг сервиса, али није обојен на званичној мапи, па га нема ни на нашој мапи.",legendOff:"не може",unclear:"Није јасно, провери улицу",between:(a,za,b,zb)=>`Између улица ${a} (подзона ${za}, може) и ${b} (подзона ${zb}, не може). Погледај у којој улици стоји ауто.`,edgeT:"На граници, провери знакове",edgeP:z=>`На ивици подзоне ${z} си, а улица поред није на списку твојих зона. Бесплатно само у улицама са списка.`,note:v=>`Само зоне са списка Паркинг сервиса, незванично. Знаци и ознаке на улици имају предност. Верзија ${v}`,
   me:"Где сам",colors:{purple:"љубичаста",red:"црвена",white:"бела",yellow:"жута",green:"зелена",blue:"плава"}},
  en:{iabT:"Open the site in your browser",iabShort:"“My location” doesn't work in Threads",iabShortX:"“My location” doesn't work in this app",iabHow:"How to open",iabGeoTap:"You can still tap a spot on the map to check it.",iabLess:"Hide",iabP:a=>`You opened the site ${a ? "inside the " + a + " app" : "inside an app"}. The phone doesn't give the site your location here, so “My location” won't work. You can still tap a spot on the map.`,iabIos:"To use “My location”, open the link in Safari: from this window's menu, or copy the link and paste it into Safari. You'll need to enter your address again there.",iabAnd:"To use “My location”, open the site in Chrome. You'll need to enter your address again there.",iabChrome:"Open in Chrome",iabCopy:"Copy link",iabCopied:"Link copied",iabManual:"Copy the link by hand:",iabGeoT:"“My location” doesn't work here",iabGeoP:"Inside the app the phone doesn't give the site your location. Open the site in your browser, or tap a spot on the map.",iabClose:"Close",m:"m",km:"km",toZone:d=>`Your zone is ~${d} away.`,inZone:z=>`You are in subzone ${z}; your permit works here.`,otherIn:z=>`This is subzone ${z}; your permit does not work here.`,h1:"Where your resident permit works",lede:"Enter the address your permit was issued for. The site finds your subzone and shows every zone on the map where you can park for free.",
   street:"Street",num:"No.",ph:"e.g. Kneza Miloša",phn:"",found:"Your subzone",also:"The permit also works in",only:"Only in your own subzone",go:"Open the map",
@@ -234,7 +266,7 @@ const T = {
   denied:"Location access is blocked",deniedP:"Turn it on in browser settings, or tap the map.",
   tap:"Tap the map",tapP:"or the location button to check a spot.",
   noGeo:z=>`Subzone ${z} isn't drawn yet: the list gives blocks there, not streets.`,
-  pdfOnlyT:"Check the signs",pdfOnlyP:z=>`On the official map this street is in subzone ${z}, but it is not on the Parking servis list. Check the signs on the spot.`,legendOn:"free",pairZemun:(n,z)=>`Zemun has its own ${n} street, subzone ${z}. If your address is in Zemun, pick that one.`,pairBtn:"My address is in Zemun",twinZemun:n=>`There is also a ${n} street in Zemun. This subzone is for the street in the city centre. If your address is in Zemun, that street is not on the zone list.`,legendCheck:"check signs",pdfNote:" On the pale strips, check the signs.",yardNote:" This lane is on the Parking servis list but is not coloured on the official map, so our map does not show it.",legendOff:"not free",unclear:"Not clear, check the street",between:(a,za,b,zb)=>`You are between ${a} (subzone ${za}, free) and ${b} (subzone ${zb}, not free). Check which street the car is on.`,edgeT:"At the border, check the signs",edgeP:z=>`You are at the edge of subzone ${z}, and the street here is not listed in your zones. Free parking is only on listed streets.`,note:v=>`Listed Parking servis zones only, unofficial. Signs and markings always take priority. Version ${v}`,
+  pdfOnlyT:"Check the signs",pdfOnlyP:z=>`On the official map this street is in subzone ${z}, but it is not on the Parking servis list. Check the signs on the spot.`,legendOn:"free",repLink:"Found a mistake?",repLede:"Tell us in your own words what is wrong. We will check it against the Parking servis list.",repPh:"For example: house 12 on this street is in subzone 1.2, but the site says 2.0",repAdd:"Add a screenshot",repMax:"Up to three pictures.",repPub:" Pictures open by direct link, so keep personal details off them.",repWith:p=>`Sent with your message: ${p.join(", ")}. No name or contact needed.`,repAddr:a=>`address ${a}`,repZone:z=>`subzone ${z}`,repTap:"the map point",repGps:"your location",repVer:"site version",repSend:"Send",repSending:"Sending…",repOk:"Thanks, sent. We will check it.",repFail:"Not sent. Your text is kept, try again.",repEmpty:"Write what is wrong.",repBad:"This picture could not be opened.",repRemove:"Remove picture",pairZemun:(n,z)=>`Zemun has its own ${n} street, subzone ${z}. If your address is in Zemun, pick that one.`,pairBtn:"My address is in Zemun",twinZemun:n=>`There is also a ${n} street in Zemun. This subzone is for the street in the city centre. If your address is in Zemun, that street is not on the zone list.`,legendCheck:"check signs",pdfNote:" On the pale strips, check the signs.",yardNote:" This lane is on the Parking servis list but is not coloured on the official map, so our map does not show it.",legendOff:"not free",unclear:"Not clear, check the street",between:(a,za,b,zb)=>`You are between ${a} (subzone ${za}, free) and ${b} (subzone ${zb}, not free). Check which street the car is on.`,edgeT:"At the border, check the signs",edgeP:z=>`You are at the edge of subzone ${z}, and the street here is not listed in your zones. Free parking is only on listed streets.`,note:v=>`Listed Parking servis zones only, unofficial. Signs and markings always take priority. Version ${v}`,
   me:"My location",colors:{purple:"purple",red:"red",white:"white",yellow:"yellow",green:"green",blue:"blue"}}
 };
 let lang = "ru";
@@ -554,6 +586,7 @@ function topBar(){
   $("chg").onclick = openSetup;
   $("me").setAttribute("aria-label", t().me); $("me").title = t().me;
   $("note").textContent = t().note(BUILD);
+  $("repLink").textContent = t().repLink;
   $("back").textContent = t().backMe;
 }
 /* ---------- home address ---------- */
@@ -600,6 +633,97 @@ function placeHome(){
 }
 $("homeBtn").onclick = () => showHome();
 $("moveBtn").onclick = () => openSetup();
+
+/* ---------- error report: free text and up to three screenshots, sent to the reports form ---------- */
+const REP = {shots: [], busy: false, ctx: null};
+function repPoint(){
+  if (mode === "tap" && tapMarker){ const c = tapMarker.getLatLng(); return {ll: [c.lat, c.lng], kind: "tap"}; }
+  if (mode === "loc" && meLL) return {ll: meLL, kind: "gps"};
+  if (mode === "home" && home) return {ll: home, kind: "home"};
+  return null;
+}
+function repParts(){
+  const p = [], pt = REP.ctx && REP.ctx.point;
+  if (permit && permit.street) p.push(t().repAddr(homeName()));
+  if (permit) p.push(t().repZone(zcode(permit.zone)));
+  if (pt && pt.kind === "gps") p.push(t().repGps); else if (pt) p.push(t().repTap);
+  p.push(t().repVer);
+  return p;
+}
+function repRender(){
+  $("repH").textContent = t().repLink; $("repLede").textContent = t().repLede; $("repText").placeholder = t().repPh;
+  $("repAdd").textContent = "+ " + t().repAdd; $("repMax").textContent = t().repMax + t().repPub;
+  $("repWith").textContent = t().repWith(repParts()); $("repClose").textContent = t().close;
+  $("repSend").textContent = REP.busy ? t().repSending : t().repSend; $("repSend").disabled = REP.busy;
+  $("repAddWrap").hidden = REP.shots.length >= 3;
+  const box = $("repShots"); box.innerHTML = "";
+  REP.shots.forEach((sh, i) => {
+    const d = document.createElement("div"), im = new Image(), b = document.createElement("button");
+    d.className = "shot"; im.src = sh.url; im.alt = "";
+    b.type = "button"; b.textContent = "×"; b.setAttribute("aria-label", t().repRemove);
+    b.onclick = () => { URL.revokeObjectURL(sh.url); REP.shots.splice(i, 1); repRender(); };
+    d.append(im, b); box.append(d);
+  });
+}
+function repStatus(txt, cls){ $("repStatus").textContent = txt || ""; $("repStatus").className = cls || ""; }
+function openReport(){
+  REP.ctx = {point: repPoint(), answer: ($("title").textContent + " | " + $("sub").textContent).slice(0, 500)};
+  repStatus(); $("report").hidden = false; repRender();
+}
+// redraw on a canvas: smaller to send, and the photo's location data is dropped
+function shrink(file, max, q){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => b ? res(b) : rej(new Error("blob")), "image/jpeg", q);
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("decode")); };
+    im.src = url;
+  });
+}
+$("repFile").onchange = async e => {
+  const files = [...e.target.files]; e.target.value = ""; let bad = false;
+  for (const f of files){
+    if (REP.shots.length >= 3) break;
+    if (f.type && !/^image\//.test(f.type) && !/\.(heic|heif)$/i.test(f.name)){ bad = true; continue; }
+    try {
+      let b = await shrink(f, 1600, .8);
+      if (b.size > 1200000) b = await shrink(f, 1200, .7);
+      REP.shots.push({blob: b, url: URL.createObjectURL(b)});
+    } catch (x) { bad = true; }
+  }
+  repRender(); repStatus(bad ? t().repBad : "", bad ? "bad" : "");
+};
+$("repSend").onclick = async () => {
+  if (REP.busy) return;
+  const msg = $("repText").value.trim();
+  if (!msg){ repStatus(t().repEmpty, "bad"); $("repText").focus(); return; }
+  const fd = new FormData(), pt = REP.ctx && REP.ctx.point;
+  fd.append("form-name", "error-report"); fd.append("bot-field", "");
+  fd.append("address", permit && permit.street ? `${permit.street} ${permit.num || ""}`.trim() : "");
+  fd.append("message", msg);
+  fd.append("zone", permit ? permit.zone : "");
+  fd.append("point", pt ? pt.ll.map(v => (+v).toFixed(6)).join(",") : "");
+  fd.append("point_kind", pt ? pt.kind : "");
+  fd.append("answer", REP.ctx ? REP.ctx.answer : "");
+  fd.append("version", BUILD); fd.append("lang", lang);
+  REP.shots.forEach((sh, i) => fd.append("shot" + (i + 1), sh.blob, `screenshot-${i + 1}.jpg`));
+  REP.busy = true; repRender(); repStatus();
+  let ok = false;
+  try {
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 45000);
+    const r = await fetch("/report", {method: "POST", body: fd, signal: ac.signal, redirect: "manual"});
+    clearTimeout(tm); ok = r.ok || r.type === "opaqueredirect";
+  } catch (x) { ok = false; }
+  REP.busy = false;
+  if (ok){ $("repText").value = ""; REP.shots.forEach(sh => URL.revokeObjectURL(sh.url)); REP.shots = []; }
+  repRender(); repStatus(ok ? t().repOk : t().repFail, ok ? "good" : "bad");
+};
+$("repLink").onclick = openReport;
+$("repClose").onclick = () => { $("report").hidden = true; };
 const meIcon = () => L.divIcon({className: "", iconSize: [40, 40], iconAnchor: [20, 20], html: '<svg width="40" height="40" viewBox="0 0 40 40"><circle class="me-halo" cx="20" cy="20" r="16" fill="#2f6fde" opacity=".3"/><circle cx="20" cy="20" r="8" fill="#2f6fde" stroke="#fff" stroke-width="3"/></svg>'});
 let meAcc = 0;
 function setMe(la, lo, acc){

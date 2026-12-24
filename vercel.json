@@ -1,4 +1,10 @@
 {
   "outputDirectory": "site",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/report",
+      "destination": "https://beograd-parking-reports.netlify.app/"
+    }
+  ]
 }
