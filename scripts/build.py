@@ -306,6 +306,14 @@ def main():
         page = page.replace("<!--PWA-->", '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">')
     (ROOT / "site").mkdir(exist_ok=True)
     (ROOT / "site" / "index.html").write_text(page, encoding="utf-8")
+    # the same street, house and subzone data as a download: it is derived from OpenStreetMap, so it is
+    # shared under the ODbL (linked from "Izvori i licence" on the site)
+    baza = ('{"license":"ODbL-1.0","license_url":"https://opendatacommons.org/licenses/odbl/1-0/",'
+            '"attribution":"Ulice i kucni brojevi: (c) OpenStreetMap contributors, ODbL. Podzone i spisak ulica: '
+            'JKP Parking servis (parking-servis.co.rs), Resenje o opstim parkiralistima, Sl. list grada Beograda 44/2009.",'
+            '"updated":' + json.dumps(data["updated"]) + ',"zones":' + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+            + ',"geo":' + geo + '}')
+    (ROOT / "site" / "baza.json").write_text(baza, encoding="utf-8")
     n_entries = sum(len(s["entries"]) for s in st_list)
     print(f"{len(zones)} zones, {len(st_list)} streets, {n_entries} entries, {len(permits)} permit rules")
     # full check of the built page against the list, for every permit (scripts/audit/audit.cjs)

@@ -15,11 +15,11 @@ jobs:
           python-version: "3.12"
       - name: Download pages and rebuild
         run: python3 scripts/build.py --fetch --pwa
-      - name: Commit if the street list or rules changed
+      - name: Commit (the download date on the site follows every weekly check)
         run: |
           git add -A data site
-          if git diff --cached --quiet -- data/raw; then
-            echo "No changes on Parking servis pages"; exit 0
+          if git diff --cached --quiet; then
+            echo "Nothing changed"; exit 0
           fi
           git config user.name "parking-data-bot"
           git config user.email "actions@users.noreply.github.com"
