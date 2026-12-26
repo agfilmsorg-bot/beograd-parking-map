@@ -328,9 +328,9 @@ const COL = {purple:"#7b3fb0",red:"#d93a3a",white:"#5a6472",yellow:"#e3a600",gre
 // the white zone (B): white fill, dark grey lines with a white halo, so it reads as white and not as the blue zone
 const WHITE_FILL = "#ffffff", isWhite = z => DATA.zones[z] && DATA.zones[z].color === "white";
 const zfill = z => isWhite(z) ? WHITE_FILL : zcol(z);
-const zfo = (z, a) => isWhite(z) ? (QS.get("wf") ? +QS.get("wf") * (a >= .1 ? 1 : .6) : Math.min(.7, a * 2.8)) : a; // wf: temporary tuning
+const zfo = (z, a) => isWhite(z) ? (a >= .1 ? .55 : .33) : a; // white zone: a milky wash, the map stays readable
 const swatch = z => isWhite(z) ? `background:#fff;box-shadow:inset 0 0 0 1.5px ${zcol(z)}` : `background:${zcol(z)}`;
-const zcol = z => (isWhite(z) && QS.get("wl")) ? "#" + QS.get("wl").replace(/[^0-9a-f]/gi, "").slice(0, 6) : COL[DATA.zones[z].color]; // wl: temporary tuning
+const zcol = z => COL[DATA.zones[z].color];
 const dot = z => `<i class="dot" style="${swatch(z)}"></i>`;
 const $ = id => document.getElementById(id);
 
