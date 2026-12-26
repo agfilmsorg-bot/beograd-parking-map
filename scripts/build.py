@@ -21,6 +21,40 @@ SOURCES = {
     "permits": "https://www.parking-servis.co.rs/lat/mape-podzona",
 }
 FILES = {"streets": RAW / "pretraga-ulica.lat.html", "permits": RAW / "mape-podzona.lat.html"}
+# time limits, prices and paid hours of each zone colour (data/zone_rules.json, typed by hand); the page is
+# downloaded with the others only to notice when its rules text changes
+RULES_URL = "https://www.parking-servis.co.rs/lat/zonski-sistem-parkiranja"
+RULES_RAW = RAW / "zonski-sistem.lat.html"
+RULES_P = ROOT / "data" / "zone_rules.json"
+RULES_CHANGED = ROOT / "data" / "zone_rules_changed.txt"
+
+
+def rules_text(page):
+    t = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", page, flags=re.S)
+    t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
+    parts = []
+    for start in ("Grad Beograd podeljen", "Na opštim parkiralištima"):
+        a = t.find(start)
+        if a < 0: return None
+        b = t.find("Za parkiranje vozila osoba", a)
+        parts.append(t[a:b if b > a else a + 1500].strip())
+    return " | ".join(parts)
+
+
+def load_rules():
+    rules = json.loads(RULES_P.read_text(encoding="utf-8"))
+    if RULES_RAW.exists():
+        now = rules_text(RULES_RAW.read_text(encoding="utf-8", errors="replace"))
+        if now is None:
+            print("WARNING: the zone rules page layout changed; check data/zone_rules.json by hand")
+            RULES_CHANGED.write_text("layout changed, rules text not found\n", encoding="utf-8")
+        elif not rules.get("source_text"):
+            rules["source_text"] = now      # first download: keep it as the baseline
+            RULES_P.write_text(json.dumps(rules, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        elif now != rules["source_text"]:
+            print("WARNING: the zone rules on parking-servis.co.rs changed; check data/zone_rules.json")
+            RULES_CHANGED.write_text("Page text now:\n" + now + "\n\nText when the rules were typed:\n" + rules["source_text"] + "\n", encoding="utf-8")
+    return {k: rules[k] for k in ("read", "source", "groups", "hours", "after_limit_wait_min")}
 
 COLORS = {"ljubičasta": "purple", "crvena": "red", "bela": "white",
           "žuta": "yellow", "zelena": "green", "plava": "blue"}
@@ -42,6 +76,13 @@ def fetch():
         with urllib.request.urlopen(req, timeout=60) as r:
             FILES[k].write_bytes(r.read())
         print("fetched", url)
+    try:
+        req = urllib.request.Request(RULES_URL, headers={"User-Agent": "beograd-parking-zones-build/1.0"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            RULES_RAW.write_bytes(r.read())
+        print("fetched", RULES_URL)
+    except Exception as e:
+        print("WARNING: could not download the zone rules page:", e)
 
 
 def lat2cyr(s):
@@ -253,6 +294,7 @@ def main():
         "sources": SOURCES,
         "zones": zones,
         "streets": st_list,
+        "rules": load_rules(),
     }
     if "--date" in sys.argv:
         data["updated"] = sys.argv[sys.argv.index("--date") + 1]

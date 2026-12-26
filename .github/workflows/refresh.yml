@@ -25,3 +25,10 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git commit -m "Refresh Parking servis data $(date -u +%Y-%m-%d)"
           git push
+      - name: Flag a change in the zone rules (time limits, prices, paid hours)
+        run: |
+          if [ -f data/zone_rules_changed.txt ]; then
+            echo "::error::The zone rules page on parking-servis.co.rs changed. Check data/zone_rules.json, then delete data/zone_rules_changed.txt."
+            cat data/zone_rules_changed.txt
+            exit 1
+          fi
