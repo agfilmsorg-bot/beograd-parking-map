@@ -24,6 +24,25 @@ def apply(rings, a, b, pts):
         return round(d(rr[ia], a)), round(d(rr[ib], b)), round(min(plen(fwd), plen(back))), round(plen([rr[ia]] + pts + [rr[ib]]))
     return None
 
+def osm_pts(name, a, b):
+    """The OSM street line between the points nearest a and b (ways merged), from a to b."""
+    from shapely.geometry import LineString, Point
+    from shapely.ops import linemerge, substring
+    O = json.loads((R / "data" / "osm" / "streets.json").read_text(encoding="utf-8"))
+    rec = O[name]
+    XY = lambda la, lo: ((lo - LON0) * MO, (la - LAT0) * ML)
+    lines = [LineString([XY(*rec["nodes"][r]) for r in refs if r in rec["nodes"]]) for refs in rec["ways"].values() if len(refs) > 1]
+    m = linemerge(lines); cands = list(getattr(m, "geoms", [m]))
+    A, B = Point(XY(*a)), Point(XY(*b))
+    L = min(cands, key=lambda l: l.distance(A) + l.distance(B))
+    ta, tb = L.project(A), L.project(B)
+    seg = substring(L, min(ta, tb), max(ta, tb))
+    cs = list(seg.coords)
+    if ta > tb: cs = cs[::-1]
+    out = [[round(LAT0 + y / ML, 6), round(LON0 + x / MO, 6)] for x, y in cs]
+    print(f"  osm {name}: {len(out)} points, {round(seg.length)} m, ends {round(L.distance(A))}/{round(L.distance(B))} m off")
+    return out
+
 def main():
     gp = R / "data" / "geo.json"; G = json.loads(gp.read_text(encoding="utf-8"))
     H = json.loads((R / "data" / "hand" / "edges.json").read_text(encoding="utf-8"))
@@ -32,7 +51,8 @@ def main():
             key = "outlines_draw" if k == "draw" else "outlines"
             if key == "outlines_draw" and e["z"] not in G[key]:
                 G[key][e["z"]] = json.loads(json.dumps(G["outlines"][e["z"]]))
-            res = apply(G[key][e["z"]], e["a"], e["b"], e["pts"])
+            pts = e["pts"] if "osm" not in e else osm_pts(e["osm"], e.get("from", e["a"]), e.get("to", e["b"]))
+            res = apply(G[key][e["z"]], e["a"], e["b"], pts)
             if res is None:
                 sys.exit(f"hand edge did not apply: {e['z']} {k} {e['why']}")
             print(f"  hand edge {e['z']} {k}: snap {res[0]}/{res[1]} m, {res[2]} m replaced by {res[3]} m")
