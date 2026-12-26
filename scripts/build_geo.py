@@ -551,6 +551,33 @@ def main():
             split_log.append(f"{a}/{b} {I.area:.0f} m2")
     # drawing only: answers keep the outlines as they were (a street shared by two subzones answers for both)
     outlines_draw = {z: rings_of(PZ[z]) for z in ovz if any(z in e.split(" ")[0].split("/") for e in split_log)}
+    # 3j) thin arms of an area subzone (a listed street running out of the area, e.g. B.1 along Dunavska or
+    #     Mihizova to its end) are drawn as a street line ("spur") instead of a narrow outlined strip with hooks.
+    #     Drawing only: answers keep the outlines.
+    spurs, spur_log = {}, []
+    for z in ovz:
+        G0 = PZ[z]
+        opened = G0.buffer(-9, join_style=1).buffer(9, join_style=1)
+        opened = unary_union([g for g in getattr(opened, "geoms", [opened]) if g.geom_type == "Polygon" and g.area > 1500])
+        cut = G0.difference(opened.buffer(0.5))
+        cut = unary_union([g for g in getattr(cut, "geoms", [cut]) if g.geom_type == "Polygon" and g.area > 40])
+        if cut.is_empty:
+            continue
+        lines = []
+        for sg in segs:
+            if sg["z"] != z:
+                continue
+            L0 = LineString([xy(*c) for c in sg["p"]]).intersection(cut.buffer(3))
+            for g in getattr(L0, "geoms", [L0]):
+                if g.geom_type == "LineString" and g.length > 12:
+                    lines.append([[round(a, 6), round(b, 6)] for a, b in (ll(x, y) for x, y in g.coords)])
+        PZ[z] = opened
+        outlines_draw[z] = rings_of(opened)
+        if lines:
+            spurs[z] = lines
+        spur_log.append(f"{z} {cut.area:.0f} m2/{len(lines)}")
+    if spur_log:
+        print("  thin arms drawn as street lines:", ", ".join(spur_log))
     if split_log:
         print("  overlaps split down the middle:", ", ".join(split_log))
 
@@ -608,7 +635,7 @@ def main():
             twins[st["lat"]] = {k: "|".join(sorted(v)) for k, v in far.items()}
 
     out = {"note": "Street pieces per subzone, built from the Parking servis street list and OpenStreetMap (ODbL). Approximate.",
-           "segments": segs, "outlines": outlines, "outlines_draw": outlines_draw, "addr": addr, "twins": twins, "strip": sorted(z for z in STRIP_ZONES if outlines.get(z)),
+           "segments": segs, "outlines": outlines, "outlines_draw": outlines_draw, "spurs": spurs, "addr": addr, "twins": twins, "strip": sorted(z for z in STRIP_ZONES if outlines.get(z)),
            "coverage": {z: {"entries": r["entries"], "drawn": r["drawn"]} for z, r in report.items()}}
     (ROOT / "data" / "geo.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (ROOT / "data" / "geo_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -1,0 +1,2001 @@
+{
+ "streetsNotSuggested": [],
+ "rangeEnds": [],
+ "houses": {
+  "ok": 20228,
+  "twin": 596,
+  "beyondZone": 1466,
+  "listGap": [
+   [
+    "Bulevar Vojvode Mišića",
+    "10"
+   ],
+   [
+    "Bulevar Vojvode Mišića",
+    "14"
+   ],
+   [
+    "Bulevar Vojvode Mišića",
+    "15"
+   ],
+   [
+    "Bulevar Vojvode Mišića",
+    "15a"
+   ],
+   [
+    "Bulevar Vojvode Mišića",
+    "17"
+   ],
+   [
+    "Bulevar Vojvode Mišića",
+    "17"
+   ],
+   [
+    "Bulevar Vojvode Mišića",
+    "43"
+   ],
+   [
+    "Bulevar Vojvode Mišića",
+    "43"
+   ],
+   [
+    "Bulevar Vojvode Mišića",
+    "43"
+   ],
+   [
+    "Bulevar Vojvode Mišića",
+    "43a"
+   ],
+   [
+    "Bulevar Vojvode Mišića",
+    "6a"
+   ],
+   [
+    "Bulevar Oslobođenja",
+    "18b"
+   ],
+   [
+    "Bulevar Oslobođenja",
+    "18d"
+   ],
+   [
+    "Bulevar Oslobođenja",
+    "18g"
+   ],
+   [
+    "Gospodara Vučića",
+    "50v"
+   ],
+   [
+    "Ustanička",
+    "17"
+   ],
+   [
+    "Ustanička",
+    "17"
+   ],
+   [
+    "Ustanička",
+    "17a"
+   ],
+   [
+    "Vojislava Ilića",
+    "80"
+   ],
+   [
+    "Vojislava Ilića",
+    "82"
+   ],
+   [
+    "Vojislava Ilića",
+    "82a"
+   ],
+   [
+    "Vojislava Ilića",
+    "82b"
+   ],
+   [
+    "Vojislava Ilića",
+    "83"
+   ],
+   [
+    "Vojislava Ilića",
+    "83"
+   ],
+   [
+    "Vojislava Ilića",
+    "84"
+   ],
+   [
+    "Vojislava Ilića",
+    "85"
+   ],
+   [
+    "Vojislava Ilića",
+    "85"
+   ],
+   [
+    "Vojislava Ilića",
+    "86"
+   ],
+   [
+    "Vojislava Ilića",
+    "86"
+   ],
+   [
+    "Vojislava Ilića",
+    "86"
+   ],
+   [
+    "Vojislava Ilića",
+    "86a"
+   ],
+   [
+    "Vojislava Ilića",
+    "86b"
+   ],
+   [
+    "Vojislava Ilića",
+    "87"
+   ],
+   [
+    "Vojislava Ilića",
+    "99a"
+   ],
+   [
+    "Vojislava Ilića",
+    "99b"
+   ],
+   [
+    "Grčića Milenka",
+    "36"
+   ],
+   [
+    "Grčića Milenka",
+    "38"
+   ],
+   [
+    "Grčića Milenka",
+    "40"
+   ],
+   [
+    "Grčića Milenka",
+    "41"
+   ],
+   [
+    "Grčića Milenka",
+    "43"
+   ],
+   [
+    "Grčića Milenka",
+    "44"
+   ],
+   [
+    "Grčića Milenka",
+    "45"
+   ],
+   [
+    "Grčića Milenka",
+    "45"
+   ],
+   [
+    "Grčića Milenka",
+    "46"
+   ],
+   [
+    "Grčića Milenka",
+    "47"
+   ],
+   [
+    "Grčića Milenka",
+    "48"
+   ],
+   [
+    "Grčića Milenka",
+    "49"
+   ],
+   [
+    "Grčića Milenka",
+    "50"
+   ],
+   [
+    "Grčića Milenka",
+    "51"
+   ],
+   [
+    "Grčića Milenka",
+    "51a"
+   ],
+   [
+    "Grčića Milenka",
+    "53"
+   ],
+   [
+    "Maksima Gorkog",
+    "101"
+   ],
+   [
+    "Maksima Gorkog",
+    "103"
+   ],
+   [
+    "Maksima Gorkog",
+    "105"
+   ],
+   [
+    "Maksima Gorkog",
+    "107"
+   ],
+   [
+    "Maksima Gorkog",
+    "107a"
+   ],
+   [
+    "Maksima Gorkog",
+    "109"
+   ],
+   [
+    "Maksima Gorkog",
+    "111"
+   ],
+   [
+    "Maksima Gorkog",
+    "113"
+   ],
+   [
+    "Maksima Gorkog",
+    "36b"
+   ],
+   [
+    "Maksima Gorkog",
+    "60"
+   ],
+   [
+    "Maksima Gorkog",
+    "60"
+   ],
+   [
+    "Maksima Gorkog",
+    "60a"
+   ],
+   [
+    "Maksima Gorkog",
+    "60b"
+   ],
+   [
+    "Maksima Gorkog",
+    "64"
+   ],
+   [
+    "Maksima Gorkog",
+    "64"
+   ],
+   [
+    "Maksima Gorkog",
+    "66"
+   ],
+   [
+    "Maksima Gorkog",
+    "68"
+   ],
+   [
+    "Maksima Gorkog",
+    "70"
+   ],
+   [
+    "Maksima Gorkog",
+    "72"
+   ],
+   [
+    "Maksima Gorkog",
+    "74"
+   ],
+   [
+    "Maksima Gorkog",
+    "76"
+   ],
+   [
+    "Maksima Gorkog",
+    "78"
+   ],
+   [
+    "Maksima Gorkog",
+    "99"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "369"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "371"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "373"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "375"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "375a"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "377"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "379"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "381"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "416"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "418"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "420"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "422"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "428"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "430"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "432"
+   ],
+   [
+    "Kneza Miloša",
+    "103f"
+   ],
+   [
+    "Veljka Dugoševića",
+    "1"
+   ],
+   [
+    "Veljka Dugoševića",
+    "13"
+   ],
+   [
+    "Veljka Dugoševića",
+    "15"
+   ],
+   [
+    "Veljka Dugoševića",
+    "16"
+   ],
+   [
+    "Veljka Dugoševića",
+    "17"
+   ],
+   [
+    "Veljka Dugoševića",
+    "17a"
+   ],
+   [
+    "Veljka Dugoševića",
+    "18"
+   ],
+   [
+    "Veljka Dugoševića",
+    "18a"
+   ],
+   [
+    "Veljka Dugoševića",
+    "18b"
+   ],
+   [
+    "Veljka Dugoševića",
+    "19"
+   ],
+   [
+    "Veljka Dugoševića",
+    "19"
+   ],
+   [
+    "Veljka Dugoševića",
+    "20"
+   ],
+   [
+    "Veljka Dugoševića",
+    "20"
+   ],
+   [
+    "Veljka Dugoševića",
+    "22"
+   ],
+   [
+    "Veljka Dugoševića",
+    "24"
+   ],
+   [
+    "Veljka Dugoševića",
+    "26"
+   ],
+   [
+    "Veljka Dugoševića",
+    "28"
+   ],
+   [
+    "Veljka Dugoševića",
+    "36"
+   ],
+   [
+    "Veljka Dugoševića",
+    "38"
+   ],
+   [
+    "Veljka Dugoševića",
+    "9"
+   ],
+   [
+    "Dimitrija Tucovića",
+    "156"
+   ],
+   [
+    "Dimitrija Tucovića",
+    "158"
+   ],
+   [
+    "Dimitrija Tucovića",
+    "160"
+   ],
+   [
+    "Dimitrija Tucovića",
+    "162"
+   ],
+   [
+    "Dimitrija Tucovića",
+    "164"
+   ],
+   [
+    "Dragoslava Srejovića",
+    "1i"
+   ],
+   [
+    "Dragoslava Srejovića",
+    "1k"
+   ],
+   [
+    "Krfska",
+    "32"
+   ],
+   [
+    "Krfska",
+    "34"
+   ],
+   [
+    "Krfska",
+    "36"
+   ],
+   [
+    "Krfska",
+    "38"
+   ],
+   [
+    "Milana Rakića",
+    "110b"
+   ],
+   [
+    "Milana Rakića",
+    "114"
+   ],
+   [
+    "Milana Rakića",
+    "114b"
+   ],
+   [
+    "Milana Rakića",
+    "123"
+   ],
+   [
+    "Milana Rakića",
+    "123a"
+   ],
+   [
+    "Milana Rakića",
+    "123b"
+   ],
+   [
+    "Milana Rakića",
+    "125"
+   ],
+   [
+    "Milana Rakića",
+    "125g"
+   ],
+   [
+    "Milana Rakića",
+    "125v"
+   ],
+   [
+    "Milana Rakića",
+    "127"
+   ],
+   [
+    "Mije Kovačevića",
+    "10"
+   ],
+   [
+    "Mije Kovačevića",
+    "10a"
+   ],
+   [
+    "Mije Kovačevića",
+    "10b"
+   ],
+   [
+    "Mije Kovačevića",
+    "10d"
+   ],
+   [
+    "Mije Kovačevića",
+    "10e"
+   ],
+   [
+    "Mije Kovačevića",
+    "10v"
+   ],
+   [
+    "Mije Kovačevića",
+    "11"
+   ],
+   [
+    "Mije Kovačevića",
+    "11"
+   ],
+   [
+    "Mije Kovačevića",
+    "11a"
+   ],
+   [
+    "Mije Kovačevića",
+    "13"
+   ],
+   [
+    "Mije Kovačevića",
+    "13"
+   ],
+   [
+    "Mije Kovačevića",
+    "13a"
+   ],
+   [
+    "Mije Kovačevića",
+    "8"
+   ],
+   [
+    "Preševska",
+    "37"
+   ],
+   [
+    "Preševska",
+    "39"
+   ],
+   [
+    "Preševska",
+    "41"
+   ],
+   [
+    "Preševska",
+    "43"
+   ],
+   [
+    "Preševska",
+    "43a"
+   ],
+   [
+    "Preševska",
+    "72"
+   ],
+   [
+    "Preševska",
+    "72a"
+   ],
+   [
+    "Preševska",
+    "74"
+   ],
+   [
+    "Preševska",
+    "74"
+   ],
+   [
+    "Preševska",
+    "76"
+   ],
+   [
+    "Svetog Nikole",
+    "170"
+   ],
+   [
+    "Svetog Nikole",
+    "172"
+   ],
+   [
+    "Svetog Nikole",
+    "45"
+   ],
+   [
+    "Svetog Nikole",
+    "47"
+   ],
+   [
+    "Svetog Nikole",
+    "49a"
+   ],
+   [
+    "Svetog Nikole",
+    "49b"
+   ],
+   [
+    "Bulevar Despota Stefana",
+    "140a"
+   ],
+   [
+    "Bulevar Despota Stefana",
+    "142"
+   ],
+   [
+    "Bulevar Despota Stefana",
+    "56"
+   ],
+   [
+    "Bulevar Despota Stefana",
+    "56"
+   ],
+   [
+    "Venizelosova",
+    "35"
+   ],
+   [
+    "Venizelosova",
+    "35"
+   ],
+   [
+    "Venizelosova",
+    "37"
+   ],
+   [
+    "Dobračina",
+    "75"
+   ],
+   [
+    "Dobračina",
+    "77"
+   ],
+   [
+    "Dobračina",
+    "79"
+   ],
+   [
+    "Dobračina",
+    "81"
+   ],
+   [
+    "Dobračina",
+    "83"
+   ],
+   [
+    "Dobračina",
+    "85"
+   ],
+   [
+    "Dobračina",
+    "87"
+   ],
+   [
+    "Dobračina",
+    "89"
+   ],
+   [
+    "Dobračina",
+    "91"
+   ],
+   [
+    "Kneginje Ljubice",
+    "48"
+   ],
+   [
+    "Kneginje Ljubice",
+    "50"
+   ],
+   [
+    "Kneginje Ljubice",
+    "52"
+   ],
+   [
+    "Kneginje Ljubice",
+    "54"
+   ],
+   [
+    "Kneginje Ljubice",
+    "56"
+   ],
+   [
+    "Kneginje Ljubice",
+    "58"
+   ],
+   [
+    "Kneginje Ljubice",
+    "60"
+   ],
+   [
+    "Kneginje Ljubice",
+    "62"
+   ],
+   [
+    "Poenkareova",
+    "28a"
+   ],
+   [
+    "Poenkareova",
+    "28b"
+   ],
+   [
+    "Poenkareova",
+    "28d"
+   ],
+   [
+    "Poenkareova",
+    "28e"
+   ],
+   [
+    "Poenkareova",
+    "28g"
+   ],
+   [
+    "Poenkareova",
+    "28v"
+   ],
+   [
+    "Poenkareova",
+    "30"
+   ],
+   [
+    "Poenkareova",
+    "30a"
+   ],
+   [
+    "Poenkareova",
+    "32"
+   ],
+   [
+    "Poenkareova",
+    "34"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "63"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "63"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "63"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "68"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "70"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "72"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "74"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "76"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "78"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "78"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "80"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "82"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "84"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "86"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "88"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "88a"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "88b"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "90"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "92"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "94"
+   ],
+   [
+    "Tadeuša Košćuška",
+    "96"
+   ],
+   [
+    "Jurija Gagarina",
+    "19"
+   ],
+   [
+    "Jurija Gagarina",
+    "19"
+   ],
+   [
+    "Jurija Gagarina",
+    "19a"
+   ],
+   [
+    "Jurija Gagarina",
+    "19b"
+   ],
+   [
+    "Jurija Gagarina",
+    "19d"
+   ],
+   [
+    "Jurija Gagarina",
+    "19e"
+   ],
+   [
+    "Jurija Gagarina",
+    "19g"
+   ],
+   [
+    "Jurija Gagarina",
+    "19i"
+   ],
+   [
+    "Jurija Gagarina",
+    "19j"
+   ],
+   [
+    "Jurija Gagarina",
+    "19k"
+   ],
+   [
+    "Jurija Gagarina",
+    "19l"
+   ],
+   [
+    "Jurija Gagarina",
+    "19lj"
+   ],
+   [
+    "Jurija Gagarina",
+    "19m"
+   ],
+   [
+    "Jurija Gagarina",
+    "19n"
+   ],
+   [
+    "Jurija Gagarina",
+    "19nj"
+   ],
+   [
+    "Jurija Gagarina",
+    "19p"
+   ],
+   [
+    "Jurija Gagarina",
+    "19r"
+   ],
+   [
+    "Jurija Gagarina",
+    "19v"
+   ],
+   [
+    "Jurija Gagarina",
+    "19đ"
+   ],
+   [
+    "Jurija Gagarina",
+    "19ž"
+   ],
+   [
+    "Jurija Gagarina",
+    "21"
+   ],
+   [
+    "Jurija Gagarina",
+    "21a"
+   ],
+   [
+    "Jurija Gagarina",
+    "21b"
+   ],
+   [
+    "Jurija Gagarina",
+    "21d"
+   ],
+   [
+    "Jurija Gagarina",
+    "21e"
+   ],
+   [
+    "Jurija Gagarina",
+    "21g"
+   ],
+   [
+    "Jurija Gagarina",
+    "21i"
+   ],
+   [
+    "Jurija Gagarina",
+    "21j"
+   ],
+   [
+    "Jurija Gagarina",
+    "21k"
+   ],
+   [
+    "Jurija Gagarina",
+    "21l"
+   ],
+   [
+    "Jurija Gagarina",
+    "21lj"
+   ],
+   [
+    "Jurija Gagarina",
+    "21m"
+   ],
+   [
+    "Jurija Gagarina",
+    "21n"
+   ],
+   [
+    "Jurija Gagarina",
+    "21nj"
+   ],
+   [
+    "Jurija Gagarina",
+    "21p"
+   ],
+   [
+    "Jurija Gagarina",
+    "21r"
+   ],
+   [
+    "Jurija Gagarina",
+    "21s"
+   ],
+   [
+    "Jurija Gagarina",
+    "21t"
+   ],
+   [
+    "Jurija Gagarina",
+    "21v"
+   ],
+   [
+    "Jurija Gagarina",
+    "21v"
+   ],
+   [
+    "Jurija Gagarina",
+    "21ć"
+   ],
+   [
+    "Jurija Gagarina",
+    "21đ"
+   ],
+   [
+    "Jurija Gagarina",
+    "21ž"
+   ],
+   [
+    "Jurija Gagarina",
+    "23"
+   ],
+   [
+    "Jurija Gagarina",
+    "23a"
+   ],
+   [
+    "Jurija Gagarina",
+    "23b"
+   ],
+   [
+    "Jurija Gagarina",
+    "23d"
+   ],
+   [
+    "Jurija Gagarina",
+    "23e"
+   ],
+   [
+    "Jurija Gagarina",
+    "23g"
+   ],
+   [
+    "Jurija Gagarina",
+    "23i"
+   ],
+   [
+    "Jurija Gagarina",
+    "23j"
+   ],
+   [
+    "Jurija Gagarina",
+    "23k"
+   ],
+   [
+    "Jurija Gagarina",
+    "23l"
+   ],
+   [
+    "Jurija Gagarina",
+    "23lj"
+   ],
+   [
+    "Jurija Gagarina",
+    "23m"
+   ],
+   [
+    "Jurija Gagarina",
+    "23n"
+   ],
+   [
+    "Jurija Gagarina",
+    "23nj"
+   ],
+   [
+    "Jurija Gagarina",
+    "23p"
+   ],
+   [
+    "Jurija Gagarina",
+    "23r"
+   ],
+   [
+    "Jurija Gagarina",
+    "23s"
+   ],
+   [
+    "Jurija Gagarina",
+    "23t"
+   ],
+   [
+    "Jurija Gagarina",
+    "23u"
+   ],
+   [
+    "Jurija Gagarina",
+    "23v"
+   ],
+   [
+    "Jurija Gagarina",
+    "23ć"
+   ],
+   [
+    "Jurija Gagarina",
+    "23đ"
+   ],
+   [
+    "Jurija Gagarina",
+    "23ž"
+   ],
+   [
+    "Bulevar Crvene Armije",
+    "28"
+   ],
+   [
+    "Palmira Toljatija",
+    "10"
+   ],
+   [
+    "Palmira Toljatija",
+    "12"
+   ],
+   [
+    "Palmira Toljatija",
+    "14"
+   ],
+   [
+    "Palmira Toljatija",
+    "16"
+   ],
+   [
+    "Palmira Toljatija",
+    "18"
+   ],
+   [
+    "Palmira Toljatija",
+    "20"
+   ],
+   [
+    "Palmira Toljatija",
+    "22"
+   ],
+   [
+    "Palmira Toljatija",
+    "24"
+   ],
+   [
+    "Palmira Toljatija",
+    "26"
+   ],
+   [
+    "Palmira Toljatija",
+    "26a"
+   ],
+   [
+    "Palmira Toljatija",
+    "26a"
+   ],
+   [
+    "Palmira Toljatija",
+    "28"
+   ],
+   [
+    "Palmira Toljatija",
+    "3"
+   ],
+   [
+    "Palmira Toljatija",
+    "30"
+   ],
+   [
+    "Palmira Toljatija",
+    "32"
+   ],
+   [
+    "Palmira Toljatija",
+    "34"
+   ],
+   [
+    "Palmira Toljatija",
+    "36"
+   ],
+   [
+    "Palmira Toljatija",
+    "38"
+   ],
+   [
+    "Palmira Toljatija",
+    "4"
+   ],
+   [
+    "Palmira Toljatija",
+    "5"
+   ],
+   [
+    "Palmira Toljatija",
+    "5"
+   ],
+   [
+    "Palmira Toljatija",
+    "6"
+   ],
+   [
+    "Palmira Toljatija",
+    "7"
+   ],
+   [
+    "Palmira Toljatija",
+    "7"
+   ],
+   [
+    "Palmira Toljatija",
+    "8"
+   ],
+   [
+    "Palmira Toljatija",
+    "9"
+   ],
+   [
+    "Pariske Komune",
+    "10"
+   ],
+   [
+    "Pariske Komune",
+    "12"
+   ],
+   [
+    "Pariske Komune",
+    "14"
+   ],
+   [
+    "Pariske Komune",
+    "16"
+   ],
+   [
+    "Pariske Komune",
+    "16a"
+   ],
+   [
+    "Pariske Komune",
+    "18"
+   ],
+   [
+    "Pariske Komune",
+    "18v"
+   ],
+   [
+    "Pariske Komune",
+    "2"
+   ],
+   [
+    "Pariske Komune",
+    "20"
+   ],
+   [
+    "Pariske Komune",
+    "35"
+   ],
+   [
+    "Pariske Komune",
+    "37"
+   ],
+   [
+    "Pariske Komune",
+    "39"
+   ],
+   [
+    "Pariske Komune",
+    "4"
+   ],
+   [
+    "Pariske Komune",
+    "41"
+   ],
+   [
+    "Pariske Komune",
+    "6"
+   ],
+   [
+    "Pariske Komune",
+    "8"
+   ],
+   [
+    "Studentska",
+    "10"
+   ],
+   [
+    "Studentska",
+    "12"
+   ],
+   [
+    "Studentska",
+    "14"
+   ],
+   [
+    "Studentska",
+    "2"
+   ],
+   [
+    "Studentska",
+    "4"
+   ],
+   [
+    "Studentska",
+    "6"
+   ],
+   [
+    "Studentska",
+    "8"
+   ],
+   [
+    "Glavna",
+    "36"
+   ],
+   [
+    "Glavna",
+    "38"
+   ],
+   [
+    "Glavna",
+    "40"
+   ],
+   [
+    "Glavna",
+    "40a"
+   ],
+   [
+    "Glavna",
+    "42"
+   ],
+   [
+    "Glavna",
+    "43"
+   ],
+   [
+    "Glavna",
+    "44"
+   ],
+   [
+    "Glavna",
+    "45"
+   ],
+   [
+    "Glavna",
+    "45"
+   ],
+   [
+    "Glavna",
+    "46"
+   ],
+   [
+    "Glavna",
+    "47"
+   ],
+   [
+    "Glavna",
+    "48"
+   ],
+   [
+    "Glavna",
+    "48"
+   ],
+   [
+    "Glavna",
+    "49"
+   ],
+   [
+    "Glavna",
+    "51"
+   ],
+   [
+    "Glavna",
+    "53"
+   ],
+   [
+    "Glavna",
+    "55"
+   ],
+   [
+    "Kej Oslobođenja",
+    "53"
+   ],
+   [
+    "Kej Oslobođenja",
+    "55"
+   ],
+   [
+    "Lagumska",
+    "23"
+   ],
+   [
+    "Lagumska",
+    "26"
+   ],
+   [
+    "Majakovskog",
+    "1"
+   ],
+   [
+    "Majakovskog",
+    "10"
+   ],
+   [
+    "Majakovskog",
+    "12"
+   ],
+   [
+    "Majakovskog",
+    "14"
+   ],
+   [
+    "Majakovskog",
+    "16"
+   ],
+   [
+    "Majakovskog",
+    "18"
+   ],
+   [
+    "Majakovskog",
+    "3"
+   ],
+   [
+    "Majakovskog",
+    "5"
+   ],
+   [
+    "Majakovskog",
+    "8"
+   ],
+   [
+    "Rabina Alkalaja",
+    "14"
+   ],
+   [
+    "Rabina Alkalaja",
+    "16"
+   ],
+   [
+    "Rabina Alkalaja",
+    "21"
+   ],
+   [
+    "Rabina Alkalaja",
+    "23"
+   ],
+   [
+    "Rabina Alkalaja",
+    "27"
+   ],
+   [
+    "Svetosavska",
+    "23"
+   ],
+   [
+    "Svetosavska",
+    "24"
+   ],
+   [
+    "Svetosavska",
+    "24a"
+   ],
+   [
+    "Svetosavska",
+    "25"
+   ],
+   [
+    "Svetosavska",
+    "26"
+   ],
+   [
+    "Svetosavska",
+    "28"
+   ],
+   [
+    "Svetosavska",
+    "29"
+   ],
+   [
+    "Svetosavska",
+    "29"
+   ],
+   [
+    "Svetosavska",
+    "31"
+   ],
+   [
+    "Jovana Đaje",
+    "10"
+   ],
+   [
+    "Jovana Đaje",
+    "11"
+   ],
+   [
+    "Jovana Đaje",
+    "11a"
+   ],
+   [
+    "Jovana Đaje",
+    "13"
+   ],
+   [
+    "Jovana Đaje",
+    "15"
+   ],
+   [
+    "Jovana Đaje",
+    "17"
+   ],
+   [
+    "Jovana Đaje",
+    "19"
+   ],
+   [
+    "Jovana Đaje",
+    "19a"
+   ],
+   [
+    "Jovana Đaje",
+    "19b"
+   ],
+   [
+    "Jovana Đaje",
+    "19c"
+   ],
+   [
+    "Jovana Đaje",
+    "21"
+   ],
+   [
+    "Jovana Đaje",
+    "21a"
+   ],
+   [
+    "Jovana Đaje",
+    "23"
+   ],
+   [
+    "Mite Ružića",
+    "21"
+   ],
+   [
+    "Mite Ružića",
+    "21a"
+   ],
+   [
+    "Mite Ružića",
+    "22"
+   ],
+   [
+    "Mite Ružića",
+    "23"
+   ],
+   [
+    "Mite Ružića",
+    "23a"
+   ],
+   [
+    "Mite Ružića",
+    "26"
+   ],
+   [
+    "Mite Ružića",
+    "26a"
+   ],
+   [
+    "Mite Ružića",
+    "27"
+   ],
+   [
+    "Mite Ružića",
+    "28"
+   ],
+   [
+    "Mite Ružića",
+    "28a"
+   ],
+   [
+    "Mite Ružića",
+    "28b"
+   ],
+   [
+    "Mite Ružića",
+    "28g"
+   ],
+   [
+    "Mite Ružića",
+    "29"
+   ],
+   [
+    "Mite Ružića",
+    "29a"
+   ]
+  ],
+  "blockOutside": 973,
+  "farMatched": [],
+  "blockInsideListed": [],
+  "gapInsideZone": [
+   [
+    "Ustanička",
+    "1",
+    "3.10"
+   ],
+   [
+    "Ustanička",
+    "11",
+    "3.10"
+   ],
+   [
+    "Ustanička",
+    "9",
+    "3.10"
+   ],
+   [
+    "Vojislava Ilića",
+    "77",
+    "3.11"
+   ],
+   [
+    "Ravanička",
+    "19",
+    "3.11"
+   ],
+   [
+    "Ulcinjska",
+    "1",
+    "3.11"
+   ],
+   [
+    "Đušina",
+    "36",
+    "3.5"
+   ],
+   [
+    "Đušina",
+    "38",
+    "3.5"
+   ],
+   [
+    "Birčaninova",
+    "36b",
+    "3.1"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "365",
+    "3.11"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "365b",
+    "3.11"
+   ],
+   [
+    "Bulevar Kralja Aleksandra",
+    "367",
+    "3.11"
+   ],
+   [
+    "Vlajkovićeva",
+    "2",
+    "A.3"
+   ],
+   [
+    "Ilije Garašanina",
+    "30",
+    "2.0"
+   ],
+   [
+    "Ilije Garašanina",
+    "32",
+    "2.0"
+   ],
+   [
+    "Ilije Garašanina",
+    "40",
+    "2.0"
+   ],
+   [
+    "Ilije Garašanina",
+    "41",
+    "2.0"
+   ],
+   [
+    "Ilije Garašanina",
+    "56",
+    "2.0"
+   ],
+   [
+    "Koče Kapetana",
+    "56",
+    "2.2"
+   ],
+   [
+    "Kralja Milana",
+    "32",
+    "2.0"
+   ],
+   [
+    "Kralja Milana",
+    "74",
+    "2.0"
+   ],
+   [
+    "Kralja Milana",
+    "76",
+    "2.0"
+   ],
+   [
+    "Kralja Milana",
+    "78",
+    "2.0"
+   ],
+   [
+    "Kralja Milutina",
+    "45",
+    "2.0"
+   ],
+   [
+    "Kralja Milutina",
+    "56",
+    "3.1"
+   ],
+   [
+    "Kraljice Natalije",
+    "49",
+    "1.3"
+   ],
+   [
+    "Krunska",
+    "94",
+    "2.2"
+   ],
+   [
+    "Kursulina",
+    "73",
+    "2.2"
+   ],
+   [
+    "Stanoja Glavaša",
+    "35",
+    "3.5"
+   ],
+   [
+    "Šumatovačka",
+    "161",
+    "3.6"
+   ],
+   [
+    "Aradska",
+    "11",
+    "3.11"
+   ],
+   [
+    "Vojvode Bogdana",
+    "38",
+    "3.4"
+   ],
+   [
+    "Vojvode Bogdana",
+    "40",
+    "3.4"
+   ],
+   [
+    "Vojvode Bogdana",
+    "42",
+    "3.4"
+   ],
+   [
+    "Vojvode Bogdana",
+    "44",
+    "3.4"
+   ],
+   [
+    "Vojvode Bogdana",
+    "46",
+    "3.4"
+   ],
+   [
+    "Vojvode Bogdana",
+    "48",
+    "3.4"
+   ],
+   [
+    "Vojvode Brane",
+    "13",
+    "3.4"
+   ],
+   [
+    "Vojvode Brane",
+    "13a",
+    "3.4"
+   ],
+   [
+    "Vjekoslava Kovača",
+    "22",
+    "3.11"
+   ],
+   [
+    "Generala Mihajla Živkovića",
+    "3",
+    "3.11"
+   ],
+   [
+    "Dimitrija Tucovića",
+    "154",
+    "3.4"
+   ],
+   [
+    "Dimitrija Tucovića",
+    "154",
+    "3.4"
+   ],
+   [
+    "Dimitrija Tucovića",
+    "154",
+    "3.4"
+   ],
+   [
+    "Dimitrija Tucovića",
+    "154",
+    "3.4"
+   ],
+   [
+    "Dimitrija Tucovića",
+    "154",
+    "3.4"
+   ],
+   [
+    "Dimitrija Tucovića",
+    "154a",
+    "3.4"
+   ],
+   [
+    "Dragoslava Srejovića",
+    "9i",
+    "3.8"
+   ],
+   [
+    "Kajmakčalanska",
+    "29",
+    "3.3"
+   ],
+   [
+    "Milana Vukosa",
+    "46",
+    "3.9"
+   ],
+   [
+    "Ruzveltova",
+    "50",
+    "3.9"
+   ],
+   [
+    "Stanislava Sremčevića",
+    "20b",
+    "3.7"
+   ],
+   [
+    "Cara Jovana Crnog",
+    "12",
+    "3.11"
+   ],
+   [
+    "Čarlija Čaplina",
+    "58",
+    "3.8"
+   ],
+   [
+    "Čarlija Čaplina",
+    "60",
+    "3.8"
+   ],
+   [
+    "Čarlija Čaplina",
+    "62",
+    "3.8"
+   ],
+   [
+    "Čarlija Čaplina",
+    "62",
+    "3.8"
+   ],
+   [
+    "Čarlija Čaplina",
+    "64",
+    "3.8"
+   ],
+   [
+    "Čarlija Čaplina",
+    "66",
+    "3.8"
+   ],
+   [
+    "Čarlija Čaplina",
+    "68",
+    "3.8"
+   ],
+   [
+    "Čarlija Čaplina",
+    "70",
+    "3.8"
+   ],
+   [
+    "Gundulićev Venac",
+    "69",
+    "B.1"
+   ],
+   [
+    "Dositejeva",
+    "57b",
+    "B.1"
+   ],
+   [
+    "Pariska",
+    "22",
+    "A.2"
+   ],
+   [
+    "Pariska",
+    "22a",
+    "A.2"
+   ],
+   [
+    "Skadarska",
+    "68",
+    "B.1"
+   ],
+   [
+    "Cara Uroša",
+    "35b",
+    "1.2"
+   ],
+   [
+    "Cara Uroša",
+    "39b",
+    "B.1"
+   ],
+   [
+    "Cara Uroša",
+    "39g",
+    "B.1"
+   ],
+   [
+    "Cara Uroša",
+    "39v",
+    "B.1"
+   ],
+   [
+    "Cara Uroša",
+    "46",
+    "B.1"
+   ],
+   [
+    "Bulevar Crvene Armije",
+    "11e",
+    "3.13"
+   ],
+   [
+    "Glavna",
+    "32",
+    "3.18"
+   ],
+   [
+    "Glavna",
+    "34",
+    "3.18"
+   ],
+   [
+    "Vojvode Blažete",
+    "53",
+    "3.11"
+   ]
+  ],
+  "blockChoice": 11
+ },
+ "blockRowsEmpty": []
+}
