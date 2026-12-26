@@ -52,6 +52,7 @@ RENAMED_RAW = {
     ("Savska", False): "Bulevar kralja Aleksandra I Karađorđevića",
     ("Bulevar Kr. A. I Karađorđevića", False): "Bulevar kralja Aleksandra I Karađorđevića",
     ("Hvarska", False): "Miroslava Radojčića",
+    ("Železnička", False): "Taškentska",   # renamed; the official 3.12 map still says Železnička
     ("Riječka", False): "Kneginje Julije",
     ("Stanka Vraza", False): "Milana Vukosa",
     ("Igmanska", False): "Jovana Ćirilova",
@@ -71,6 +72,8 @@ def loose(s):
 
 # single list rows whose houses now carry another street's name
 ENTRY_ALIAS = {"TADEUŠA KOŠĆUŠKA (26-42A)": "Pjarona de Mondezira"}
+# a renamed street whose new OSM name also covers other streets: keep only the stretch the official map colours
+CLIP_BOX = {"ŽELEZNIČKA": (44.8104, 20.4498, 44.8124, 20.4540)}   # old Železnička = Taškentska from Hercegovačka to Karađorđeva
 RENAMED = {(fold(k), z): v for (k, z), v in RENAMED_RAW.items()}
 
 
@@ -205,6 +208,8 @@ def main():
                     mid = pts[len(pts) // 2]
                     if not inside(box, mid[0], mid[1]):
                         continue
+                    if e["raw"] in CLIP_BOX and not inside(CLIP_BOX[e["raw"]], mid[0], mid[1]):
+                        continue
                     lines.append((wid, LineString([xy(*p) for p in pts])))
             cand.append((e["zone"], st, e, lines))
 
@@ -324,11 +329,15 @@ def main():
         short = [p for zz, st, e, p in raw if zz == z and not (e.get("all") and p.length > LONG)]
         if len(short) >= 3:
             core[z] = unary_union(short).convex_hull.buffer(60)
+    STRIP_EARLY = {"3.12", "3.20", "3.0.7", "4.1", "4.2", "4.3", "4.5", "4.7", "4.8", "2.0.31"}
+    long_cut = {}
     for z, st, e, p in raw:
         geoms = [p]
-        if e.get("all") and p.length > LONG and z in core:
+        # street zones are the listed streets themselves: a street listed whole is drawn whole (4.7 Koste Glavinića)
+        if e.get("all") and p.length > LONG and z in core and z not in STRIP_EARLY:
             c = p.intersection(core[z])
             geoms = [g for g in (c.geoms if hasattr(c, "geoms") else [c]) if g.geom_type == "LineString" and g.length >= 5]
+            long_cut[(z, st["lat"])] = long_cut.get((z, st["lat"]), 0) + p.length - sum(g.length for g in geoms)
             if not geoms:
                 continue
         for g in geoms:
@@ -473,6 +482,9 @@ def main():
     for (z, st), m in sorted(clipped_m.items(), key=lambda kv: -kv[1]):
         if m >= 20:
             report.setdefault(z, {}).setdefault("clipped", []).append(f"{st}: {round(m)} m beyond the zone left out")
+    for (z, st), m in sorted(long_cut.items(), key=lambda kv: -kv[1]):
+        if m >= 20:
+            report.setdefault(z, {}).setdefault("clipped", []).append(f"{st}: {round(m)} m far from the zone's other streets left out")
 
     # 3h) (after 3e, so the listed street pieces stay as they were) crossings where several subzones meet (data/pdf_review.json "junctions"): inside a small circle the
     #     outlines are redrawn from the street centre lines, each piece going to the subzone the official maps give

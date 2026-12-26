@@ -57,6 +57,7 @@ button,input,select{font:inherit;color:inherit}
 .fab{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(23,36,51,.18),0 0 0 1px var(--line);cursor:pointer}
 .fab svg{width:22px;height:22px}
 #sheet{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:600;border-radius:22px;padding:12px 18px 8px;max-height:calc(100% - 150px);overflow:auto;overscroll-behavior:contain;background:#fff;box-shadow:0 10px 30px rgba(23,36,51,.18),0 0 0 1px var(--line);transition:background-color .25s,color .25s;--dot:#9aa5b1}
+.bare #sheet,.bare #iab,.bare #tools{display:none!important}
 #sheet.ok{background:#e6f5ee;color:#0d5c3d;--dot:#1e9e6a}
 #sheet.warn{background:#fff3d3;color:#6e4d00;--dot:#e0a100}
 #sheet.no{background:#fde9e8;color:#8f1d1d;--dot:#d93a3a}
@@ -387,6 +388,7 @@ const BAND = {}; OUT.forEach(o => { if (STRIP.has(o.z)) BAND[o.z] = o; });
 const PDFO = {}; Object.entries(GEO.pdfonly || {}).forEach(([z, rings]) => PDFO[z] = rings.map(r => r.map(q => XY(q[0], q[1]))));
 // subzones drawn as even strips along the official map's corridors (solid where listed, pale and dashed where not)
 const OFFZ = new Set(Object.keys(GEO.stripon || {}));
+const BLOCKZ = new Set(["3.14", "3.15", "3.17"]);   // Novi Beograd zones made of whole blocks
 const DRAWN = {}; OFFZ.forEach(z => DRAWN[z] = ((GEO.outlines || {})[z] || []).map(r => r.map(q => XY(q[0], q[1]))));
 function inDrawn(z, px, py){ const rs = DRAWN[z]; if (!rs) return true; let n = 0; rs.forEach(r => { if (inRing(px, py, r)) n++; }); if (n % 2) return true;
   return rs.some(r => { for (let i = 1; i < r.length; i++) if (distSeg(px, py, r[i-1], r[i]) < 4) return true; return false; }); }
@@ -569,15 +571,31 @@ function drawZones(){
     const segLL = z => SEGS.filter(sg => sg.z === z).map(sg => sg.p);
     const softZ = z => STRIP.has(z) && segLL(z).length > 0;   // drawn as a soft band when far out
     // a neighbour's street strip as ONE line: of two carriageways (or two copies of one street) keep one
+    // a street of a street zone as ONE line: of two carriageways (also when OSM joins them into one loop) keep one.
+    // The pieces are cut into ~50 m chunks; a chunk that runs within 45 m of a chunk already kept, both ways, is dropped.
     const segOne = z => {
-      const M = p => p.map(([a, b]) => [b * 78.7, a * 111.2]);   // km
+      const M = p => p.map(([a, b]) => [b * 78700, a * 111200]), back = q => [q[1] / 111200, q[0] / 78700];
       const d = (q, P) => { let m = 1e9; for (let i = 1; i < P.length; i++){ const [x1, y1] = P[i-1], [x2, y2] = P[i], dx = x2 - x1, dy = y2 - y1, l = dx*dx + dy*dy, t = l ? Math.max(0, Math.min(1, ((q[0]-x1)*dx + (q[1]-y1)*dy) / l)) : 0; m = Math.min(m, Math.hypot(q[0] - x1 - t*dx, q[1] - y1 - t*dy)); } return m; };
-      const near = (A, B) => A.every(q => d(q, B) < .03), kept = [];
-      return segLL(z).filter(p => { const A = M(p); if (A.length > 1 && kept.some(B => near(A, B) && near(B, A))) return false; kept.push(A); return true; });
+      const near = (A, B) => A.every(q => d(q, B) < 45);
+      const chunks = [];
+      // longest pieces first, so one carriageway is kept whole and the other one drops out whole (no dashes)
+      const len = p => { let t = 0; for (let i = 1; i < p.length; i++) t += Math.hypot((p[i][1] - p[i-1][1]) * 78700, (p[i][0] - p[i-1][0]) * 111200); return t; };
+      segLL(z).slice().sort((a, b) => len(b) - len(a)).forEach(p => {
+        const P = M(p), dense = [P[0]];
+        for (let i = 1; i < P.length; i++){ const n = Math.max(1, Math.ceil(Math.hypot(P[i][0] - P[i-1][0], P[i][1] - P[i-1][1]) / 10)); for (let k = 1; k <= n; k++) dense.push([P[i-1][0] + (P[i][0] - P[i-1][0]) * k / n, P[i-1][1] + (P[i][1] - P[i-1][1]) * k / n]); }
+        for (let i = 0; i < dense.length - 1; i += 5) chunks.push(dense.slice(i, Math.min(dense.length, i + 6)));
+      });
+      const kept = [];
+      chunks.forEach(A => { if (A.length > 1 && kept.some(B => near(A, B) && (near(B, A) || A.length < 6))) return; kept.push(A); });
+      // join consecutive kept chunks back into lines
+      const out = []; let cur = null;
+      kept.forEach(A => { if (cur && Math.hypot(cur[cur.length-1][0] - A[0][0], cur[cur.length-1][1] - A[0][1]) < 1) cur.push(...A.slice(1)); else { cur = A.slice(); out.push(cur); } });
+      return out.map(P => P.map(back));
     };
     Object.keys(O).forEach(z => { if (V.has(z)) return;
       // zones the permit doesn't cover: their own colour, but much quieter than yours (thin edge, faint fill)
       // a street-strip zone of someone else: one thin line along its streets, not a double outline
+      if (OFFZ.has(z)){ L.polygon(O[z], {renderer: r, color: zcol(z), weight: 1, opacity: .45, lineJoin: "round", fillColor: zfill(z), fillOpacity: .12, fillRule: "evenodd", interactive: false}).addTo(zoneLayer); return; }
       if (softZ(z)){ L.polyline(segOne(z), {renderer: r, color: zcol(z), weight: 2.5, opacity: .55, lineCap: "round", lineJoin: "round", interactive: false}).addTo(zoneLayer); return; }
       O[z].forEach(p => L.polygon(p, {renderer: r, color: zcol(z), weight: 1, opacity: isWhite(z) ? .8 : .5, fillColor: zfill(z), fillOpacity: isWhite(z) ? .3 : .045, fillRule: "evenodd", interactive: false}).addTo(softZ(z) ? NEAR : zoneLayer)); });
     // thin arms of area subzones (a listed street running out of the area): a street line, not a narrow strip
@@ -604,11 +622,12 @@ function drawZones(){
       }
       if (softZ(z)){
         // one path for all pieces, so overlaps don't darken; 6 px (wider than the street itself at these zooms)
-        L.polyline(segLL(z), {renderer: r, color: zcol(z), weight: 6, opacity: .42, lineCap: "round", lineJoin: "round", interactive: false}).addTo(FAR);
+        L.polyline(segOne(z), {renderer: r, color: zcol(z), weight: 6, opacity: .42, lineCap: "round", lineJoin: "round", interactive: false}).addTo(FAR);
         if ((GEO.pdfonly || {})[z]) L.polygon(GEO.pdfonly[z], {renderer: r, color: zcol(z), weight: 1.4, opacity: .7, dashArray: "3 5", fillColor: zfill(z), fillOpacity: zfo(z, .18), fillRule: "evenodd", interactive: false}).addTo(FAR);
-        // same look as the corridors drawn from the official maps: a pale band, the listed street in it as a solid line
-        L.polygon(rs, {renderer: r, color: zcol(z), weight: 1, opacity: .45, lineJoin: "round", fillColor: zfill(z), fillOpacity: zfo(z, .14), fillRule: "evenodd", interactive: false}).addTo(NEAR);
-        { const pl = L.polyline(segLL(z), {renderer: r, color: zcol(z), weight: stripW(map.getZoom()) + 2, opacity: .9, lineCap: "round", lineJoin: "round", interactive: false}).addTo(NEAR); stripLines.push([pl, true, 2]); }
+        // every street of a street zone looks the same: a soft halo and one solid line of one width (two carriageways: one line)
+        { const so = segOne(z), w = stripW(map.getZoom());
+          const hl = L.polyline(so, {renderer: r, color: zcol(z), weight: w + 9, opacity: .16, lineCap: "round", lineJoin: "round", interactive: false}).addTo(NEAR); stripLines.push([hl, true, 9]);
+          const pl = L.polyline(so, {renderer: r, color: zcol(z), weight: w + 2, opacity: .9, lineCap: "round", lineJoin: "round", interactive: false}).addTo(NEAR); stripLines.push([pl, true, 2]); }
         return;
       }
       (STRIP.has(z) ? [rs] : rs).forEach(p => L.polygon(p, {renderer: r, stroke: false, fillColor: zfill(z), fillOpacity: zfo(z, STRIP.has(z) ? .28 : .16), fillRule: "evenodd", interactive: false}).addTo(zoneLayer)); });
@@ -642,7 +661,7 @@ function drawZones(){
     const farSet = new Set(far.map(sig)), nearSet = new Set(near.map(sig));
     const zm0 = map.getZoom();
     const put = (l, group) => {
-      const thin = STRIP.has(l.rn.z), w = thin ? stripW(zm0) : 5, st = l.rn.st;
+      const thin = STRIP.has(l.rn.z), w = thin ? stripW(zm0) : (BLOCKZ.has(l.rn.z) ? 2.5 : 5), st = l.rn.st;
       const pl = L.polyline(l.pts, st ? {renderer: r, color: zcol(st), weight: isWhite(st) && !thin ? 3.5 : w, opacity: .95, lineCap: "round", interactive: false}
                                      : {renderer: r, color: zcol(l.rn.z), weight: thin ? Math.max(1.4, w - .4) : 3.5, opacity: .95, dashArray: thin ? "3 6" : "4 9", lineCap: "butt", interactive: false});
       if (isWhite(st || l.rn.z) && !thin) L.polyline(l.pts, {renderer: r, color: "#ffffff", weight: (st ? 3.5 : 3) + 4, opacity: .9, lineCap: st ? "round" : "butt", interactive: false}).addTo(group);
@@ -1084,7 +1103,12 @@ function applyLang(){
 document.querySelectorAll(".langs button").forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem("pz-lang", lang); } catch (e) {} applyLang(); if (new URL(location.href).searchParams.has("lang")) langParam(); });
 
 function dbg(where, e){ if (!/[?&]debug=1/.test(location.search)) return; const d = document.createElement("pre"); d.style.cssText = "position:fixed;top:110px;left:8px;right:8px;z-index:99999;background:#fff;color:#b00;font:11px monospace;white-space:pre-wrap;padding:8px;max-height:50vh;overflow:auto"; d.textContent = where + ": " + (e && e.message) + "\n" + (e && e.stack || ""); document.body.appendChild(d); }
-function start(){ try { start_(); } catch (e) { dbg("start", e); } }
+function start(){ try { start_(); } catch (e) { dbg("start", e); }
+  // check pictures (/checks.html): a fixed view, without the card
+  const v = DEMO && (QS.get("view") || "").split(",").map(Number);
+  if (v && v.length === 3 && v.every(isFinite)) setTimeout(() => map.setView([v[0], v[1]], v[2], {animate: false}), 50);
+  if (DEMO && QS.get("bare")) document.documentElement.classList.add("bare");
+}
 // the person's location wins as soon as it is known, also right after an address is entered or changed;
 // the house shows only until the location arrives, or when there is none (Andrey, Dec 24)
 function start_(){

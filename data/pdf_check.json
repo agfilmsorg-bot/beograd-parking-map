@@ -1,347 +1,587 @@
 {
  "official_not_ours": [
   {
-   "z": "2.0",
-   "street": "Starine Novaka",
-   "entry": "STARINE NOVAKA (1-7 2-6)",
+   "z": "3.14",
+   "street": "Bulevar Arsenija Čarnojevića",
+   "entry": "BULEVAR ARSENIJA ČARNOJEVIĆA (blok 22)",
+   "m": 110,
+   "at": [
+    44.811106,
+    20.423294
+   ]
+  },
+  {
+   "z": "3.14",
+   "street": "Bulevar Arsenija Čarnojevića",
+   "entry": "BULEVAR ARSENIJA ČARNOJEVIĆA (blok 22)",
+   "m": 90,
+   "at": [
+    44.81066,
+    20.423998
+   ]
+  },
+  {
+   "z": "3.14",
+   "street": "Bulevar Arsenija Čarnojevića",
+   "entry": "BULEVAR ARSENIJA ČARNOJEVIĆA (blok 22)",
    "m": 40,
    "at": [
-    44.80976,
-    20.47576
+    44.811513,
+    20.422754
    ]
   },
   {
-   "z": "3.1",
-   "street": "Nebojšina",
-   "entry": "NEBOJŠINA (1-25)",
-   "m": 280,
+   "z": "3.14",
+   "street": "Bulevar Arsenija Čarnojevića",
+   "entry": "BULEVAR ARSENIJA ČARNOJEVIĆA(blok 25)",
+   "m": 70,
    "at": [
-    44.794295,
-    20.467079
+    44.812034,
+    20.42127
    ]
   },
   {
-   "z": "3.19",
-   "street": "Glavna",
-   "entry": "GLAVNA (1-39)",
-   "m": 30,
-   "at": [
-    44.845349,
-    20.410289
-   ]
-  },
-  {
-   "z": "3.3",
-   "street": "Maksima Gorkog",
-   "entry": "MAKSIMA GORKOG (1-29 2-6A)",
+   "z": "3.14",
+   "street": "Bulevar Arsenija Čarnojevića",
+   "entry": "BULEVAR ARSENIJA ČARNOJEVIĆA(blok 25)",
    "m": 50,
    "at": [
-    44.800991,
-    20.475853
+    44.812013,
+    20.421051
+   ]
+  },
+  {
+   "z": "3.14",
+   "street": "Milentija Popovića",
+   "entry": "MILENTIJA POPOVIĆA (blok 21)",
+   "m": 150,
+   "at": [
+    44.812353,
+    20.432596
+   ]
+  },
+  {
+   "z": "3.14",
+   "street": "Milentija Popovića",
+   "entry": "MILENTIJA POPOVIĆA (blok 21)",
+   "m": 50,
+   "at": [
+    44.813106,
+    20.433283
+   ]
+  },
+  {
+   "z": "3.15",
+   "street": "Bulevar Arsenija Čarnojevića",
+   "entry": "BULEVAR ARSENIJA ČARNOJEVIĆA (blok 19a)",
+   "m": 220,
+   "at": [
+    44.807652,
+    20.430848
+   ]
+  },
+  {
+   "z": "3.15",
+   "street": "Bulevar Arsenija Čarnojevića",
+   "entry": "BULEVAR ARSENIJA ČARNOJEVIĆA (blok 19a)",
+   "m": 50,
+   "at": [
+    44.806984,
+    20.432005
+   ]
+  },
+  {
+   "z": "3.15",
+   "street": "Bulevar Arsenija Čarnojevića",
+   "entry": "BULEVAR ARSENIJA ČARNOJEVIĆA (blok 24)",
+   "m": 40,
+   "at": [
+    44.811673,
+    20.421793
+   ]
+  },
+  {
+   "z": "3.15",
+   "street": "Bulevar Arsenija Čarnojevića",
+   "entry": "BULEVAR ARSENIJA ČARNOJEVIĆA (blok 24)",
+   "m": 40,
+   "at": [
+    44.811289,
+    20.422216
+   ]
+  },
+  {
+   "z": "3.15",
+   "street": "Bulevar Arsenija Čarnojevića",
+   "entry": "BULEVAR ARSENIJA ČARNOJEVIĆA(blok 28)",
+   "m": 260,
+   "at": [
+    44.815612,
+    20.413462
+   ]
+  },
+  {
+   "z": "3.15",
+   "street": "Bulevar Arsenija Čarnojevića",
+   "entry": "BULEVAR ARSENIJA ČARNOJEVIĆA(blok 28)",
+   "m": 140,
+   "at": [
+    44.813637,
+    20.417505
+   ]
+  },
+  {
+   "z": "3.15",
+   "street": "Vladimira Popovića",
+   "entry": "VLADIMIRA POPOVIĆA (blok 19a)",
+   "m": 30,
+   "at": [
+    44.805756,
+    20.432676
+   ]
+  },
+  {
+   "z": "3.15",
+   "street": "Vladimira Popovića",
+   "entry": "VLADIMIRA POPOVIĆA (blok 19a)",
+   "m": 250,
+   "at": [
+    44.804582,
+    20.431275
    ]
   },
   {
    "z": "3.4",
    "street": "Branka Krsmanovića",
    "entry": "BRANKA KRSMANOVIĆA (19-35 18A-34)",
-   "m": 40,
+   "m": 30,
    "at": [
     44.799552,
     20.488606
    ]
   },
   {
-   "z": "3.4",
-   "street": "Dimitrija Tucovića",
-   "entry": "DIMITRIJA TUCOVIĆA (25-161 22-152A)",
-   "m": 290,
+   "z": "4.2",
+   "street": "Bulevar Zorana Đinđića",
+   "entry": "BULEVAR ZORANA ĐINĐIĆA (121-211 102-168A)",
+   "m": 140,
    "at": [
-    44.800829,
-    20.494971
+    44.82504,
+    20.40345
    ]
   },
   {
-   "z": "3.4",
-   "street": "Dimitrija Tucovića",
-   "entry": "DIMITRIJA TUCOVIĆA (25-161 22-152A)",
-   "m": 40,
-   "at": [
-    44.801282,
-    20.493437
-   ]
-  },
-  {
-   "z": "3.5",
-   "street": "Ljube Didića",
-   "entry": "LJUBE DIDIĆA",
-   "m": 290,
-   "at": [
-    44.811683,
-    20.481523
-   ]
-  },
-  {
-   "z": "3.6",
-   "street": "Bokeljska",
-   "entry": "BOKELJSKA",
-   "m": 40,
-   "at": [
-    44.792,
-    20.467314
-   ]
-  },
-  {
-   "z": "3.6",
-   "street": "Bulevar Oslobođenja",
-   "entry": "BULEVAR OSLOBOĐENJA (39-63A 10-18A)",
-   "m": 40,
-   "at": [
-    44.792135,
-    20.466716
-   ]
-  },
-  {
-   "z": "3.6",
-   "street": "Bulevar Oslobođenja",
-   "entry": "BULEVAR OSLOBOĐENJA (39-63A 10-18A)",
-   "m": 50,
-   "at": [
-    44.792127,
-    20.466953
-   ]
-  },
-  {
-   "z": "3.6",
-   "street": "Bulevar Oslobođenja",
-   "entry": "BULEVAR OSLOBOĐENJA (39-63A 10-18A)",
-   "m": 40,
-   "at": [
-    44.792116,
-    20.46713
-   ]
-  },
-  {
-   "z": "3.8",
-   "street": "Ljube Didića",
-   "entry": "LJUBE DIDIĆA (1-37 10-40)",
-   "m": 40,
-   "at": [
-    44.810592,
-    20.479242
-   ]
-  },
-  {
-   "z": "A.3",
-   "street": "Višnjićeva",
-   "entry": "VIŠNJIĆEVA (1-7A 2-2B)",
-   "m": 50,
-   "at": [
-    44.820783,
-    20.45896
-   ]
-  },
-  {
-   "z": "B.1",
-   "street": "Bulevar Vojvode Bojovića",
-   "entry": "BULEVAR VOJVODE BOJOVIĆA (2-14 9)",
-   "m": 290,
-   "at": [
-    44.826813,
-    20.453734
-   ]
-  },
-  {
-   "z": "B.1",
-   "street": "Dunavska",
-   "entry": "DUNAVSKA",
-   "m": 40,
-   "at": [
-    44.827762,
-    20.45196
-   ]
-  },
-  {
-   "z": "B.1",
-   "street": "Dunavska",
-   "entry": "DUNAVSKA",
+   "z": "4.2",
+   "street": "Bulevar Zorana Đinđića",
+   "entry": "BULEVAR ZORANA ĐINĐIĆA (121-211 102-168A)",
    "m": 30,
    "at": [
-    44.827728,
-    20.452134
+    44.824605,
+    20.404155
    ]
   },
   {
-   "z": "B.1",
-   "street": "Dunavska",
-   "entry": "DUNAVSKA",
-   "m": 40,
+   "z": "4.2",
+   "street": "Bulevar Zorana Đinđića",
+   "entry": "BULEVAR ZORANA ĐINĐIĆA (121-211 102-168A)",
+   "m": 140,
    "at": [
-    44.827763,
-    20.452237
+    44.824384,
+    20.404897
    ]
   },
   {
-   "z": "B.1",
-   "street": "Dunavska",
-   "entry": "DUNAVSKA",
-   "m": 40,
-   "at": [
-    44.82734,
-    20.453099
-   ]
-  },
-  {
-   "z": "B.1",
-   "street": "Dunavska",
-   "entry": "DUNAVSKA",
+   "z": "4.2",
+   "street": "Narodnih Heroja",
+   "entry": "NARODNIH HEROJA (1-17 41-43 2-40A)",
    "m": 60,
    "at": [
-    44.82134,
-    20.481737
+    44.821299,
+    20.404491
    ]
   },
   {
-   "z": "B.1",
-   "street": "Dunavska",
-   "entry": "DUNAVSKA",
-   "m": 80,
+   "z": "4.2",
+   "street": "Narodnih Heroja",
+   "entry": "NARODNIH HEROJA (1-17 41-43 2-40A)",
+   "m": 70,
    "at": [
-    44.823083,
-    20.478603
+    44.821784,
+    20.404929
    ]
   },
   {
-   "z": "B.1",
-   "street": "Dunavska",
-   "entry": "DUNAVSKA",
-   "m": 80,
-   "at": [
-    44.821974,
-    20.480265
-   ]
-  },
-  {
-   "z": "B.1",
-   "street": "Dunavska",
-   "entry": "DUNAVSKA",
-   "m": 60,
-   "at": [
-    44.822761,
-    20.480387
-   ]
-  },
-  {
-   "z": "B.1",
-   "street": "Dunavska",
-   "entry": "DUNAVSKA",
-   "m": 60,
-   "at": [
-    44.82137,
-    20.488137
-   ]
-  },
-  {
-   "z": "B.1",
-   "street": "Dunavska",
-   "entry": "DUNAVSKA",
-   "m": 50,
-   "at": [
-    44.824738,
-    20.486169
-   ]
-  },
-  {
-   "z": "B.1",
-   "street": "Tadeuša Košćuška",
-   "entry": "TADEUŠA KOŠĆUŠKA (66)",
-   "m": 40,
-   "at": [
-    44.829932,
-    20.456372
-   ]
-  },
-  {
-   "z": "B.1",
-   "street": "Tadeuša Košćuška",
-   "entry": "TADEUŠA KOŠĆUŠKA (66)",
-   "m": 40,
-   "at": [
-    44.83021,
-    20.456394
-   ]
-  },
-  {
-   "z": "B.1",
-   "street": "Tadeuša Košćuška",
-   "entry": "TADEUŠA KOŠĆUŠKA (66)",
-   "m": 60,
-   "at": [
-    44.829943,
-    20.456634
-   ]
-  },
-  {
-   "z": "B.1",
-   "street": "Tadeuša Košćuška",
-   "entry": "TADEUŠA KOŠĆUŠKA (66)",
-   "m": 40,
-   "at": [
-    44.829561,
-    20.456598
-   ]
-  },
-  {
-   "z": "B.1",
-   "street": "Tadeuša Košćuška",
-   "entry": "TADEUŠA KOŠĆUŠKA (66)",
+   "z": "4.2",
+   "street": "Narodnih Heroja",
+   "entry": "NARODNIH HEROJA (1-17 41-43 2-40A)",
    "m": 30,
    "at": [
-    44.829731,
-    20.456761
+    44.821491,
+    20.404829
    ]
   },
   {
-   "z": "B.1",
-   "street": "Žorža Klemansoa",
-   "entry": "ŽORŽA KLEMANSOA",
+   "z": "4.2",
+   "street": "Narodnih Heroja",
+   "entry": "NARODNIH HEROJA (1-17 41-43 2-40A)",
+   "m": 70,
+   "at": [
+    44.821684,
+    20.405166
+   ]
+  },
+  {
+   "z": "4.2",
+   "street": "Narodnih Heroja",
+   "entry": "NARODNIH HEROJA (1-17 41-43 2-40A)",
+   "m": 150,
+   "at": [
+    44.824616,
+    20.407491
+   ]
+  },
+  {
+   "z": "4.2",
+   "street": "Pariske Komune",
+   "entry": "PARISKE KOMUNE(1-33A)",
+   "m": 80,
+   "at": [
+    44.826363,
+    20.407181
+   ]
+  },
+  {
+   "z": "4.2",
+   "street": "Studentska",
+   "entry": "STUDENTSKA (1-45A)",
+   "m": 30,
+   "at": [
+    44.826079,
+    20.402998
+   ]
+  },
+  {
+   "z": "4.2",
+   "street": "Studentska",
+   "entry": "STUDENTSKA (1-45A)",
+   "m": 50,
+   "at": [
+    44.827531,
+    20.403691
+   ]
+  },
+  {
+   "z": "4.2",
+   "street": "Studentska",
+   "entry": "STUDENTSKA (1-45A)",
    "m": 40,
    "at": [
-    44.822617,
-    20.470479
+    44.826953,
+    20.403952
    ]
   },
   {
-   "z": "B.1",
-   "street": "Žorža Klemansoa",
-   "entry": "ŽORŽA KLEMANSOA",
+   "z": "4.2",
+   "street": "Studentska",
+   "entry": "STUDENTSKA (1-45A)",
+   "m": 30,
+   "at": [
+    44.827793,
+    20.403905
+   ]
+  },
+  {
+   "z": "4.2",
+   "street": "Tošin Bunar",
+   "entry": "TOŠIN BUNAR (141-143B)",
+   "m": 40,
+   "at": [
+    44.825933,
+    20.398474
+   ]
+  },
+  {
+   "z": "4.2",
+   "street": "Trešnjinog Cveta",
+   "entry": "TREŠNJINOG CVETA",
+   "m": 130,
+   "at": [
+    44.823724,
+    20.41795
+   ]
+  },
+  {
+   "z": "4.3",
+   "street": "Milutina Milankovića",
+   "entry": "MILUTINA MILANKOVIĆA (17-29 130-198)",
+   "m": 30,
+   "at": [
+    44.817045,
+    20.400064
+   ]
+  },
+  {
+   "z": "4.3",
+   "street": "Milutina Milankovića",
+   "entry": "MILUTINA MILANKOVIĆA (17-29 130-198)",
    "m": 60,
    "at": [
-    44.823984,
-    20.472608
+    44.819458,
+    20.396587
    ]
   },
   {
-   "z": "B.1",
-   "street": "Žorža Klemansoa",
-   "entry": "ŽORŽA KLEMANSOA",
+   "z": "4.3",
+   "street": "Milutina Milankovića",
+   "entry": "MILUTINA MILANKOVIĆA (17-29 130-198)",
+   "m": 180,
+   "at": [
+    44.818904,
+    20.397785
+   ]
+  },
+  {
+   "z": "4.3",
+   "street": "Milutina Milankovića",
+   "entry": "MILUTINA MILANKOVIĆA (17-29 130-198)",
+   "m": 30,
+   "at": [
+    44.818411,
+    20.39857
+   ]
+  },
+  {
+   "z": "4.3",
+   "street": "Milutina Milankovića",
+   "entry": "MILUTINA MILANKOVIĆA (17-29 130-198)",
+   "m": 140,
+   "at": [
+    44.818158,
+    20.399409
+   ]
+  },
+  {
+   "z": "4.3",
+   "street": "Narodnih Heroja",
+   "entry": "NARODNIH HEROJA (45-63A 42-64)",
    "m": 90,
    "at": [
-    44.824136,
-    20.473584
+    44.817623,
+    20.40118
    ]
   },
   {
-   "z": "B.1",
-   "street": "Žorža Klemansoa",
-   "entry": "ŽORŽA KLEMANSOA",
-   "m": 50,
+   "z": "4.3",
+   "street": "Narodnih Heroja",
+   "entry": "NARODNIH HEROJA (45-63A 42-64)",
+   "m": 110,
    "at": [
-    44.822815,
-    20.473487
+    44.818975,
+    20.401984
+   ]
+  },
+  {
+   "z": "4.3",
+   "street": "Narodnih Heroja",
+   "entry": "NARODNIH HEROJA (45-63A 42-64)",
+   "m": 290,
+   "at": [
+    44.819116,
+    20.402521
    ]
   }
  ],
  "ours_not_official": [
+  {
+   "z": "3.13",
+   "street": "Bulevar Crvene Armije",
+   "entry": "BULEVAR CRVENE ARMIJE (1-11Đ)",
+   "m": 50,
+   "at": [
+    44.807223,
+    20.40623
+   ]
+  },
+  {
+   "z": "3.13",
+   "street": "Bulevar Crvene Armije",
+   "entry": "BULEVAR CRVENE ARMIJE (1-11Đ)",
+   "m": 40,
+   "at": [
+    44.807019,
+    20.406703
+   ]
+  },
+  {
+   "z": "3.13",
+   "street": "Bulevar Crvene Armije",
+   "entry": "BULEVAR CRVENE ARMIJE (1-11Đ)",
+   "m": 280,
+   "at": [
+    44.806517,
+    20.408498
+   ]
+  },
+  {
+   "z": "3.4",
+   "street": "Bulevar Kralja Aleksandra",
+   "entry": "BULEVAR KRALJA ALEKSANDRA (145-193B 244-268)",
+   "m": 80,
+   "at": [
+    44.799188,
+    20.490177
+   ]
+  },
+  {
+   "z": "3.4",
+   "street": "Bulevar Kralja Aleksandra",
+   "entry": "BULEVAR KRALJA ALEKSANDRA (208-242)",
+   "m": 80,
+   "at": [
+    44.799183,
+    20.490191
+   ]
+  },
+  {
+   "z": "3.6",
+   "street": "Grahovska",
+   "entry": "GRAHOVSKA",
+   "m": 60,
+   "at": [
+    44.793833,
+    20.478749
+   ]
+  },
+  {
+   "z": "3.6",
+   "street": "Jadranska",
+   "entry": "JADRANSKA",
+   "m": 60,
+   "at": [
+    44.793209,
+    20.487132
+   ]
+  },
+  {
+   "z": "3.6",
+   "street": "Vardarska",
+   "entry": "VARDARSKA",
+   "m": 60,
+   "at": [
+    44.794002,
+    20.479594
+   ]
+  },
+  {
+   "z": "3.6",
+   "street": "Vojvode Tankosića",
+   "entry": "VOJVODE TANKOSIĆA",
+   "m": 130,
+   "at": [
+    44.792911,
+    20.488668
+   ]
+  },
+  {
+   "z": "3.6",
+   "street": "Đerdapska",
+   "entry": "ĐERDAPSKA (1-17 2-20)",
+   "m": 50,
+   "at": [
+    44.793523,
+    20.485762
+   ]
+  },
+  {
+   "z": "3.6",
+   "street": "Šumatovačka",
+   "entry": "ŠUMATOVAČKA (93-159 122A-138)",
+   "m": 240,
+   "at": [
+    44.793603,
+    20.485257
+   ]
+  },
+  {
+   "z": "4.2",
+   "street": "Antifašističke Borbe",
+   "entry": "ANTIFAŠISTIČKE BORBE (2-8)",
+   "m": 50,
+   "at": [
+    44.813977,
+    20.423601
+   ]
+  },
+  {
+   "z": "4.2",
+   "street": "Bulevar Mihajla Pupina",
+   "entry": "BULEVAR MIHAJLA PUPINA (115A-115Ž 165-167)",
+   "m": 150,
+   "at": [
+    44.817012,
+    20.426032
+   ]
+  },
+  {
+   "z": "4.2",
+   "street": "Bulevar Zorana Đinđića",
+   "entry": "BULEVAR ZORANA ĐINĐIĆA (121-211 102-168A)",
+   "m": 160,
+   "at": [
+    44.818438,
+    20.411947
+   ]
+  },
+  {
+   "z": "4.2",
+   "street": "Bulevar Zorana Đinđića",
+   "entry": "BULEVAR ZORANA ĐINĐIĆA (121-211 102-168A)",
+   "m": 100,
+   "at": [
+    44.81927,
+    20.412073
+   ]
+  },
+  {
+   "z": "4.2",
+   "street": "Bulevar Zorana Đinđića",
+   "entry": "BULEVAR ZORANA ĐINĐIĆA (121-211 102-168A)",
+   "m": 40,
+   "at": [
+    44.819157,
+    20.412598
+   ]
+  },
+  {
+   "z": "4.2",
+   "street": "Bulevar Zorana Đinđića",
+   "entry": "BULEVAR ZORANA ĐINĐIĆA (2A-50B)",
+   "m": 330,
+   "at": [
+    44.814204,
+    20.42878
+   ]
+  },
+  {
+   "z": "4.2",
+   "street": "Bulevar Zorana Đinđića",
+   "entry": "BULEVAR ZORANA ĐINĐIĆA (2A-50B)",
+   "m": 260,
+   "at": [
+    44.812866,
+    20.430001
+   ]
+  },
+  {
+   "z": "4.2",
+   "street": "Bulevar Zorana Đinđića",
+   "entry": "BULEVAR ZORANA ĐINĐIĆA (64-64A)",
+   "m": 50,
+   "at": [
+    44.817969,
+    20.419499
+   ]
+  },
   {
    "z": "B.1",
    "street": "Braće Baruh",
@@ -594,19 +834,9 @@
   }
  ],
  "skipped_zones": [
-  "2.0.31",
   "3.0.7",
-  "3.12",
-  "3.13",
-  "3.14",
-  "3.15",
-  "3.17",
   "3.20",
   "4.1",
-  "4.2",
-  "4.3",
-  "4.5",
-  "4.7",
-  "4.8"
+  "4.5"
  ]
 }

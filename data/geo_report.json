@@ -161,7 +161,8 @@
   ],
   "clipped": [
    "Dunavska: 3451 m beyond the zone left out",
-   "Žorža Klemansoa: 2389 m beyond the zone left out"
+   "Žorža Klemansoa: 2389 m beyond the zone left out",
+   "Dunavska: 625 m far from the zone's other streets left out"
   ]
  },
  "3.3": {
@@ -207,15 +208,14 @@
   "clipped": [
    "Živojina Žujovića: 131 m beyond the zone left out",
    "Krfska: 69 m beyond the zone left out",
-   "Svetog Nikole: 60 m beyond the zone left out"
+   "Svetog Nikole: 60 m beyond the zone left out",
+   "Severni Bulevar: 408 m far from the zone's other streets left out"
   ]
  },
  "3.12": {
   "entries": 5,
-  "drawn": 4,
-  "missing": [
-   "ŽELEZNIČKA (no street in OSM)"
-  ]
+  "drawn": 5,
+  "missing": []
  },
  "3.17": {
   "entries": 7,

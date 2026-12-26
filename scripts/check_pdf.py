@@ -50,7 +50,7 @@ def sampler(z):
 def main():
     out = {'official_not_ours': [], 'ours_not_official': [], 'skipped_zones': []}
     for z in sorted(P):
-        if z not in geo or z in STRIP or z in ('3.14', '3.15', '3.17'):
+        if z not in geo:
             out['skipped_zones'].append(z); continue
         frac = sampler(z)
         edge = P[z].boundary
