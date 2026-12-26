@@ -452,12 +452,13 @@ function buildBorder(draw){
     // that no listed street of yours runs along is a stray end
     for (let pass = 0; pass < 2 && runs.length > 2; pass++){
       runs.forEach((r, i) => {
-        if (r.len >= 30) return;
+        if (r.len >= 45) return;
         const pv = runs[(i - 1 + runs.length) % runs.length], nx = runs[(i + 1) % runs.length];
-        if (pv.st !== nx.st || pv.st === r.st) return;
-        const m = r.pcs[Math.floor(r.pcs.length / 2)].m;
-        if (r.st === "" && pv.st !== ""){ const sg = nearSeg(VS.filter(x => x.z === pv.st), m[0], m[1], 14); if (sg) r.st = pv.st; }
-        else if (r.st !== "" && pv.st === ""){ const any = nearSeg(SEGS, m[0], m[1], 20); if (!any || !V.has(any.z)) r.st = ""; }
+        // a short grey gap between two coloured runs is the same street (a crossing, a kink, the corner where
+        // one of your streets meets the next); a short coloured bit among grey runs is a street end touching
+        // the border, not a border street
+        if (r.st === "" && pv.st !== "" && nx.st !== "") r.st = pv.st;
+        else if (draw && r.st !== "" && pv.st === "" && nx.st === "" && r.len < 40) r.st = "";   // picture only: answers keep it
       });
       const merged = [];
       runs.forEach(r => { const l = merged[merged.length - 1]; if (l && l.st === r.st){ l.pcs.push(...r.pcs); l.len += r.len; } else merged.push({st: r.st, pcs: [...r.pcs], len: r.len}); });

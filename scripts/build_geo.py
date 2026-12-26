@@ -661,6 +661,8 @@ def main():
     # the drawn shape of street-strip zones (corridor with outline and fill); answers keep the listed band
     import strip_outlines
     strip_outlines.main()
+    import hand_edges
+    hand_edges.main()
     import edge_streets
     edge_streets.main()
     tot_e = sum(r["entries"] for r in report.values()); tot_d = sum(r["drawn"] for r in report.values())

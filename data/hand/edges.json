@@ -1,0 +1,28 @@
+{"note": "Hand fixes of single border stretches, applied after build_geo (scripts/hand_edges.py). a and b snap to the nearest ring vertex (max 25 m); the shorter ring path between them is replaced by pts (from a to b). keys: draw = outlines_draw (the picture), answer = outlines (answers). Each line says why.",
+ "edges": [
+  {"z": "1.2", "keys": ["draw"], "why": "wedge up Dečanska to Makedonska is not 1.2 on the PDF; edge = Nušićeva 15-27/14-22 (1.2). Answers keep the wedge: no other zone covers it, so it answers check the signs",
+   "a": [44.814583, 20.46304], "b": [44.815393, 20.464638], "pts": [[44.814618, 20.46312], [44.815323, 20.46463]]},
+  {"z": "2.1", "keys": ["draw"], "why": "western edge on Savska itself (west carriageway); list 1-37 and PDF give Savska to 2.1",
+   "a": [44.799854, 20.448921], "b": [44.807681, 20.45525],
+   "pts": [[44.801061, 20.450078], [44.80133, 20.45043], [44.801544, 20.450661], [44.80293, 20.451801], [44.803021, 20.451876], [44.806337, 20.454588], [44.807381, 20.455433]]},
+  {"z": "3.7", "keys": ["draw", "answer"], "why": "square notch at Stanislava Sremčevića; PDF: one straight edge along the street",
+   "a": [44.794688, 20.497817], "b": [44.794266, 20.497317], "pts": []},
+  {"z": "3.11", "keys": ["draw", "answer"], "why": "same notch from the 3.11 side",
+   "a": [44.794266, 20.497317], "b": [44.794688, 20.497817], "pts": []},
+  {"z": "3.11", "keys": ["draw"], "why": "western edge on Stanislava Sremčevića (3.7's street) instead of a zigzag",
+   "a": [44.792821, 20.496217], "b": [44.795498, 20.498873],
+   "pts": [[44.793041, 20.496325], [44.793747, 20.496721], [44.793823, 20.496788], [44.794649, 20.497768], [44.795312, 20.498638]]},
+  {"z": "3.11", "keys": ["draw"], "why": "southern edge along Bulevar kralja Aleksandra and Gospodara Vučića (both 3.11) as one smooth line",
+   "a": [44.792518, 20.50943], "b": [44.791337, 20.497827],
+   "pts": [[44.792544, 20.509099], [44.792574, 20.50856], [44.792592, 20.508234], [44.792638, 20.507406], [44.792724, 20.506518], [44.792776, 20.506019], [44.792818, 20.505711], [44.792893, 20.505429], [44.793001, 20.505146], [44.793139, 20.504815], [44.793207, 20.504646], [44.793395, 20.504177], [44.793401, 20.503992], [44.793276, 20.503878], [44.793005, 20.503681], [44.792924, 20.503621], [44.792767, 20.503508], [44.792611, 20.503468], [44.792534, 20.503311], [44.79241, 20.502813], [44.792297, 20.502353], [44.792263, 20.502208], [44.792127, 20.501639], [44.792031, 20.501233], [44.791851, 20.500479], [44.791741, 20.49999], [44.791683, 20.499713], [44.791554, 20.499014]]},
+  {"z": "3.4", "keys": ["draw"], "why": "eastern edge on Batutova itself (OSM line); the traced edge sat 30-45 m east with a bump",
+   "a": [44.799848, 20.499942], "b": [44.797564, 20.499406],
+   "pts": [[44.799798, 20.499829], [44.799529, 20.499732], [44.799195, 20.499621], [44.79887, 20.499521], [44.798378, 20.499425]]}
+ ],
+ "stripdraw": {
+  "4.1": {"why": "Bulevar Mihajla Pupina on one carriageway (east), not jumping to the west one",
+          "lines": [[[44.831663, 20.410745], [44.83265, 20.410406], [44.832867, 20.410331], [44.833065, 20.410263], [44.833269, 20.410193], [44.833376, 20.410156]],
+                    [[44.833773, 20.410649], [44.83385, 20.410584], [44.834033, 20.410542]],
+                    [[44.828388, 20.413143], [44.827796, 20.413266]]]}
+ }
+}
