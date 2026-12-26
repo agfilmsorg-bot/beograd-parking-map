@@ -122,6 +122,11 @@ def pdf_area(z, geo):
     from pdf_outlines import masks
     im = cv2.imread(str(png))
     m = masks(im)["4" if z.startswith("4") else z[0]]
+    if z.startswith("3"):   # street zones of group 3 are painted a paler green than the area zones (3.12)
+        hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); H, S, V = [hsv[..., i].astype(int) for i in range(3)]
+        pale = ((H >= 46) & (H <= 64) & (S >= 45) & (S <= 120) & (V > 180)).astype(np.uint8) * 255
+        pale[:, :790] = 0; pale[:60] = 0; pale[1810:] = 0; pale[:, 2560:] = 0
+        m = cv2.bitwise_or(m, pale)
     m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     M = np.array(geo[z])
     cs, hier = cv2.findContours(m, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
@@ -140,6 +145,7 @@ def main():
     geo = json.loads((ROOT / "data" / "pdf" / "georef.json").read_text())
     out, rep, pdfonly = {}, {}, {}
     stripon, stripoff, striplines = {}, {}, {}
+    stripdraw = {}
 
     sp = ROOT / "data" / "pdf_strips.json"
     OFFICIAL = {k: v for k, v in json.loads(sp.read_text(encoding="utf-8")).items() if not k.startswith("_")} if sp.exists() else {}
@@ -157,8 +163,24 @@ def main():
             cut = pdf.intersection(near)
             kept = band.intersection(cut.buffer(6)).area / band.area if band.area else 0
             rep[z] = f"official map covers {kept:.0%} of the listed band"
-            # the drawing stays on the listed band: an official corridor that the list doesn't name for this
-            # subzone would look like "можно" where the site answers "нельзя"; the share is only reported
+            # the drawing stays on the listed band, and of it only what the official map colours too:
+            # a listed street the map leaves white (3.12 Ideja, the far end of Kraljice Drage) is not drawn,
+            # and the page answers "можно" there with a note to check the signs (as for the 4.2 yard drives)
+            if z not in OFFICIAL:
+                pz = pdf.buffer(25)   # the georeference of these small maps can be ~20 m off
+                # street names printed on the map break the colour: close gaps under 60 m along each street
+                def cover(l):
+                    c = l.intersection(pz)
+                    c = l.intersection(c.buffer(30)) if not c.is_empty else c
+                    from shapely.ops import linemerge as _lm
+                    try: c = _lm(c) if c.geom_type == "MultiLineString" else c
+                    except Exception: pass
+                    return [g for g in getattr(c, "geoms", [c]) if g.geom_type == "LineString" and g.length >= 40]
+                on_map = [g for l in lines for g in cover(l)]
+                if on_map:
+                    shape = unary_union([l.buffer(HALF, cap_style=1, join_style=1) for l in on_map]).buffer(CLOSE, join_style=1).buffer(-CLOSE, join_style=1)
+                    stripdraw[z] = [[[round(a, 6), round(b, 6)] for a, b in (ll(x, y) for x, y in g.simplify(1.5).coords)] for g in on_map]
+                    rep[z] += f"; drawn where the map colours it: {sum(g.length for g in on_map):.0f} of {sum(l.length for l in lines):.0f} m"
         else:
             rep[z] = "no georeferenced official map: listed band only"
         # where the official map's own corridors were traced (data/pdf_strips.json), draw like the map:
@@ -176,6 +198,18 @@ def main():
             allg = ev(allg0)
             ong = ev(unary_union([l.buffer(9, cap_style=2, join_style=1) for l in on])).intersection(allg) if on else Polygon()
             ong = unary_union([g for g in getattr(ong, "geoms", [ong]) if g.geom_type == "Polygon" and g.area > 400]) if on else ong
+            # listed pieces that the official map colours too, but whose corridor the traced network missed
+            # (4.3: Narodnih heroja 45-63A, Milutina Milankovića 17-29): list and map agree, so they are drawn
+            if pdf is not None and not pdf.is_empty:
+                agree = [l for l in lines if l.difference(allg.buffer(4)).length >= 30 and l.intersection(pdf.buffer(8)).length >= .5 * l.length]
+                if agree:
+                    extra = ev(unary_union([l.buffer(9, cap_style=2, join_style=1) for l in agree]).intersection(pdf.buffer(8)))
+                    extra = unary_union([g for g in getattr(extra, "geoms", [extra]) if g.geom_type == "Polygon" and g.area > 300])
+                    if not extra.is_empty:
+                        allg = allg.union(extra).buffer(0); ong = ong.union(extra).buffer(0)
+                        on = list(on) + [l.intersection(extra.buffer(2)) for l in agree]
+                        on = [g for x in on for g in getattr(x, "geoms", [x]) if g.geom_type == "LineString"]
+                        rep[z] = rep.get(z, "") + f"; {round(extra.area)} m2 of listed and coloured corridor added"
             offg = allg.difference(ong.buffer(0.3)).buffer(-0.6).buffer(0.6)
             shape = allg
             only = ansg.difference(band.buffer(2))
@@ -199,6 +233,7 @@ def main():
     G["vstrip"] = V
     G["pdfonly"] = {z: r for z, r in pdfonly.items() if r}
     G["stripon"], G["stripoff"], G["striplines"] = stripon, stripoff, striplines
+    G["stripdraw"] = stripdraw
     for z, rings in out.items():
         if rings and z in V:
             G["outlines"][z] = rings

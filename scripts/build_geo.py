@@ -330,11 +330,18 @@ def main():
         if len(short) >= 3:
             core[z] = unary_union(short).convex_hull.buffer(60)
     STRIP_EARLY = {"3.12", "3.20", "3.0.7", "4.1", "4.2", "4.3", "4.5", "4.7", "4.8", "2.0.31"}
+    # with an official map the drawing follows its colour (strip_outlines.py), so the whole listed street can stay;
+    # without one (4.5) a long street is cut to the part near the zone's other streets, as for area zones
+    GEOREF = set(json.loads((ROOT / "data" / "pdf" / "georef.json").read_text()))
+    # zones whose outline is traced from the official map: step 3e clips a long listed street to that outline,
+    # so the rougher cut to "near the zone's other streets" is not needed (3.9 Severni bulevar, Ruzveltova ...)
+    _pp = ROOT / "data" / "pdf_outlines.json"
+    PDF_OUT = set(json.loads(_pp.read_text(encoding="utf-8"))) if _pp.exists() else set()
     long_cut = {}
     for z, st, e, p in raw:
         geoms = [p]
         # street zones are the listed streets themselves: a street listed whole is drawn whole (4.7 Koste Glavinića)
-        if e.get("all") and p.length > LONG and z in core and z not in STRIP_EARLY:
+        if e.get("all") and p.length > LONG and z in core and not (z in STRIP_EARLY and z in GEOREF) and z not in PDF_OUT:
             c = p.intersection(core[z])
             geoms = [g for g in (c.geoms if hasattr(c, "geoms") else [c]) if g.geom_type == "LineString" and g.length >= 5]
             long_cut[(z, st["lat"])] = long_cut.get((z, st["lat"]), 0) + p.length - sum(g.length for g in geoms)
@@ -654,6 +661,8 @@ def main():
     # the drawn shape of street-strip zones (corridor with outline and fill); answers keep the listed band
     import strip_outlines
     strip_outlines.main()
+    import edge_streets
+    edge_streets.main()
     tot_e = sum(r["entries"] for r in report.values()); tot_d = sum(r["drawn"] for r in report.values())
     print(f"{len(segs)} pieces; drew {tot_d} of {tot_e} street entries")
     for z, r in report.items():
