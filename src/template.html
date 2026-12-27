@@ -504,7 +504,7 @@ function check(la, lo, acc){
   const dEdge = Math.min(...[...V].map(z => edgeDist(z, px, py)));
   if (vNear && dEdge < 12 && bdV > dEdge + 4 && !onSolidEdge(V, px, py)) return {k: "warn", title: t().edgeT, sub: t().edgeP(zcode(bestV.z))};
   if (vNear && (!oNear || bdV < bdO)) return {k: "ok", title: t().can, sub: t().onStreet(nm(bestV), zcode(bestV.z))};
-  if (oNear) return {k: "no", z: bestO.z, street: bestO.s, title: t().cannot, sub: t().otherZone(nm(bestO), zcode(bestO.z)) + "." + far};
+  if (oNear) return {k: "no", z: bestO.z, street: bestO.s, at: [la, lo], title: t().cannot, sub: t().otherZone(nm(bestO), zcode(bestO.z)) + "." + far};
   // 2) no listed street close by
   if (vIn.length){
     const z = vIn.includes(permit.zone) ? permit.zone : vIn[0];
@@ -512,8 +512,8 @@ function check(la, lo, acc){
     if (Math.min(...vIn.map(q => edgeDist(q, px, py))) > R + 10) return {k: "ok", title: t().can, sub: t().inZone(zcode(z))};
     return {k: "warn", title: t().edgeT, sub: t().edgeP(zcode(z))};
   }
-  if (here.length) return {k: "no", z: here[0], title: t().cannot, sub: t().otherIn(zcode(here[0])) + far};
-  return {k: "warn", title: t().none, sub: t().noneP + far};
+  if (here.length) return {k: "no", z: here[0], at: [la, lo], title: t().cannot, sub: t().otherIn(zcode(here[0])) + far};
+  return {k: "warn", none: true, title: t().none, sub: t().noneP + far};
 }
 
 /* ---------- map ---------- */
@@ -719,11 +719,40 @@ function paidState(key, ms, k17){
   }
   return null;
 }
+// Klinički centar: free after 17 only on the listed stretch of the street, not along the whole street
+function onStretch(C, street, at){
+  if (!C.streets.includes(street)) return false;
+  const line = C.stretches && C.stretches[street];
+  if (!line) return true;
+  if (!at) return false;
+  const [px, py] = XY(at[0], at[1]), P = line.map(q => XY(q[0], q[1]));
+  let bd = 1e9, bi = -1, bt = 0;
+  for (let i = 1; i < P.length; i++){
+    const [ax, ay] = P[i-1], [bx, by] = P[i], dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+    const tt = ((px - ax) * dx + (py - ay) * dy) / L2, c = Math.max(0, Math.min(1, tt));
+    const d = Math.hypot(px - ax - c * dx, py - ay - c * dy);
+    if (d < bd){ bd = d; bi = i; bt = tt; }
+  }
+  if ((bi === 1 && bt < 0) || (bi === P.length - 1 && bt > 1)) return false;
+  return bd <= (C.stretch_m || 35);
+}
+function onePaid(q){
+  const zz = DATA.zones[q.z], g = zz && DATA.rules.groups[zz.color]; if (!g) return null;
+  const C = DATA.rules.clinic, k17 = !!(C && q.street && C.groups.includes(zz.color) && onStretch(C, q.street, q.at));
+  return paidState(g.hours, nowMs(), k17);
+}
+// the answer's own point and, with a rough location, the points around it: free only if all are free, until the earliest paid start
 function zoneTime(st){
   if (!st || st.k !== "no" || !st.z || !DATA.rules) return null;
-  const zz = DATA.zones[st.z], g = zz && DATA.rules.groups[zz.color]; if (!g) return null;
-  const C = DATA.rules.clinic, k17 = !!(C && st.street && C.streets.includes(st.street) && C.groups.includes(zz.color));
-  return paidState(g.hours, nowMs(), k17);
+  let best = null;
+  for (const q of [st, ...(st.ring || [])]){
+    if (q.k === "warn" && q.none) continue;     // outside every paid zone
+    if (q.k !== "no" || !q.z) return null;      // unclear around the person: no "free"
+    const ps = onePaid(q); if (!ps) return null;
+    if (ps.paid) return ps;
+    if (!best || ps.until < best.until) best = ps;
+  }
+  return best;
 }
 function timed(st, ps){
   if (!ps || ps.paid) return st;
@@ -957,12 +986,14 @@ function checkAcc(la, lo, acc){
   if (acc > MAX_ACC) return imp();
   const st = check(la, lo, acc);
   if (!acc || acc <= 12 || (st.k !== "ok" && st.k !== "no")) return st;
-  const m = acc * .85, dla = m / 111320, dlo = m / (111320 * Math.cos(la * Math.PI / 180));
+  const m = acc * .85, dla = m / 111320, dlo = m / (111320 * Math.cos(la * Math.PI / 180)), ring = [];
   for (let i = 0; i < 8; i++){
     const a = i * Math.PI / 4, q = check(la + dla * Math.sin(a), lo + dlo * Math.cos(a));
     if (st.k === "ok" ? q.k !== "ok" : q.k === "ok") return imp();
+    ring.push(q);
   }
-  return st;
+  // "free now" only if every point the person may stand on is free too (zoneTime)
+  return st.k === "no" ? Object.assign({}, st, {ring}) : st;
 }
 function meState(){
   if (!meLL || Date.now() - meTime > MAX_AGE) return {title: t().locating, sub: t().locatingP};
@@ -1208,7 +1239,7 @@ function audit(){
   }));
   return res;
 }
-window.__pz = {border: d => buildBorder(d), timed: (st) => timed(st, zoneTime(st)), paidState: (key, ms, k17) => paidState(key, ms, k17), bgParts: ms => bgParts(ms), bgMs: (y, m, d, h, mi) => bgMs(y, m, d, h, mi), XYf: (a, b) => XY(a, b), get zoom(){ return map.getZoom(); }, pt: (la, lo) => { const p = map.latLngToContainerPoint([la, lo]), m = $("map").getBoundingClientRect(); return [p.x + m.left, p.y + m.top]; }, setView: (la, lo, z) => { map.setView([la, lo], z, {animate: false}); return map.getZoom(); }, tap: (la, lo) => map.fire("click", {latlng: L.latLng(la, lo)}), get center(){ const c = map.getCenter(); return [c.lat, c.lng]; }, get meLL(){ return meLL; }, zonesAtLL: (la, lo) => { const [x, y] = XY(la, lo); return zonesAt(x, y); }, DATA, GEO, check, audit, shortRuns, matchEntries, homeLL, showHome, get mode(){ return mode; }, get home(){ return home; }, suggest, parseNum, matches, savePermit, start, validZones};
+window.__pz = {checkAcc: (a, b, c) => checkAcc(a, b, c), zoneTime: st => zoneTime(st), onStretch: (s, a) => onStretch(DATA.rules.clinic, s, a), border: d => buildBorder(d), timed: (st) => timed(st, zoneTime(st)), paidState: (key, ms, k17) => paidState(key, ms, k17), bgParts: ms => bgParts(ms), bgMs: (y, m, d, h, mi) => bgMs(y, m, d, h, mi), XYf: (a, b) => XY(a, b), get zoom(){ return map.getZoom(); }, pt: (la, lo) => { const p = map.latLngToContainerPoint([la, lo]), m = $("map").getBoundingClientRect(); return [p.x + m.left, p.y + m.top]; }, setView: (la, lo, z) => { map.setView([la, lo], z, {animate: false}); return map.getZoom(); }, tap: (la, lo) => map.fire("click", {latlng: L.latLng(la, lo)}), get center(){ const c = map.getCenter(); return [c.lat, c.lng]; }, get meLL(){ return meLL; }, zonesAtLL: (la, lo) => { const [x, y] = XY(la, lo); return zonesAt(x, y); }, DATA, GEO, check, audit, shortRuns, matchEntries, homeLL, showHome, get mode(){ return mode; }, get home(){ return home; }, suggest, parseNum, matches, savePermit, start, validZones};
 }
 </script>
 </body>

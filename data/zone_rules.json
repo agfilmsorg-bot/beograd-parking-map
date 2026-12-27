@@ -119,7 +119,52 @@
    "Deligradska"
   ],
   "until": 17,
-  "note": "Streets around Klinički centar Srbije are free after 17:00 on weekdays (zone page). Streets from the FAQ page /lat/pio-zonski-sistem: Pasterova (Resavska to Bulevar oslobođenja), dr Subotića (Deligradska to Bulevar oslobođenja), Deligradska (Pasterova to dr Subotića). Matched by the street's name in data/geo.json segments."
+  "note": "Streets around Klinički centar Srbije are free after 17:00 on weekdays (zone page). Only these stretches, from the FAQ page /lat/pio-zonski-sistem: Pasterova from Resavska to Bulevar oslobođenja, dr Subotića from Deligradska to Bulevar oslobođenja, Deligradska from Pasterova to dr Subotića. stretches = [lat, lon] polylines from crossing to crossing (OpenStreetMap). A place counts when its nearest street (data/geo.json segment name) is in the list, it is within stretch_m metres of that street's polyline, and its projection falls between the polyline's two ends. Deligradska north of Pasterova and south of dr Subotića stays paid to 21:00.",
+  "stretches": {
+   "Pasterova": [
+    [
+     44.80175,
+     20.45845
+    ],
+    [
+     44.7994,
+     20.46229
+    ],
+    [
+     44.79751,
+     20.46546
+    ]
+   ],
+   "Deligradska": [
+    [
+     44.7994,
+     20.46229
+    ],
+    [
+     44.79825,
+     20.46093
+    ],
+    [
+     44.79792,
+     20.46075
+    ],
+    [
+     44.79701,
+     20.46035
+    ]
+   ],
+   "Dr Subotića-Starijeg": [
+    [
+     44.79701,
+     20.46035
+    ],
+    [
+     44.79777,
+     20.46498
+    ]
+   ]
+  },
+  "stretch_m": 35
  },
  "free_days": [],
  "free_days_note": "Dates (YYYY-MM-DD, Belgrade) when Parking servis announced no charging in the zones, e.g. New Year and Christmas. Add only from an official announcement. Empty: none announced for 2027 yet (checked 2026-12-27).",
