@@ -2423,9 +2423,9 @@
     "z": "3.18",
     "s": "Kej Oslobođenja",
     "part": 2,
-    "verdict": "unclear",
+    "verdict": "draw",
     "m": 26,
-    "why": "no house numbers along this part",
+    "why": "short piece with no house of its own between listed houses of the same row (13e/13f and 6-8): part of the row",
     "p": [
      [
       44.841417,

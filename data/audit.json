@@ -1,5 +1,5 @@
 {
- "points": 277164,
+ "points": 277168,
  "permits": {
   "A.1": {
    "own_points": 4398,
@@ -310,8 +310,8 @@
    "examples": []
   },
   "3.18": {
-   "own_points": 1170,
-   "own_ok": 1170,
+   "own_points": 1172,
+   "own_ok": 1172,
    "own_no": 0,
    "other_points": 20,
    "outside_points": 246,
@@ -321,8 +321,8 @@
    "examples": []
   },
   "3.19": {
-   "own_points": 1170,
-   "own_ok": 1170,
+   "own_points": 1172,
+   "own_ok": 1172,
    "own_no": 0,
    "other_points": 20,
    "outside_points": 246,

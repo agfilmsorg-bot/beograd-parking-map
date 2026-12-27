@@ -80,7 +80,17 @@ def main():
         if L.length < 60 or a0.distance(a1) < 15 or O is None or min(O.exterior.distance(a0) if O.geom_type == "Polygon" else O.boundary.distance(a0), O.boundary.distance(a1)) > 30:
             continue
         drawn.setdefault(x["z"], []).append(L)
-        G.setdefault("spurs", {}).setdefault(x["z"], []).append(x["p"])
+        # no break between the zone and the line: an end within 45 m of the outline is joined to it
+        line = [list(q) for q in x["p"]]
+        B_ = O.boundary
+        for end in (0, -1):
+            P0 = _PT(XY(*line[end])); dd = B_.distance(P0)
+            if 2 < dd <= 45:
+                q = B_.interpolate(B_.project(P0))
+                qq = [round(LAT0 + q.y / ML, 6), round(LON0 + q.x / MO, 6)]
+                if end == 0: line.insert(0, qq)
+                else: line.append(qq)
+        G.setdefault("spurs", {}).setdefault(x["z"], []).append(line)
     print(f"  listed review: {sum(1 for x in RV if x['verdict']=='draw')} parts drawn ({sum(len(v) for v in drawn.values())} lines), {len(G['listonly'])} check-the-signs, {sum(1 for x in RV if x['verdict']=='beyond')} beyond the list")
     for z, ls in H.get("spurs_add", {}).items():
         G.setdefault("spurs", {}).setdefault(z, []).extend(x["line"] for x in ls)
