@@ -62,6 +62,8 @@ def main():
     XY = lambda la, lo: ((lo - LON0) * MO, (la - LAT0) * ML)
     RV = H.get("listed_review", {}).get("parts", [])
     G["listonly"] = [{"z": x["z"], "s": x["s"], "c": x["c"], "p": x["p"]} for x in RV if x["verdict"] == "unclear"]
+    # street lines inside a filled zone where list and map disagree: "check the signs" for the holders concerned
+    G["signsin"] = [{"z": x["z"], "inz": x.get("inz", []), "kind": x["kind"], "s": x["s"], "c": x["c"], "p": x["p"]} for x in H.get("signs_in", [])]
     drawn = {}
     for x in RV:
         if x["verdict"] != "draw":

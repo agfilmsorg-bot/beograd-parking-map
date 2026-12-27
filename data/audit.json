@@ -1,5 +1,5 @@
 {
- "points": 277171,
+ "points": 277341,
  "permits": {
   "A.1": {
    "own_points": 4398,
@@ -101,33 +101,33 @@
    "examples": []
   },
   "2.0.31": {
-   "own_points": 3868,
+   "own_points": 3890,
    "own_ok": 3631,
    "own_no": 0,
-   "other_points": 10454,
-   "outside_points": 124,
+   "other_points": 10462,
+   "outside_points": 123,
    "cases": 0,
    "problems": 0,
    "known": 0,
    "examples": []
   },
   "2.1": {
-   "own_points": 804,
-   "own_ok": 730,
+   "own_points": 812,
+   "own_ok": 716,
    "own_no": 0,
-   "other_points": 2274,
-   "outside_points": 219,
+   "other_points": 2296,
+   "outside_points": 214,
    "cases": 0,
    "problems": 0,
    "known": 0,
    "examples": []
   },
   "2.2": {
-   "own_points": 3736,
+   "own_points": 3758,
    "own_ok": 3486,
    "own_no": 0,
-   "other_points": 7522,
-   "outside_points": 54,
+   "other_points": 7530,
+   "outside_points": 53,
    "cases": 0,
    "problems": 0,
    "known": 0,
@@ -145,22 +145,22 @@
    "examples": []
   },
   "3.1": {
-   "own_points": 3580,
+   "own_points": 3602,
    "own_ok": 3409,
    "own_no": 0,
-   "other_points": 6932,
-   "outside_points": 159,
+   "other_points": 6940,
+   "outside_points": 158,
    "cases": 0,
    "problems": 0,
    "known": 0,
    "examples": []
   },
   "3.3": {
-   "own_points": 3736,
+   "own_points": 3758,
    "own_ok": 3486,
    "own_no": 0,
-   "other_points": 7522,
-   "outside_points": 54,
+   "other_points": 7530,
+   "outside_points": 53,
    "cases": 0,
    "problems": 0,
    "known": 0,
@@ -189,11 +189,11 @@
    "examples": []
   },
   "3.6": {
-   "own_points": 3580,
+   "own_points": 3602,
    "own_ok": 3409,
    "own_no": 0,
-   "other_points": 6932,
-   "outside_points": 159,
+   "other_points": 6940,
+   "outside_points": 158,
    "cases": 0,
    "problems": 0,
    "known": 0,
@@ -289,7 +289,7 @@
   },
   "3.15": {
    "own_points": 2182,
-   "own_ok": 1106,
+   "own_ok": 1059,
    "own_no": 0,
    "other_points": 3880,
    "outside_points": 476,
@@ -366,7 +366,7 @@
   },
   "4.3": {
    "own_points": 2182,
-   "own_ok": 1106,
+   "own_ok": 1059,
    "own_no": 0,
    "other_points": 3880,
    "outside_points": 476,
@@ -411,28 +411,6 @@
  },
  "problems": [],
  "listed_no_zone": [
-  {
-   "zone": "2.1",
-   "street": "Kneza Miloša",
-   "m": 20,
-   "known": 0,
-   "at": [
-    44.799882,
-    20.453276
-   ],
-   "reviewed": false
-  },
-  {
-   "zone": "3.1",
-   "street": "Kneza Miloša",
-   "m": 20,
-   "known": 0,
-   "at": [
-    44.799882,
-    20.453276
-   ],
-   "reviewed": false
-  },
   {
    "zone": "3.8",
    "street": "Mije Kovačevića",

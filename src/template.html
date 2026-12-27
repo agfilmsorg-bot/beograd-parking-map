@@ -364,6 +364,9 @@ const XY = (la, lo) => [(lo - LON0) * MO, (la - LAT0) * ML];
 const SEGS = GEO.segments.map(s => ({z: s.z, s: s.s, c: s.c, p: s.p, xy: s.p.map(q => XY(q[0], q[1]))}));
 // listed street parts the official map leaves out (not settled yet): "check the signs" there, never "no paid zone" or "free"
 const LISTONLY = (GEO.listonly || []).map(s => ({z: s.z, s: s.s, c: s.c, p: s.p, xy: s.p.map(q => XY(q[0], q[1]))}));
+const SIGNSIN = (GEO.signsin || []).map(s => ({z: s.z, inz: s.inz || [], kind: s.kind, s: s.s, c: s.c, xy: s.p.map(q => XY(q[0], q[1]))}));
+// a "list" street that the map puts in another zone: whatever the answer, no "free until" there (the two zones may differ)
+const onSignsList = (la, lo) => { const [x, y] = XY(la, lo); return SIGNSIN.some(s => s.kind === "list" && segDist(s, x, y) <= 20); };
 // border pieces that run along one of the subzone's own listed streets, found by the street's name (scripts/edge_streets.py):
 // wide boulevards and outlines traced from the official maps sit further from the centreline than alongValid's 20 m
 const EDGEOK = (GEO.edgeok || []).map(s => ({z: s.z, xy: s.p.map(q => XY(q[0], q[1])), edge: true}));
@@ -495,6 +498,13 @@ function check(la, lo, acc){
   const here = zonesAt(px, py), vIn = here.filter(z => V.has(z));
   const dz = Math.min(bdV, ...[...V].map(z => edgeDist(z, px, py)));
   const far = dz < 1e8 && dz >= 15 && !vIn.length ? " " + t().toZone(fmtDist(dz)) : "";
+  // a street where list and map disagree inside a filled zone: neither yes nor no for the holders it concerns
+  for (const s of SIGNSIN){
+    const d = segDist(s, px, py);
+    if (d > 15 || !(V.has(s.z) || s.inz.some(z => V.has(z)))) continue;
+    if (bestV && bestV.s !== s.s && bdV + 3 < d) continue;  // a listed street of your zone right here decides
+    return {k: "warn", signs: true, title: t().pdfOnlyT, sub: s.kind === "list" ? t().listOnlyP(nm(s), zcode(s.z)) : t().pdfOnlyP(zcode(s.z))};
+  }
   const vStrip = vIn.filter(z => STRIP.has(z));
   if (vStrip.length) return {k: "ok", title: t().can, sub: t().inZone(zcode(vStrip[0])) + (inDrawn(vStrip[0], px, py) ? "" : t().yardNote)};
   // a street the official map colours for one of your zones, but the list doesn't name: neither yes nor no
@@ -752,6 +762,7 @@ function zoneTime(st){
   for (const q of [st, ...(st.ring || [])]){
     if (q.k === "warn" && q.none) continue;     // outside every paid zone
     if (q.k !== "no" || !q.z) return null;      // unclear around the person: no "free"
+    if (q.at && onSignsList(q.at[0], q.at[1])) return null;  // list and map name different zones here
     const ps = onePaid(q); if (!ps) return null;
     if (ps.paid) return ps;
     if (!best || ps.until < best.until) best = ps;
