@@ -17,42 +17,30 @@
  {
   "z": "1.2",
   "permit": "A.1",
-  "len": 535,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.812786,
-   20.465507
-  ]
- },
- {
-  "z": "1.2",
-  "permit": "A.1",
-  "len": 221,
-  "verdict": "ok-dashed",
-  "streets": [
-   "Nušićeva"
-  ],
-  "at": [
-   44.8152,
-   20.462769
-  ]
- },
- {
-  "z": "1.2",
-  "permit": "A.1",
-  "len": 1062,
+  "len": 1070,
   "verdict": "ok-dashed",
   "streets": [
    "Bulevar Despota Stefana",
    "Cetinjska",
    "Kondina",
+   "Nušićeva",
    "Svetogorska",
    "Višnjićeva"
   ],
   "at": [
-   44.817423,
-   20.462912
+   44.817375,
+   20.462981
+  ]
+ },
+ {
+  "z": "1.2",
+  "permit": "A.1",
+  "len": 541,
+  "verdict": "ok-dashed",
+  "streets": [],
+  "at": [
+   44.812842,
+   20.465426
   ]
  },
  {
@@ -71,38 +59,15 @@
  {
   "z": "2.0",
   "permit": "A.1",
-  "len": 53,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.814358,
-   20.456903
-  ]
- },
- {
-  "z": "2.0",
-  "permit": "A.1",
-  "len": 318,
+  "len": 469,
   "verdict": "ok-dashed",
   "streets": [
-   "Kneza Miloša"
-  ],
-  "at": [
-   44.8095,
-   20.464866
-  ]
- },
- {
-  "z": "2.0",
-  "permit": "A.1",
-  "len": 115,
-  "verdict": "ok-dashed",
-  "streets": [
+   "Kneza Miloša",
    "Takovska"
   ],
   "at": [
-   44.810935,
-   20.467214
+   44.809985,
+   20.465515
   ]
  },
  {
@@ -119,23 +84,12 @@
  {
   "z": "2.0",
   "permit": "A.1",
-  "len": 415,
+  "len": 977,
   "verdict": "ok-dashed",
   "streets": [],
   "at": [
-   44.803501,
-   20.464103
-  ]
- },
- {
-  "z": "2.0",
-  "permit": "A.1",
-  "len": 550,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.806198,
-   20.459343
+   44.805009,
+   20.46131
   ]
  },
  {
@@ -186,78 +140,28 @@
   ]
  },
  {
-  "z": "1.1",
-  "permit": "A.3",
-  "len": 68,
-  "verdict": "ok-dashed",
-  "streets": [
-   "Makedonska"
-  ],
-  "at": [
-   44.815197,
-   20.463147
-  ]
- },
- {
-  "z": "1.2",
-  "permit": "A.3",
-  "len": 86,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.815177,
-   20.462929
-  ]
- },
- {
-  "z": "1.2",
-  "permit": "A.3",
-  "len": 29,
-  "verdict": "SHOULD-BE-SOLID",
-  "streets": [
-   "Višnjićeva"
-  ],
-  "at": [
-   44.82072,
-   20.458883
-  ]
- },
- {
   "z": "2.0",
   "permit": "A.3",
-  "len": 439,
+  "len": 451,
   "verdict": "ok-dashed",
   "streets": [
    "Crnogorska",
    "Karađorđeva"
   ],
   "at": [
-   44.815017,
-   20.45371
+   44.815039,
+   20.453559
   ]
  },
  {
   "z": "1.2",
   "permit": "1.2",
-  "len": 938,
+  "len": 944,
   "verdict": "ok-dashed",
   "streets": [],
   "at": [
    44.811593,
    20.467367
-  ]
- },
- {
-  "z": "B.1",
-  "permit": "1.2",
-  "len": 29,
-  "verdict": "ok-dashed",
-  "streets": [
-   "Poenkareova"
-  ],
-  "at": [
-   44.819396,
-   20.476277
   ]
  },
  {
@@ -311,17 +215,6 @@
   ]
  },
  {
-  "z": "3.8",
-  "permit": "B.2",
-  "len": 33,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.808137,
-   20.482407
-  ]
- },
- {
   "z": "2.0",
   "permit": "2.0.31",
   "len": 107,
@@ -370,121 +263,63 @@
   ]
  },
  {
-  "z": "3.1",
-  "permit": "2.0.31",
-  "len": 216,
+  "z": "2.1",
+  "permit": "2.1",
+  "len": 414,
   "verdict": "ok-dashed",
   "streets": [],
   "at": [
-   44.798087,
-   20.462819
-  ]
- },
- {
-  "z": "3.1",
-  "permit": "2.0.31",
-  "len": 242,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.79881,
-   20.460798
+   44.806882,
+   20.458213
   ]
  },
  {
   "z": "2.1",
   "permit": "2.1",
-  "len": 555,
+  "len": 77,
   "verdict": "ok-dashed",
   "streets": [],
   "at": [
-   44.803503,
-   20.451515
+   44.799742,
+   20.452708
   ]
  },
  {
   "z": "2.1",
   "permit": "2.1",
-  "len": 33,
+  "len": 269,
   "verdict": "ok-dashed",
   "streets": [],
   "at": [
-   44.807636,
-   20.455375
-  ]
- },
- {
-  "z": "2.1",
-  "permit": "2.1",
-  "len": 432,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.806933,
-   20.458128
-  ]
- },
- {
-  "z": "2.1",
-  "permit": "2.1",
-  "len": 116,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.80034,
-   20.452696
-  ]
- },
- {
-  "z": "2.1",
-  "permit": "2.1",
-  "len": 338,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.799548,
-   20.449103
+   44.799387,
+   20.449498
   ]
  },
  {
   "z": "2.2",
   "permit": "2.2",
-  "len": 1124,
+  "len": 1110,
   "verdict": "ok-dashed",
   "streets": [
    "Bulevar Kralja Aleksandra",
    "Patrijarha Gavrila"
   ],
   "at": [
-   44.806516,
-   20.470963
+   44.806565,
+   20.471023
   ]
  },
  {
-  "z": "3.1",
-  "permit": "2.2",
-  "len": 442,
+  "z": "3.6",
+  "permit": "3.1",
+  "len": 175,
   "verdict": "ok-dashed",
   "streets": [
-   "Deligradska",
-   "Makenzijeva"
+   "Južni Bulevar"
   ],
   "at": [
-   44.803435,
-   20.464175
-  ]
- },
- {
-  "z": "3.3",
-  "permit": "2.2",
-  "len": 56,
-  "verdict": "SHOULD-BE-SOLID",
-  "streets": [
-   "Branka Krsmanovića"
-  ],
-  "at": [
-   44.79791,
-   20.487955
+   44.791619,
+   20.468292
   ]
  },
  {
@@ -504,30 +339,6 @@
  {
   "z": "3.4",
   "permit": "3.4",
-  "len": 72,
-  "verdict": "listed-not-on-pdf",
-  "streets": [
-   "Ruzveltova"
-  ],
-  "at": [
-   44.808062,
-   20.482116
-  ]
- },
- {
-  "z": "3.4",
-  "permit": "3.4",
-  "len": 149,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.799101,
-   20.500319
-  ]
- },
- {
-  "z": "3.4",
-  "permit": "3.4",
   "len": 287,
   "verdict": "ok-dashed",
   "streets": [
@@ -539,38 +350,29 @@
   ]
  },
  {
+  "z": "3.4",
+  "permit": "3.4",
+  "len": 72,
+  "verdict": "listed-not-on-pdf",
+  "streets": [
+   "Ruzveltova"
+  ],
+  "at": [
+   44.808062,
+   20.482116
+  ]
+ },
+ {
   "z": "3.7",
   "permit": "3.7",
-  "len": 136,
+  "len": 277,
   "verdict": "ok-dashed",
   "streets": [
    "Golubačka"
   ],
   "at": [
-   44.79885,
-   20.488451
-  ]
- },
- {
-  "z": "3.7",
-  "permit": "3.7",
-  "len": 36,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.799398,
-   20.489354
-  ]
- },
- {
-  "z": "3.7",
-  "permit": "3.7",
-  "len": 235,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.794,
-   20.49855
+   44.799442,
+   20.488552
   ]
  },
  {
@@ -585,17 +387,6 @@
   "at": [
    44.802787,
    20.481749
-  ]
- },
- {
-  "z": "3.6",
-  "permit": "3.7",
-  "len": 50,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.797659,
-   20.465733
   ]
  },
  {
@@ -640,6 +431,20 @@
  {
   "z": "3.9",
   "permit": "3.9",
+  "len": 1708,
+  "verdict": "ok-dashed",
+  "streets": [
+   "Stjepana Ljubiše",
+   "Varovnička"
+  ],
+  "at": [
+   44.802747,
+   20.489768
+  ]
+ },
+ {
+  "z": "3.9",
+  "permit": "3.9",
   "len": 387,
   "verdict": "ok-dashed",
   "streets": [
@@ -653,137 +458,52 @@
  {
   "z": "3.9",
   "permit": "3.9",
-  "len": 509,
+  "len": 164,
   "verdict": "ok-dashed",
   "streets": [
    "Mije Kovačevića"
   ],
   "at": [
-   44.814315,
-   20.492224
-  ]
- },
- {
-  "z": "3.9",
-  "permit": "3.9",
-  "len": 30,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.805377,
-   20.49423
-  ]
- },
- {
-  "z": "3.9",
-  "permit": "3.9",
-  "len": 1511,
-  "verdict": "ok-dashed",
-  "streets": [
-   "Varovnička"
-  ],
-  "at": [
-   44.802268,
-   20.490857
-  ]
- },
- {
-  "z": "3.9",
-  "permit": "3.9",
-  "len": 147,
-  "verdict": "ok-dashed",
-  "streets": [
-   "Stjepana Ljubiše"
-  ],
-  "at": [
-   44.807497,
-   20.482928
+   44.814553,
+   20.490927
   ]
  },
  {
   "z": "3.10",
   "permit": "3.10",
-  "len": 253,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.79228,
-   20.471868
-  ]
- },
- {
-  "z": "3.10",
-  "permit": "3.10",
-  "len": 29,
+  "len": 826,
   "verdict": "ok-dashed",
   "streets": [
-   "Sime Igumanova"
-  ],
-  "at": [
-   44.793092,
-   20.477876
-  ]
- },
- {
-  "z": "3.10",
-  "permit": "3.10",
-  "len": 643,
-  "verdict": "ok-dashed",
-  "streets": [
+   "Gospodara Vučića",
    "Metohijska",
    "Nikole Stefanovića",
    "Vojislava Ilića"
   ],
   "at": [
-   44.793984,
-   20.493633
+   44.793559,
+   20.494605
   ]
  },
  {
-  "z": "3.10",
+  "z": "3.6",
   "permit": "3.10",
-  "len": 136,
-  "verdict": "SHOULD-BE-SOLID",
-  "streets": [
-   "Gospodara Vučića",
-   "Vojislava Ilića"
-  ],
+  "len": 156,
+  "verdict": "ok-dashed",
+  "streets": [],
   "at": [
-   44.791448,
-   20.497707
+   44.791642,
+   20.468118
   ]
  },
  {
   "z": "3.11",
   "permit": "3.11",
-  "len": 185,
+  "len": 623,
   "verdict": "ok-dashed",
   "streets": [],
   "at": [
-   44.793573,
-   20.496628
-  ]
- },
- {
-  "z": "3.11",
-  "permit": "3.11",
-  "len": 123,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.795054,
-   20.498295
-  ]
- },
- {
-  "z": "3.11",
-  "permit": "3.11",
-  "len": 245,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.79645,
-   20.499579
+   44.795085,
+   20.498339
   ]
  },
  {
@@ -798,69 +518,14 @@
   ]
  },
  {
-  "z": "3.11",
-  "permit": "3.11",
-  "len": 218,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.792165,
-   20.508338
-  ]
- },
- {
-  "z": "3.11",
-  "permit": "3.11",
-  "len": 133,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.792744,
-   20.504383
-  ]
- },
- {
-  "z": "3.11",
-  "permit": "3.11",
-  "len": 40,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.792092,
-   20.503092
-  ]
- },
- {
-  "z": "3.11",
-  "permit": "3.11",
-  "len": 161,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.791616,
-   20.501179
-  ]
- },
- {
   "z": "3.13",
   "permit": "3.13",
-  "len": 459,
+  "len": 367,
   "verdict": "ok-dashed",
   "streets": [],
   "at": [
-   44.806021,
-   20.413014
-  ]
- },
- {
-  "z": "3.13",
-  "permit": "3.13",
-  "len": 192,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.804722,
-   20.403924
+   44.805662,
+   20.413066
   ]
  },
  {
@@ -901,32 +566,6 @@
  {
   "z": "4.2",
   "permit": "3.14",
-  "len": 30,
-  "verdict": "SHOULD-BE-SOLID",
-  "streets": [
-   "Studentska"
-  ],
-  "at": [
-   44.825528,
-   20.40175
-  ]
- },
- {
-  "z": "4.2",
-  "permit": "3.14",
-  "len": 29,
-  "verdict": "SHOULD-BE-SOLID",
-  "streets": [
-   "Studentska"
-  ],
-  "at": [
-   44.825483,
-   20.401989
-  ]
- },
- {
-  "z": "4.2",
-  "permit": "3.14",
   "len": 173,
   "verdict": "ok-dashed",
   "streets": [
@@ -940,68 +579,29 @@
  {
   "z": "4.2",
   "permit": "3.14",
-  "len": 72,
-  "verdict": "ok-dashed",
-  "streets": [
-   "Pariske Komune"
-  ],
-  "at": [
-   44.827603,
-   20.404756
-  ]
- },
- {
-  "z": "4.2",
-  "permit": "3.14",
-  "len": 94,
+  "len": 182,
   "verdict": "ok-dashed",
   "streets": [
    "Pariske Komune",
    "Studentska"
   ],
   "at": [
-   44.827899,
-   20.404734
+   44.827929,
+   20.404311
   ]
  },
  {
   "z": "4.2",
   "permit": "3.14",
-  "len": 292,
+  "len": 418,
   "verdict": "ok-dashed",
   "streets": [
    "Bulevar Mihajla Pupina",
    "Pariske Komune"
   ],
   "at": [
-   44.824677,
-   20.412717
-  ]
- },
- {
-  "z": "4.2",
-  "permit": "3.14",
-  "len": 115,
-  "verdict": "SHOULD-BE-SOLID",
-  "streets": [
-   "Bulevar Mihajla Pupina"
-  ],
-  "at": [
-   44.823871,
-   20.414554
-  ]
- },
- {
-  "z": "4.2",
-  "permit": "3.14",
-  "len": 22,
-  "verdict": "SHOULD-BE-SOLID",
-  "streets": [
-   "Trešnjinog Cveta"
-  ],
-  "at": [
-   44.825236,
-   20.420696
+   44.824222,
+   20.412938
   ]
  },
  {
@@ -1047,50 +647,26 @@
  {
   "z": "4.2",
   "permit": "3.14",
-  "len": 1359,
+  "len": 1478,
   "verdict": "ok-dashed",
   "streets": [
    "Antifašističke Borbe",
    "Bulevar Zorana Đinđića"
   ],
   "at": [
-   44.809114,
-   20.427878
+   44.808827,
+   20.428501
   ]
  },
  {
   "z": "4.2",
   "permit": "3.14",
-  "len": 109,
-  "verdict": "ok-dashed",
-  "streets": [
-   "Bulevar Zorana Đinđića"
-  ],
-  "at": [
-   44.812857,
-   20.427236
-  ]
- },
- {
-  "z": "4.2",
-  "permit": "3.14",
-  "len": 224,
+  "len": 378,
   "verdict": "ok-dashed",
   "streets": [],
   "at": [
-   44.815422,
-   20.425971
-  ]
- },
- {
-  "z": "4.2",
-  "permit": "3.14",
-  "len": 94,
-  "verdict": "ok-dashed",
-  "streets": [],
-  "at": [
-   44.816846,
-   20.427259
+   44.816014,
+   20.426509
   ]
  },
  {
@@ -1122,7 +698,7 @@
  {
   "z": "4.2",
   "permit": "3.14",
-  "len": 666,
+  "len": 719,
   "verdict": "ok-dashed",
   "streets": [
    "Antifašističke Borbe",
@@ -1130,22 +706,8 @@
    "Španskih Boraca"
   ],
   "at": [
-   44.81242,
-   20.42064
-  ]
- },
- {
-  "z": "4.2",
-  "permit": "3.14",
-  "len": 59,
-  "verdict": "SHOULD-BE-SOLID",
-  "streets": [
-   "Bulevar Umetnosti",
-   "Trešnjinog Cveta"
-  ],
-  "at": [
-   44.821909,
-   20.417223
+   44.812289,
+   20.420926
   ]
  },
  {
@@ -1178,19 +740,6 @@
  {
   "z": "4.2",
   "permit": "3.14",
-  "len": 121,
-  "verdict": "ok-dashed",
-  "streets": [
-   "Španskih Boraca"
-  ],
-  "at": [
-   44.813999,
-   20.418752
-  ]
- },
- {
-  "z": "4.2",
-  "permit": "3.14",
   "len": 521,
   "verdict": "ok-dashed",
   "streets": [
@@ -1205,15 +754,16 @@
  {
   "z": "4.2",
   "permit": "3.14",
-  "len": 613,
+  "len": 784,
   "verdict": "ok-dashed",
   "streets": [
    "Bulevar Arsenija Čarnojevića",
-   "Bulevar Umetnosti"
+   "Bulevar Umetnosti",
+   "Španskih Boraca"
   ],
   "at": [
-   44.815291,
-   20.414373
+   44.814897,
+   20.415236
   ]
  },
  {
@@ -1245,33 +795,6 @@
  {
   "z": "4.2",
   "permit": "3.14",
-  "len": 60,
-  "verdict": "SHOULD-BE-SOLID",
-  "streets": [
-   "Bulevar Umetnosti",
-   "Trešnjinog Cveta"
-  ],
-  "at": [
-   44.822043,
-   20.416897
-  ]
- },
- {
-  "z": "4.2",
-  "permit": "3.14",
-  "len": 39,
-  "verdict": "SHOULD-BE-SOLID",
-  "streets": [
-   "Bulevar Mihajla Pupina"
-  ],
-  "at": [
-   44.82389,
-   20.413509
-  ]
- },
- {
-  "z": "4.2",
-  "permit": "3.14",
   "len": 485,
   "verdict": "ok-dashed",
   "streets": [
@@ -1281,32 +804,6 @@
   "at": [
    44.81748,
    20.409638
-  ]
- },
- {
-  "z": "4.2",
-  "permit": "3.14",
-  "len": 55,
-  "verdict": "ok-dashed",
-  "streets": [
-   "Bulevar Zorana Đinđića"
-  ],
-  "at": [
-   44.826528,
-   20.398409
-  ]
- },
- {
-  "z": "4.2",
-  "permit": "3.14",
-  "len": 46,
-  "verdict": "SHOULD-BE-SOLID",
-  "streets": [
-   "Bulevar Zorana Đinđića"
-  ],
-  "at": [
-   44.826349,
-   20.39849
   ]
  },
  {
@@ -1429,32 +926,6 @@
   "at": [
    44.815205,
    20.403859
-  ]
- },
- {
-  "z": "4.2",
-  "permit": "3.17",
-  "len": 47,
-  "verdict": "SHOULD-BE-SOLID",
-  "streets": [
-   "Bulevar Zorana Đinđića"
-  ],
-  "at": [
-   44.813842,
-   20.4265
-  ]
- },
- {
-  "z": "3.18",
-  "permit": "3.18",
-  "len": 52,
-  "verdict": "ok-dashed",
-  "streets": [
-   "Glavna"
-  ],
-  "at": [
-   44.845293,
-   20.410572
   ]
  },
  {

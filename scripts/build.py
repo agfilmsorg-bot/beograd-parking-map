@@ -264,7 +264,7 @@ def build_permits(text):
             cc = cc.rstrip(".")
             if cc != code and cc not in codes:
                 codes.append(cc)
-        extra = re.findall(r"Ulic[ia] ([A-ZČĆŠŽĐ][^.,]*?)(?=[.,]|$)", after)
+        extra = re.findall(r"Ulic[ia] ([a-zčćšžđA-ZČĆŠŽĐ][^.,]*?)(?=[.,]|$)", after)
         out[code] = {"also": codes, "extra": [e.strip() for e in extra],
                      "text": desc.split("Preuzmite mapu")[0].strip(),
                      "map": pdf.group(1) if pdf else None}
@@ -282,6 +282,16 @@ def main():
         z["permit"] = {"also": p["also"], "extra": [{"lat": e, "cyr": lat2cyr(e)} for e in p["extra"]],
                        "text": p["text"]} if p else None
         z["map"] = p["map"] if p else None
+    # a street named in a permit rule ("i u Ulici profesora Mihaila Đurića"): its subzone counts as valid for that permit
+    fold_ = lambda t: re.sub(r"\s+", " ", t).strip().lower()
+    for code, z in zones.items():
+        for e in ((z.get("permit") or {}).get("extra") or []):
+            for st in streets.values():
+                if fold_(st["lat"]) == fold_(e["lat"]):
+                    for en in st["entries"]:
+                        if en["zone"] != code and en["zone"] not in z["permit"]["also"]:
+                            z["permit"]["also"].append(en["zone"])
+                            print(f"  permit {code}: also {en['zone']} by its street {st['lat']}")
     for p in permits:
         if p not in zones:
             print("warning: permit rule for unknown zone", p)
@@ -371,6 +381,18 @@ def main():
             r = subprocess.run(["node", str(aud / "addresses.cjs")], cwd=ROOT)
             if r.returncode:
                 sys.exit("address check found problems: see data/address_audit.json")
+            # independent street check (scripts/indep): own list parser and OSM matching, then the page's answers
+            ind = ROOT / "scripts" / "indep"; tmp = ROOT / "data" / "indep"; tmp.mkdir(exist_ok=True)
+            for cmd in (["python3", "-I", str(ind / "expect.py"), str(tmp / "expect.json")],
+                        ["node", str(ind / "ask.cjs"), str(ROOT / "site" / "index.html"), str(tmp / "expect.json"), str(tmp / "answers.json")],
+                        ["python3", "-I", str(ind / "report.py"), str(tmp / "expect.json"), str(tmp / "answers.json"), str(tmp / "hard.json")]):
+                if subprocess.run(cmd, cwd=ROOT).returncode:
+                    sys.exit("independent street check failed to run: " + cmd[-2])
+            known = {(k["zone"], k["raw"]): k["max_points"] for k in json.loads((ROOT / "data" / "indep_known.json").read_text(encoding="utf-8"))["rows"]}
+            new = [h for h in json.loads((tmp / "hard.json").read_text(encoding="utf-8")) if h["points"] > known.get((h["zone"], h["raw"]), 0)]
+            if new:
+                for h in new: print("NEW DIFFERENCE", h["zone"], h["raw"], h["points"], h["answers"], h["at"])
+                sys.exit("independent street check: new differences (see data/indep/hard.json, or add a reviewed row to data/indep_known.json)")
 
 
 if __name__ == "__main__":

@@ -115,9 +115,15 @@
    "permit": {
     "also": [
      "A.2",
-     "2.0"
+     "2.0",
+     "3.0.7"
     ],
-    "extra": [],
+    "extra": [
+     {
+      "lat": "profesora Mihaila Đurića",
+      "cyr": "професора Михаила Ђурића"
+     }
+    ],
     "text": "Vlasnici povlašćene parking-karte za parkiranje za zonu 1.3 svoja vozila mogu parkirati bez vremenskog ograničenja na obeleženim parking-mestima ove zone i u zoni A.2, zoni 2.0 i Ulici profesora Mihaila Đurića ."
    },
    "map": "https://www.parking-servis.co.rs/storage/8581/Mapa_zone_1.3_19062025.pdf"
@@ -170,9 +176,15 @@
    "permit": {
     "also": [
      "1.3",
-     "A.2"
+     "A.2",
+     "3.0.7"
     ],
-    "extra": [],
+    "extra": [
+     {
+      "lat": "profesora Mihaila Đurića",
+      "cyr": "професора Михаила Ђурића"
+     }
+    ],
     "text": "Vlasnici povlašćene parking-karte za parkiranje za zonu 2.0 svoja vozila mogu parkirati bez vremenskog ograničenja na obeleženim parking-mestima i u zoni 1.3, zoni A.2 i Ulici profesora Mihaila Đurića ."
    },
    "map": "https://www.parking-servis.co.rs/storage/8587/Mapa_zone_2.0_19062025.pdf"
@@ -190,9 +202,15 @@
      "2.0",
      "1.3",
      "A.2",
-     "3.1"
+     "3.1",
+     "3.0.7"
     ],
-    "extra": [],
+    "extra": [
+     {
+      "lat": "profesora Mihaila Đurića",
+      "cyr": "професора Михаила Ђурића"
+     }
+    ],
     "text": "Izuzetno, vlasnici povlašćene parking-karte iz Nemanjine ulice (u krugu dvojke) svoja vozila mogu parkirati bez vremenskog ograničenja na obeleženim parking-mestima u zoni 2.0, zoni 1.3, zoni A.2, zoni 3.1 i Ulici profesora Mihaila Đurića ."
    },
    "map": "https://www.parking-servis.co.rs/storage/8589/Mapa_zone_2.0_Nemanjina_03072025.pdf"

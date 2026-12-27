@@ -1,0 +1,83 @@
+{
+ "note": "Rows the independent street check (scripts/indep) reported and that were reviewed on 2026-12-27. A build fails only when a row gets more differing points than max_points.",
+ "rows": [
+  {
+   "zone": "4.5",
+   "raw": "VLADIMIRA POPOVIĆA",
+   "max_points": 122,
+   "why": "whole street listed for 4.5 (no official map); the stretch through the 3.15 blocks answers 3.15 - in the unclear table"
+  },
+  {
+   "zone": "3.11",
+   "raw": "MILANA RAKIĆA (35-119 44-110A)",
+   "max_points": 10,
+   "why": "house 110b is past the last listed number 110A"
+  },
+  {
+   "zone": "2.1",
+   "raw": "KNEZA MILOŠA (24-92)",
+   "max_points": 9,
+   "why": "houses 88d-88ž at the Mostar end, 23-49 m past the drawn corner - in the unclear table"
+  },
+  {
+   "zone": "3.5",
+   "raw": "RUZVELTOVA (1-31)",
+   "max_points": 8,
+   "why": "house 1 at the Bulevar kralja Aleksandra junction, 25-55 m from 3.5 - edge case"
+  },
+  {
+   "zone": "3.1",
+   "raw": "KNEZA MILOŠA (37-103G)",
+   "max_points": 2,
+   "why": "odd side 91-101 past the 3.1 corner, which the official 3.1 map also stops short of - in the unclear table"
+  },
+  {
+   "zone": "3.11",
+   "raw": "KAMENOGORSKA (1-11 2-26)",
+   "max_points": 2,
+   "why": "last houses 26 and 26a, 24-28 m from the zone edge"
+  },
+  {
+   "zone": "3.12",
+   "raw": "ŽELEZNIČKA",
+   "max_points": 2,
+   "why": "crossing with 2.0 at Karađorđeva"
+  },
+  {
+   "zone": "3.19",
+   "raw": "GLAVNA (1-39)",
+   "max_points": 2,
+   "why": "Zemun edge along Glavna, ~20-24 m - known doubt"
+  },
+  {
+   "zone": "3.19",
+   "raw": "MAJAKOVSKOG (2-6)",
+   "max_points": 2,
+   "why": "Zemun edge, 20 m"
+  },
+  {
+   "zone": "3.19",
+   "raw": "SVETOSAVSKA (1-21 2-22)",
+   "max_points": 2,
+   "why": "Zemun edge, 21 m"
+  },
+  {
+   "zone": "2.0",
+   "raw": "BRAĆE KRSMANOVIĆA",
+   "max_points": 1,
+   "why": "end at Karađorđeva, 33 m"
+  },
+  {
+   "zone": "3.6",
+   "raw": "BOKELJSKA",
+   "max_points": 1,
+   "why": "crossing with 3.10"
+  },
+  {
+   "zone": "3.19",
+   "raw": "RABINA ALKALAJA (1-19 2-12)",
+   "max_points": 1,
+   "why": "house 17, 20 m from the Zemun edge"
+  }
+ ]
+}
