@@ -1,21 +1,127 @@
 {
- "read": "2026-12-26",
+ "read": "2026-12-27",
  "source": "https://www.parking-servis.co.rs/lat/zonski-sistem-parkiranja",
  "note": "Typed by hand from the page on the read date. scripts/build.py --fetch keeps the page's rules text in source_text and writes data/zone_rules_changed.txt when it changes; then check the numbers below against the page.",
  "groups": {
-  "purple": {"zone": "A", "limit_min": 30, "price": 120, "per": "block", "ext": null, "hours": "a1b"},
-  "red":    {"zone": "1", "limit_min": 60, "price": 80, "per": "block", "ext": {"min": 30, "price": 120}, "hours": "a1b"},
-  "white":  {"zone": "B", "limit_min": 120, "price": 65, "per": "hour", "ext": {"min": 60, "price": 180}, "hours": "a1b"},
-  "yellow": {"zone": "2", "limit_min": 120, "price": 65, "per": "hour", "ext": {"min": 60, "price": 180}, "hours": "23"},
-  "green":  {"zone": "3", "limit_min": 180, "price": 55, "per": "hour", "ext": {"min": 60, "price": 160}, "hours": "23"},
-  "blue":   {"zone": "plava", "limit_min": null, "price": 45, "per": "hour", "ext": null, "hours": "blue"}
+  "purple": {
+   "zone": "A",
+   "limit_min": 30,
+   "price": 120,
+   "per": "block",
+   "ext": null,
+   "hours": "a1b"
+  },
+  "red": {
+   "zone": "1",
+   "limit_min": 60,
+   "price": 80,
+   "per": "block",
+   "ext": {
+    "min": 30,
+    "price": 120
+   },
+   "hours": "a1b"
+  },
+  "white": {
+   "zone": "B",
+   "limit_min": 120,
+   "price": 65,
+   "per": "hour",
+   "ext": {
+    "min": 60,
+    "price": 180
+   },
+   "hours": "a1b"
+  },
+  "yellow": {
+   "zone": "2",
+   "limit_min": 120,
+   "price": 65,
+   "per": "hour",
+   "ext": {
+    "min": 60,
+    "price": 180
+   },
+   "hours": "23"
+  },
+  "green": {
+   "zone": "3",
+   "limit_min": 180,
+   "price": 55,
+   "per": "hour",
+   "ext": {
+    "min": 60,
+    "price": 160
+   },
+   "hours": "23"
+  },
+  "blue": {
+   "zone": "plava",
+   "limit_min": null,
+   "price": 45,
+   "per": "hour",
+   "ext": null,
+   "hours": "blue"
+  }
  },
  "hours": {
-  "a1b":  [{"days": "mon-sat", "from": 7, "to": 22}, {"days": "sun", "from": 7, "to": 14}],
-  "23":   [{"days": "mon-fri", "from": 7, "to": 21}, {"days": "sat", "from": 7, "to": 14}],
-  "blue": [{"days": "mon-fri", "from": 8, "to": 21}, {"days": "sat", "from": 8, "to": 14}]
+  "a1b": [
+   {
+    "days": "mon-sat",
+    "from": 7,
+    "to": 22
+   },
+   {
+    "days": "sun",
+    "from": 7,
+    "to": 14
+   }
+  ],
+  "23": [
+   {
+    "days": "mon-fri",
+    "from": 7,
+    "to": 21
+   },
+   {
+    "days": "sat",
+    "from": 7,
+    "to": 14
+   }
+  ],
+  "blue": [
+   {
+    "days": "mon-fri",
+    "from": 8,
+    "to": 21
+   },
+   {
+    "days": "sat",
+    "from": 8,
+    "to": 14
+   }
+  ]
  },
  "after_limit_wait_min": 30,
- "exceptions": ["Yellow and green: parking is free after 17:00 in the streets around the Clinical Centre of Serbia (Klinički centar Srbije); the page does not list the streets."],
- "source_text": ""
+ "exceptions": [
+  "Yellow and green: parking is free after 17:00 in the streets around the Clinical Centre of Serbia (Klinički centar Srbije); the page does not list the streets."
+ ],
+ "source_text": "",
+ "tz": "Europe/Belgrade",
+ "clinic": {
+  "groups": [
+   "green",
+   "yellow"
+  ],
+  "streets": [
+   "Pasterova",
+   "Dr Subotića-Starijeg",
+   "Deligradska"
+  ],
+  "until": 17,
+  "note": "Streets around Klinički centar Srbije are free after 17:00 on weekdays (zone page). Streets from the FAQ page /lat/pio-zonski-sistem: Pasterova (Resavska to Bulevar oslobođenja), dr Subotića (Deligradska to Bulevar oslobođenja), Deligradska (Pasterova to dr Subotića). Matched by the street's name in data/geo.json segments."
+ },
+ "free_days": [],
+ "free_days_note": "Dates (YYYY-MM-DD, Belgrade) when Parking servis announced no charging in the zones, e.g. New Year and Christmas. Add only from an official announcement. Empty: none announced for 2027 yet (checked 2026-12-27).",
+ "free_rule": "Outside the paid hours of its colour (hours below, in Europe/Belgrade time; days in free_days have no paid hours), a place in a zone where the permit does not apply is free until the next paid hours start. Only the plain 'not your zone' answer changes; places with 'check the signs' or dashed borders do not."
 }

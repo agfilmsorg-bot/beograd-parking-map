@@ -54,7 +54,7 @@ def load_rules():
         elif now != rules["source_text"]:
             print("WARNING: the zone rules on parking-servis.co.rs changed; check data/zone_rules.json")
             RULES_CHANGED.write_text("Page text now:\n" + now + "\n\nText when the rules were typed:\n" + rules["source_text"] + "\n", encoding="utf-8")
-    return {k: rules[k] for k in ("read", "source", "groups", "hours", "after_limit_wait_min")}
+    return {k: rules[k] for k in ("read", "source", "groups", "hours", "after_limit_wait_min", "tz", "clinic", "free_days") if k in rules}
 
 COLORS = {"ljubičasta": "purple", "crvena": "red", "bela": "white",
           "žuta": "yellow", "zelena": "green", "plava": "blue"}
