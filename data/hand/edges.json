@@ -855,6 +855,51 @@
      20.464823
     ]
    ]
+  },
+  {
+   "z": "3.1",
+   "keys": [
+    "draw"
+   ],
+   "why": "west edge by Klinički centar ran beside Deligradska (dashed, with a step); the list has Deligradska in 3.1 and the FAQ names it paid from Pasterova to Dr Subotića: edge now along Pasterova to the crossing and down Deligradska itself (Dec 27). Drawing only: answers keep the wider outline, so the corner at Pasterova and the street's west side keep their answers (no listed piece covers the crossing itself)",
+   "a": [
+    44.799656,
+    20.461868
+   ],
+   "b": [
+    44.797896,
+    20.460807
+   ],
+   "pts": [
+    [
+     44.799398,
+     20.462293
+    ],
+    [
+     44.79936,
+     20.462248
+    ],
+    [
+     44.798819,
+     20.461608
+    ],
+    [
+     44.798485,
+     20.461216
+    ],
+    [
+     44.79844,
+     20.461163
+    ],
+    [
+     44.798287,
+     20.460983
+    ],
+    [
+     44.798246,
+     20.460935
+    ]
+   ]
   }
  ],
  "stripdraw": {
