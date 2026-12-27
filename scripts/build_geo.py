@@ -470,16 +470,24 @@ def main():
     #     (Dunavska, Žorža Klemansoa, Južni bulevar); keep only what lies within 25 m of the zone
     clip_skip = BLOCK_ZONES | STRIP_ZONES | {"3.13"}
     polyz = {z: unary_union([Polygon([xy(*c) for c in r]).buffer(0) for r in rs]).buffer(25) for z, rs in outlines.items() if rs and z not in clip_skip}
-    kept, clipped_m = [], {}
+    # listed streets kept whole although the official map's outline stops short (data/hand/edges.json "keep_listed")
+    _hp = ROOT / "data" / "hand" / "edges.json"
+    keep_listed = {(k["z"], k["s"]) for k in (json.loads(_hp.read_text(encoding="utf-8")).get("keep_listed", []) if _hp.exists() else [])}
+    kept, clipped_m, clipped_parts = [], {}, []
     for sg in segs:
         z = sg["z"]
-        if z not in polyz:
+        if z not in polyz or (z, sg["s"]) in keep_listed:
             kept.append(sg); continue
         L = LineString([xy(*c) for c in sg["p"]])
         within = L.intersection(polyz[z])
         gone = L.length - within.length
         if gone > 5:
             clipped_m[(z, sg["s"])] = clipped_m.get((z, sg["s"]), 0) + gone
+            # the parts left out, for the audit's "listed street but no paid zone" check
+            out = L.difference(polyz[z])
+            for g in getattr(out, "geoms", [out]):
+                if g.geom_type == "LineString" and g.length >= 20:
+                    clipped_parts.append({"z": z, "s": sg["s"], "e": sg.get("e"), "m": round(g.length), "p": [[round(a, 6), round(b, 6)] for a, b in (ll(x, y) for x, y in g.coords)]})
         for part in (within.geoms if hasattr(within, "geoms") else [within]):
             if part.geom_type != "LineString" or part.length < 8:
                 continue
@@ -489,6 +497,7 @@ def main():
     for (z, st), m in sorted(clipped_m.items(), key=lambda kv: -kv[1]):
         if m >= 20:
             report.setdefault(z, {}).setdefault("clipped", []).append(f"{st}: {round(m)} m beyond the zone left out")
+    (ROOT / "data" / "clipped_parts.json").write_text(json.dumps({"note": "Listed street pieces left out of the drawing because they run beyond the official map's outline (build_geo step 3e). The audit checks what the page answers there.", "parts": clipped_parts}, ensure_ascii=False, indent=0), encoding="utf-8")
     for (z, st), m in sorted(long_cut.items(), key=lambda kv: -kv[1]):
         if m >= 20:
             report.setdefault(z, {}).setdefault("clipped", []).append(f"{st}: {round(m)} m far from the zone's other streets left out")

@@ -4,7 +4,7 @@
  "houses": {
   "ok": 20228,
   "twin": 596,
-  "beyondZone": 1466,
+  "beyondZone": 1465,
   "listGap": [
    [
     "Bulevar Vojvode Mišića",
@@ -244,10 +244,6 @@
    ],
    [
     "Maksima Gorkog",
-    "36b"
-   ],
-   [
-    "Maksima Gorkog",
     "60"
    ],
    [
@@ -361,6 +357,10 @@
    [
     "Bulevar Kralja Aleksandra",
     "432"
+   ],
+   [
+    "Deligradska",
+    "39"
    ],
    [
     "Kneza Miloša",
@@ -1638,6 +1638,11 @@
     "Vojislava Ilića",
     "77",
     "3.11"
+   ],
+   [
+    "Maksima Gorkog",
+    "36b",
+    "3.6"
    ],
    [
     "Ravanička",

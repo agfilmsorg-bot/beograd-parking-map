@@ -128,6 +128,26 @@ for (const z of only){
     w.close();
   }
 }
-fs.writeFileSync(path.join(ROOT, 'data', 'audit.json'), JSON.stringify({points, permits: res, problems}, null, 1));
+// listed street pieces left out of the drawing (data/clipped_parts.json): the page must not say "no paid zone" there,
+// since the list puts them in a paid subzone. Reviewed places in data/audit_known.json (permits ["*"]) are only listed.
+const gaps = [];
+{
+  const CP = fs.existsSync(path.join(ROOT, 'data', 'clipped_parts.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'clipped_parts.json'), 'utf8')).parts : [];
+  const anyZ = Object.keys(D.zones).find(z => !CP.some(c => c.z === z)) || Object.keys(D.zones)[0];
+  const w = pageFor(anyZ).window;
+  const byStreet = {};
+  CP.forEach(c => walk(c.p, 20, [0], (la, lo) => {
+    const r = w.__pz.check(la, lo); points++;
+    if (r.k === 'warn' && r.none){
+      const k = c.z + ' ' + c.s; const known = isKnown('*', la, lo);
+      (byStreet[k] = byStreet[k] || {zone: c.z, street: c.s, m: 0, known: 0, at: [+la.toFixed(6), +lo.toFixed(6)]});
+      byStreet[k].m += 20; if (known) byStreet[k].known += 20;
+    }
+  }));
+  const AK = fs.existsSync(path.join(ROOT, 'data', 'audit_known.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'audit_known.json'), 'utf8')) : {};
+  const reviewed = new Set((AK.listed_no_zone || []).map(r => r.zone + ' ' + r.street));
+  Object.values(byStreet).forEach(g => { g.reviewed = reviewed.has(g.zone + ' ' + g.street); gaps.push(g); if (!g.reviewed && g.m - g.known >= 40) problems.push({permit: '-', kind: 'улица из списка без платной зоны', street: g.street + ' (' + g.zone + ')', at: g.at, says: 'сайт: «Платной зоны нет» на ~' + (g.m - g.known) + ' м'}); });
+}
+fs.writeFileSync(path.join(ROOT, 'data', 'audit.json'), JSON.stringify({points, permits: res, problems, listed_no_zone: gaps}, null, 1));
 console.log(`checked ${points} points for ${only.length} permits; problems: ${problems.length}`);
 process.exit(problems.length ? 1 : 0);

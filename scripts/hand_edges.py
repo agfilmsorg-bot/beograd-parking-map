@@ -56,6 +56,9 @@ def main():
             if res is None:
                 sys.exit(f"hand edge did not apply: {e['z']} {k} {e['why']}")
             print(f"  hand edge {e['z']} {k}: snap {res[0]}/{res[1]} m, {res[2]} m replaced by {res[3]} m")
+    for z, ls in H.get("spurs_add", {}).items():
+        G.setdefault("spurs", {}).setdefault(z, []).extend(x["line"] for x in ls)
+        print(f"  hand spur {z}: {len(ls)} line(s)")
     for z, v in H.get("stripdraw", {}).items():
         G.setdefault("stripdraw", {})[z] = v["lines"]
     gp.write_text(json.dumps(G, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

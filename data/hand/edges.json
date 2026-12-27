@@ -1,5 +1,5 @@
 {
- "note": "Hand fixes of single border stretches, applied after build_geo (scripts/hand_edges.py). a and b snap to the nearest ring vertex (max 25 m); the shorter ring path between them is replaced by pts (from a to b). keys: draw = outlines_draw (the picture), answer = outlines (answers). Each line says why.",
+ "note": "Hand fixes of single border stretches, applied after build_geo (scripts/hand_edges.py). a and b snap to the nearest ring vertex (max 25 m); the shorter ring path between them is replaced by pts (from a to b). keys: draw = outlines_draw (the picture), answer = outlines (answers). Each line says why. keep_listed: listed streets kept whole although the PDF outline stops short (build_geo 3e). spurs_add: extra street lines drawn for a zone's arm (drawing only).",
  "edges": [
   {
    "z": "1.2",
@@ -749,6 +749,112 @@
      20.450501
     ]
    ]
+  },
+  {
+   "z": "3.1",
+   "keys": [
+    "draw",
+    "answer"
+   ],
+   "why": "Klinički centar: the list puts Dr Subotića-Starijeg (whole street) and all of Deligradska in 3.1, the 3.1 PDF outline stops at about the middle of the block. Edge now runs down Deligradska and along Dr Subotića to Pasterova, so the whole triangle Pasterova-Deligradska-Dr Subotića is 3.1 (confirmed error, Dec 27).",
+   "a": [
+    44.79794,
+    20.460576
+   ],
+   "b": [
+    44.797665,
+    20.465487
+   ],
+   "pts": [
+    [
+     44.797896,
+     20.460807
+    ],
+    [
+     44.797817,
+     20.460778
+    ],
+    [
+     44.797108,
+     20.460401
+    ],
+    [
+     44.797009,
+     20.460353
+    ],
+    [
+     44.797014,
+     20.460396
+    ],
+    [
+     44.797083,
+     20.460816
+    ],
+    [
+     44.797168,
+     20.461383
+    ],
+    [
+     44.797219,
+     20.461719
+    ],
+    [
+     44.797222,
+     20.461739
+    ],
+    [
+     44.79727,
+     20.462054
+    ],
+    [
+     44.797278,
+     20.462109
+    ],
+    [
+     44.797304,
+     20.462281
+    ],
+    [
+     44.797306,
+     20.462297
+    ],
+    [
+     44.797345,
+     20.462543
+    ],
+    [
+     44.797393,
+     20.462864
+    ],
+    [
+     44.797413,
+     20.462999
+    ],
+    [
+     44.797446,
+     20.463223
+    ],
+    [
+     44.797518,
+     20.463701
+    ],
+    [
+     44.797523,
+     20.463737
+    ],
+    [
+     44.797577,
+     20.464123
+    ],
+    [
+     44.797651,
+     20.464596
+    ],
+    [
+     44.797692,
+     20.464823
+    ]
+   ]
   }
  ],
  "stripdraw": {
@@ -916,5 +1022,38 @@
     ]
    ]
   }
+ },
+ "keep_listed": [
+  {
+   "z": "3.1",
+   "s": "Dr Subotića-Starijeg",
+   "why": "whole street in the list (3.1); the PDF outline stops short"
+  },
+  {
+   "z": "3.1",
+   "s": "Deligradska",
+   "why": "all of Deligradska is 3.1 in the list (1-42); its south end beyond Dr Subotića is drawn as a street line (spurs_add)"
+  }
+ ],
+ "spurs_add": {
+  "3.1": [
+   {
+    "why": "Deligradska south of Dr Subotića to its last listed houses (29-37/34-42 end at about 44.7966): a listed street running out of the area, drawn as a street line like other arms",
+    "line": [
+     [
+      44.797009,
+      20.460353
+     ],
+     [
+      44.797006,
+      20.460352
+     ],
+     [
+      44.79663,
+      20.460174
+     ]
+    ]
+   }
+  ]
  }
 }

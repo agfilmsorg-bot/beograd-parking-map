@@ -1,4 +1,115 @@
 {
  "_about": "Places the audit flags that were checked by hand and accepted. Each needs a reason. at: [lat, lon], r: metres, permits: optional list.",
- "known": []
+ "known": [],
+ "listed_no_zone": [
+  {
+   "zone": "B.1",
+   "street": "Dunavska",
+   "m": 3880,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "B.1",
+   "street": "Žorža Klemansoa",
+   "m": 2360,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "3.6",
+   "street": "Južni Bulevar",
+   "m": 1040,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "3.19",
+   "street": "Karađorđev Trg",
+   "m": 980,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "3.18",
+   "street": "Kej Oslobođenja",
+   "m": 880,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "3.19",
+   "street": "Karađorđeva (Zemun)",
+   "m": 640,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "3.19",
+   "street": "Vrtlarska",
+   "m": 580,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "3.19",
+   "street": "Bežanijska",
+   "m": 540,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "3.18",
+   "street": "Njegoševa (Zemun)",
+   "m": 400,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "3.18",
+   "street": "Borčanska",
+   "m": 120,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "3.8",
+   "street": "Dragoslava Srejovića",
+   "m": 100,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "3.18",
+   "street": "Karamatina",
+   "m": 80,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "3.6",
+   "street": "Bulevar Oslobođenja",
+   "m": 60,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "3.1",
+   "street": "Durmitorska",
+   "m": 60,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "3.18",
+   "street": "Fruškogorska (Zemun)",
+   "m": 60,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "3.9",
+   "street": "Krfska",
+   "m": 40,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "3.18",
+   "street": "Lagumska",
+   "m": 40,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  },
+  {
+   "zone": "3.9",
+   "street": "Svetog Nikole",
+   "m": 40,
+   "why": "listed in this subzone, but this part lies beyond the official map's outline, so the site says no paid zone there; sent to Andrey for a decision on Dec 27, not changed yet"
+  }
+ ],
+ "note_listed_no_zone": "listed_no_zone: (zone, street) pairs whose clipped part the audit only lists (data/audit.json listed_no_zone), not fails on."
 }
