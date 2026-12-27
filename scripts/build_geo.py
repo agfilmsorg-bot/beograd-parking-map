@@ -487,7 +487,7 @@ def main():
             out = L.difference(polyz[z])
             for g in getattr(out, "geoms", [out]):
                 if g.geom_type == "LineString" and g.length >= 20:
-                    clipped_parts.append({"z": z, "s": sg["s"], "e": sg.get("e"), "m": round(g.length), "p": [[round(a, 6), round(b, 6)] for a, b in (ll(x, y) for x, y in g.coords)]})
+                    clipped_parts.append({"z": z, "s": sg["s"], "c": sg.get("c"), "e": sg.get("e"), "m": round(g.length), "p": [[round(a, 6), round(b, 6)] for a, b in (ll(x, y) for x, y in g.coords)]})
         for part in (within.geoms if hasattr(within, "geoms") else [within]):
             if part.geom_type != "LineString" or part.length < 8:
                 continue

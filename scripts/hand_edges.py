@@ -56,6 +56,32 @@ def main():
             if res is None:
                 sys.exit(f"hand edge did not apply: {e['z']} {k} {e['why']}")
             print(f"  hand edge {e['z']} {k}: snap {res[0]}/{res[1]} m, {res[2]} m replaced by {res[3]} m")
+    # listed street parts beyond the official map's outline, reviewed one by one (edges.json listed_review):
+    # draw -> a listed segment (answers) and a street line (drawing); unclear -> "check the signs"; beyond -> nothing
+    from shapely.geometry import LineString as _LS
+    XY = lambda la, lo: ((lo - LON0) * MO, (la - LAT0) * ML)
+    RV = H.get("listed_review", {}).get("parts", [])
+    G["listonly"] = [{"z": x["z"], "s": x["s"], "c": x["c"], "p": x["p"]} for x in RV if x["verdict"] == "unclear"]
+    drawn = {}
+    for x in RV:
+        if x["verdict"] != "draw":
+            continue
+        G["segments"].append({"z": x["z"], "s": x["s"], "c": x["c"], "e": x.get("e"), "p": x["p"]})
+        L = _LS([XY(*q) for q in x["p"]])
+        # one street line where a divided street has two carriageways close together
+        if any(L.hausdorff_distance(o) < 30 for o in drawn.get(x["z"], [])):
+            continue
+        # drawn only as an arm of the zone: long enough, attached to its outline, not a loop (else answers only, like yard drives)
+        from shapely.geometry import Polygon as _PG, Point as _PT
+        from shapely.ops import unary_union as _UU
+        rings = (G.get("outlines_draw") or {}).get(x["z"]) or G["outlines"].get(x["z"]) or []
+        O = _UU([_PG([XY(*q) for q in r]).buffer(0) for r in rings]) if rings else None
+        a0, a1 = _PT(L.coords[0]), _PT(L.coords[-1])
+        if L.length < 60 or a0.distance(a1) < 15 or O is None or min(O.exterior.distance(a0) if O.geom_type == "Polygon" else O.boundary.distance(a0), O.boundary.distance(a1)) > 30:
+            continue
+        drawn.setdefault(x["z"], []).append(L)
+        G.setdefault("spurs", {}).setdefault(x["z"], []).append(x["p"])
+    print(f"  listed review: {sum(1 for x in RV if x['verdict']=='draw')} parts drawn ({sum(len(v) for v in drawn.values())} lines), {len(G['listonly'])} check-the-signs, {sum(1 for x in RV if x['verdict']=='beyond')} beyond the list")
     for z, ls in H.get("spurs_add", {}).items():
         G.setdefault("spurs", {}).setdefault(z, []).extend(x["line"] for x in ls)
         print(f"  hand spur {z}: {len(ls)} line(s)")

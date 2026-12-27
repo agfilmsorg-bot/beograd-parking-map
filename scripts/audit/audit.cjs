@@ -136,10 +136,15 @@ const gaps = [];
   const anyZ = Object.keys(D.zones).find(z => !CP.some(c => c.z === z)) || Object.keys(D.zones)[0];
   const w = pageFor(anyZ).window;
   const byStreet = {};
+  // parts reviewed as past the last listed house number (data/hand/edges.json listed_review): no paid zone is right there
+  const HE = fs.existsSync(path.join(ROOT, 'data', 'hand', 'edges.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hand', 'edges.json'), 'utf8')) : {};
+  const BEY = ((HE.listed_review || {}).parts || []).filter(x => x.verdict === 'beyond').map(x => x.p.map(q => XY(q[0], q[1])));
+  const nearBeyond = (la, lo) => { const [px, py] = XY(la, lo); return BEY.some(P => P.some((q, i) => i && segD(px, py, P[i-1], q) < 15)); };
+  const segD = (px, py, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / L2)); return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy); };
   CP.forEach(c => walk(c.p, 20, [0], (la, lo) => {
     const r = w.__pz.check(la, lo); points++;
     if (r.k === 'warn' && r.none){
-      const k = c.z + ' ' + c.s; const known = isKnown('*', la, lo);
+      const k = c.z + ' ' + c.s; const known = isKnown('*', la, lo) || nearBeyond(la, lo);
       (byStreet[k] = byStreet[k] || {zone: c.z, street: c.s, m: 0, known: 0, at: [+la.toFixed(6), +lo.toFixed(6)]});
       byStreet[k].m += 20; if (known) byStreet[k].known += 20;
     }

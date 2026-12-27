@@ -1,5 +1,5 @@
 {
- "points": 276421,
+ "points": 277164,
  "permits": {
   "A.1": {
    "own_points": 4398,
@@ -79,8 +79,8 @@
    "examples": []
   },
   "B.2": {
-   "own_points": 4172,
-   "own_ok": 4035,
+   "own_points": 4182,
+   "own_ok": 4045,
    "own_no": 0,
    "other_points": 5380,
    "outside_points": 292,
@@ -101,11 +101,11 @@
    "examples": []
   },
   "2.0.31": {
-   "own_points": 3846,
-   "own_ok": 3606,
+   "own_points": 3852,
+   "own_ok": 3612,
    "own_no": 0,
    "other_points": 10470,
-   "outside_points": 125,
+   "outside_points": 123,
    "cases": 0,
    "problems": 0,
    "known": 0,
@@ -115,19 +115,19 @@
    "own_points": 804,
    "own_ok": 730,
    "own_no": 0,
-   "other_points": 2268,
-   "outside_points": 221,
+   "other_points": 2274,
+   "outside_points": 219,
    "cases": 0,
    "problems": 0,
    "known": 0,
    "examples": []
   },
   "2.2": {
-   "own_points": 3730,
-   "own_ok": 3480,
+   "own_points": 3736,
+   "own_ok": 3486,
    "own_no": 0,
    "other_points": 7522,
-   "outside_points": 56,
+   "outside_points": 54,
    "cases": 0,
    "problems": 0,
    "known": 0,
@@ -145,22 +145,22 @@
    "examples": []
   },
   "3.1": {
-   "own_points": 3408,
-   "own_ok": 3244,
+   "own_points": 3580,
+   "own_ok": 3409,
    "own_no": 0,
    "other_points": 6932,
-   "outside_points": 220,
+   "outside_points": 159,
    "cases": 0,
    "problems": 0,
    "known": 0,
    "examples": []
   },
   "3.3": {
-   "own_points": 3730,
-   "own_ok": 3480,
+   "own_points": 3736,
+   "own_ok": 3486,
    "own_no": 0,
    "other_points": 7522,
-   "outside_points": 56,
+   "outside_points": 54,
    "cases": 0,
    "problems": 0,
    "known": 0,
@@ -170,16 +170,16 @@
    "own_points": 3554,
    "own_ok": 3372,
    "own_no": 0,
-   "other_points": 6596,
-   "outside_points": 50,
+   "other_points": 6600,
+   "outside_points": 49,
    "cases": 0,
    "problems": 0,
    "known": 0,
    "examples": []
   },
   "3.5": {
-   "own_points": 4172,
-   "own_ok": 4035,
+   "own_points": 4182,
+   "own_ok": 4045,
    "own_no": 0,
    "other_points": 5380,
    "outside_points": 292,
@@ -189,30 +189,30 @@
    "examples": []
   },
   "3.6": {
-   "own_points": 3408,
-   "own_ok": 3244,
+   "own_points": 3580,
+   "own_ok": 3409,
    "own_no": 0,
    "other_points": 6932,
-   "outside_points": 220,
+   "outside_points": 159,
    "cases": 0,
    "problems": 0,
    "known": 0,
    "examples": []
   },
   "3.7": {
-   "own_points": 4750,
-   "own_ok": 4520,
+   "own_points": 4916,
+   "own_ok": 4679,
    "own_no": 0,
-   "other_points": 7404,
-   "outside_points": 235,
+   "other_points": 7408,
+   "outside_points": 175,
    "cases": 0,
    "problems": 0,
    "known": 0,
    "examples": []
   },
   "3.8": {
-   "own_points": 2308,
-   "own_ok": 2196,
+   "own_points": 2318,
+   "own_ok": 2206,
    "own_no": 0,
    "other_points": 5072,
    "outside_points": 167,
@@ -222,22 +222,22 @@
    "examples": []
   },
   "3.9": {
-   "own_points": 1012,
-   "own_ok": 952,
+   "own_points": 1016,
+   "own_ok": 956,
    "own_no": 0,
    "other_points": 4684,
-   "outside_points": 202,
+   "outside_points": 201,
    "cases": 0,
    "problems": 0,
    "known": 0,
    "examples": []
   },
   "3.10": {
-   "own_points": 3244,
-   "own_ok": 3196,
+   "own_points": 3410,
+   "own_ok": 3362,
    "own_no": 0,
    "other_points": 4846,
-   "outside_points": 433,
+   "outside_points": 374,
    "cases": 0,
    "problems": 0,
    "known": 0,
@@ -310,22 +310,22 @@
    "examples": []
   },
   "3.18": {
-   "own_points": 1074,
-   "own_ok": 1074,
+   "own_points": 1170,
+   "own_ok": 1170,
    "own_no": 0,
    "other_points": 20,
-   "outside_points": 295,
+   "outside_points": 246,
    "cases": 0,
    "problems": 0,
    "known": 0,
    "examples": []
   },
   "3.19": {
-   "own_points": 1074,
-   "own_ok": 1074,
+   "own_points": 1170,
+   "own_ok": 1170,
    "own_no": 0,
    "other_points": 20,
-   "outside_points": 295,
+   "outside_points": 246,
    "cases": 0,
    "problems": 0,
    "known": 0,
@@ -401,7 +401,7 @@
    "own_points": 0,
    "own_ok": 0,
    "own_no": 0,
-   "other_points": 638,
+   "other_points": 796,
    "outside_points": 114,
    "cases": 0,
    "problems": 0,
@@ -412,28 +412,6 @@
  "problems": [],
  "listed_no_zone": [
   {
-   "zone": "3.19",
-   "street": "Bežanijska",
-   "m": 540,
-   "known": 0,
-   "at": [
-    44.845563,
-    20.409865
-   ],
-   "reviewed": true
-  },
-  {
-   "zone": "3.18",
-   "street": "Borčanska",
-   "m": 120,
-   "known": 0,
-   "at": [
-    44.847383,
-    20.413859
-   ],
-   "reviewed": true
-  },
-  {
    "zone": "2.0",
    "street": "Braće Krsmanovića",
    "m": 20,
@@ -443,127 +421,6 @@
     20.450264
    ],
    "reviewed": false
-  },
-  {
-   "zone": "3.6",
-   "street": "Bulevar Oslobođenja",
-   "m": 60,
-   "known": 0,
-   "at": [
-    44.788924,
-    20.465445
-   ],
-   "reviewed": true
-  },
-  {
-   "zone": "3.8",
-   "street": "Dragoslava Srejovića",
-   "m": 100,
-   "known": 0,
-   "at": [
-    44.812818,
-    20.501782
-   ],
-   "reviewed": true
-  },
-  {
-   "zone": "B.1",
-   "street": "Dunavska",
-   "m": 3880,
-   "known": 0,
-   "at": [
-    44.828802,
-    20.45553
-   ],
-   "reviewed": true
-  },
-  {
-   "zone": "3.1",
-   "street": "Durmitorska",
-   "m": 60,
-   "known": 0,
-   "at": [
-    44.799896,
-    20.454494
-   ],
-   "reviewed": true
-  },
-  {
-   "zone": "3.18",
-   "street": "Fruškogorska (Zemun)",
-   "m": 60,
-   "known": 0,
-   "at": [
-    44.84723,
-    20.41257
-   ],
-   "reviewed": true
-  },
-  {
-   "zone": "3.19",
-   "street": "Glavna",
-   "m": 20,
-   "known": 0,
-   "at": [
-    44.845513,
-    20.410091
-   ],
-   "reviewed": false
-  },
-  {
-   "zone": "3.6",
-   "street": "Južni Bulevar",
-   "m": 1040,
-   "known": 0,
-   "at": [
-    44.793382,
-    20.477463
-   ],
-   "reviewed": true
-  },
-  {
-   "zone": "3.18",
-   "street": "Karamatina",
-   "m": 80,
-   "known": 0,
-   "at": [
-    44.846476,
-    20.409803
-   ],
-   "reviewed": true
-  },
-  {
-   "zone": "3.19",
-   "street": "Karađorđev Trg",
-   "m": 980,
-   "known": 0,
-   "at": [
-    44.837448,
-    20.41699
-   ],
-   "reviewed": true
-  },
-  {
-   "zone": "3.19",
-   "street": "Karađorđeva (Zemun)",
-   "m": 640,
-   "known": 0,
-   "at": [
-    44.840438,
-    20.415516
-   ],
-   "reviewed": true
-  },
-  {
-   "zone": "3.18",
-   "street": "Kej Oslobođenja",
-   "m": 880,
-   "known": 0,
-   "at": [
-    44.848228,
-    20.412972
-   ],
-   "reviewed": true
   },
   {
    "zone": "2.1",
@@ -584,39 +441,6 @@
    "at": [
     44.799882,
     20.453276
-   ],
-   "reviewed": false
-  },
-  {
-   "zone": "3.9",
-   "street": "Krfska",
-   "m": 40,
-   "known": 0,
-   "at": [
-    44.80481,
-    20.49367
-   ],
-   "reviewed": true
-  },
-  {
-   "zone": "3.18",
-   "street": "Lagumska",
-   "m": 40,
-   "known": 0,
-   "at": [
-    44.84714,
-    20.411013
-   ],
-   "reviewed": true
-  },
-  {
-   "zone": "3.19",
-   "street": "Majakovskog",
-   "m": 20,
-   "known": 0,
-   "at": [
-    44.84284,
-    20.406387
    ],
    "reviewed": false
   },
@@ -643,28 +467,6 @@
    "reviewed": false
   },
   {
-   "zone": "3.18",
-   "street": "Njegoševa (Zemun)",
-   "m": 400,
-   "known": 0,
-   "at": [
-    44.846323,
-    20.409208
-   ],
-   "reviewed": true
-  },
-  {
-   "zone": "3.19",
-   "street": "Rabina Alkalaja",
-   "m": 20,
-   "known": 0,
-   "at": [
-    44.843862,
-    20.407761
-   ],
-   "reviewed": false
-  },
-  {
    "zone": "3.5",
    "street": "Ruzveltova",
    "m": 20,
@@ -674,50 +476,6 @@
     20.477926
    ],
    "reviewed": false
-  },
-  {
-   "zone": "3.9",
-   "street": "Svetog Nikole",
-   "m": 40,
-   "known": 0,
-   "at": [
-    44.801351,
-    20.49947
-   ],
-   "reviewed": true
-  },
-  {
-   "zone": "3.19",
-   "street": "Svetosavska",
-   "m": 20,
-   "known": 0,
-   "at": [
-    44.844688,
-    20.408804
-   ],
-   "reviewed": false
-  },
-  {
-   "zone": "3.19",
-   "street": "Vrtlarska",
-   "m": 580,
-   "known": 0,
-   "at": [
-    44.840828,
-    20.405231
-   ],
-   "reviewed": true
-  },
-  {
-   "zone": "B.1",
-   "street": "Žorža Klemansoa",
-   "m": 2360,
-   "known": 0,
-   "at": [
-    44.822696,
-    20.470603
-   ],
-   "reviewed": true
   }
  ]
 }
