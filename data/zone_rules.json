@@ -166,7 +166,12 @@
   },
   "stretch_m": 35
  },
- "free_days": [],
- "free_days_note": "Dates (YYYY-MM-DD, Belgrade) when Parking servis announced no charging in the zones, e.g. New Year and Christmas. Add only from an official announcement. Empty: none announced for 2027 yet (checked 2026-12-27).",
+ "free_days": [
+  "2027-01-01",
+  "2027-01-02",
+  "2027-01-06",
+  "2027-01-07"
+ ],
+ "free_days_note": "Dates (YYYY-MM-DD, Belgrade) when Parking servis announced no control or charging in the zones. Add only from an official announcement. 2027-01-01, 01-02, 01-06, 01-07: Parking servis news of 2026-12-28, 'Radno vreme tokom novogodišnjih i božićnih praznika' (parking-servis.co.rs/lat/vesti); garages and special lots still charge (not part of this site). Sunday 2027-01-03 follows the normal hours.",
  "free_rule": "Outside the paid hours of its colour (hours below, in Europe/Belgrade time; days in free_days have no paid hours), a place in a zone where the permit does not apply is free until the next paid hours start. Only the plain 'not your zone' answer changes; places with 'check the signs' or dashed borders do not."
 }
