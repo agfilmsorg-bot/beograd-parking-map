@@ -56,6 +56,7 @@ button,input,select{font:inherit;color:inherit}
 #tools{position:fixed;right:12px;bottom:var(--tools-bottom,200px);display:grid;gap:10px;z-index:700}
 .fab{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(23,36,51,.18),0 0 0 1px var(--line);cursor:pointer}
 .fab svg{width:22px;height:22px}
+.fab[hidden]{display:none}
 #sheet{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:600;border-radius:22px;padding:12px 18px 8px;max-height:calc(100% - 150px);overflow:auto;overscroll-behavior:contain;background:#fff;box-shadow:0 10px 30px rgba(23,36,51,.18),0 0 0 1px var(--line);transition:background-color .25s,color .25s;--dot:#9aa5b1}
 .bare #sheet,.bare #iab,.bare #tools{display:none!important}
 #sheet.ok{background:#e6f5ee;color:#0d5c3d;--dot:#1e9e6a}
@@ -170,6 +171,7 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.05;letter-spacing:-.02em;margin:
 <div id="map" role="application" aria-label="Map"></div>
 <div id="top"></div>
 <div id="tools">
+<button class="fab" id="north" type="button" hidden><svg viewBox="0 0 24 24"><path d="M12 3l4.5 9h-9z" fill="#d6453d"/><path d="M12 21l-4.5-9h9z" fill="#9aa5b1"/></svg></button>
 <button class="fab" id="me" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
 </div>
 <section id="sheet" aria-live="polite">
@@ -233,6 +235,7 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.05;letter-spacing:-.02em;margin:
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet-rotate@0.2.8/dist/leaflet-rotate.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js" crossorigin="anonymous"></script>
 <script>if (/[?&]debug=1/.test(location.search)) addEventListener("error", e => { const d = document.createElement("pre"); d.style.cssText = "position:fixed;top:60px;left:8px;right:8px;z-index:99999;background:#fff;color:#b00;font:12px monospace;white-space:pre-wrap;padding:8px"; d.textContent = "ERR " + e.message + " @" + e.lineno + ":" + e.colno + "\n" + (e.error && e.error.stack || ""); document.body.appendChild(d); });</script>
@@ -264,7 +267,7 @@ const T = {
   tap:"Нажми на карту",tapP:"или кнопку «Где я», чтобы проверить место.",
   noGeo:z=>`Подзону ${z} на карте пока не нарисовал: в списке там блоки, а не улицы.`,
   listOnlyP:(st,z)=>`По списку Паркинг сервиса улица ${st} в подзоне ${z}, но на их карте этот участок не отмечен. Проверь знаки на месте.`,pdfOnlyT:"Проверь знаки",pdfOnlyP:z=>`На официальной карте эта улица в подзоне ${z}, но в списке Паркинг сервиса её нет. Проверь знаки на месте.`,legendOn:"можно",repLink:"Нашли ошибку?",repLede:"Напиши своими словами, что не так. Мы сверим это со списком Паркинг сервиса.",repPh:"Например: дом 12 на этой улице в подзоне 1.2, а сайт пишет 2.0",repAdd:"Добавить скриншот",repMax:"До трёх картинок.",repPub:" Картинки открываются по прямой ссылке, не оставляй на них личного.",repWith:p=>`Вместе с сообщением уйдут ${p.join(", ")}. Имя и контакты не нужны.`,repAddr:a=>`адрес ${a}`,repZone:z=>`подзона ${z}`,repTap:"точка на карте",repGps:"твоё местоположение",repVer:"версия сайта",repSend:"Отправить",repSending:"Отправляю…",repOk:"Спасибо, отправлено. Мы проверим.",repFail:"Не отправилось. Текст сохранён, попробуй ещё раз.",repEmpty:"Напиши, что не так.",repBad:"Эту картинку не получилось открыть.",repRemove:"Убрать картинку",pairZemun:(n,z)=>`В Земуне есть своя улица ${n}, подзона ${z}. Если твой адрес в Земуне, выбери её.`,pairBtn:"Мой адрес в Земуне",twinZemun:n=>`Улица ${n} есть и в Земуне. Эта подзона для улицы в центре города. Если твой адрес в Земуне, этой улицы нет в списке платных зон.`,legendCheck:"проверь знаки",pdfNote:" На бледных полосах проверь знаки.",yardNote:" Эта улица или проезд есть в списке Паркинг сервиса, но на официальной карте здесь не закрашены, поэтому на нашей карте их нет. Проверь знаки на месте.",legendOff:"нельзя",unclear:"Непонятно, проверь улицу",between:(a,za,b,zb)=>`Ты между улицами ${a} (подзона ${za}, можно) и ${b} (подзона ${zb}, нельзя). Посмотри, на какой улице стоит машина.`,edgeT:"У границы, проверь знаки",edgeP:z=>`Ты у края подзоны ${z}, а улица рядом не в списке твоих зон. Бесплатно только на улицах из списка.`,note:v=>`Только зоны по списку Паркинг сервиса, неофициально. Знаки, часы и запреты на месте важнее. Версия ${v}`,
-  me:"Где я",colors:{purple:"фиолетовая",red:"красная",white:"белая",yellow:"жёлтая",green:"зелёная",blue:"синяя"}},
+  me:"Где я",north:"Повернуть карту на север",colors:{purple:"фиолетовая",red:"красная",white:"белая",yellow:"жёлтая",green:"зелёная",blue:"синяя"}},
  lat:{freeT:w=>`Besplatno samo ${w}`,freeWhen:(k,wd,h)=>k===0?`do ${h}:00`:k===1?`do sutra u ${h}:00`:`do ${["nedelje","ponedeljka","utorka","srede","četvrtka","petka","subote"][wd]} u ${h}:00`,freeThen:"Posle toga se plaća.",moreB:"Više",lessB:"Manje",signs:"Znakovi na ulici imaju prednost.",homeP:a=>`${a}. U obojenim zonama parkiraš besplatno.`,impT:"Lokacija nije dovoljno precizna",impP:m=>`Telefon zna gde si samo na oko ${m}, a u tom krugu ima i ulica gde ne možeš. Sačekaj nekoliko sekundi napolju ili dodirni tačno mesto na mapi.`,zNames:{purple:"Ljubičasta zona A",red:"Crvena zona 1",white:"Bela zona B",yellow:"Žuta zona 2",green:"Zelena zona 3",blue:"Plava zona"},zDur:m=>m<60?`${m} min`:(m/60===1?"1 sat":`${m/60} sata`),zBlock:(d,p)=>`najviše ${d}, ${p} dinara`,zHour:(d,p)=>`do ${d}, ${p} dinara na sat`,zExt:(d,p)=>`, pa još ${d} za ${p} dinara`,zNoLimit:p=>`${p} dinara na sat, bez vremenskog ograničenja`,zPaid:"Naplata",zDays:{"mon-sat":"radnim danima i subotom","mon-fri":"radnim danima",sat:"subotom",sun:"nedeljom"},zWait:m=>`Kad vreme istekne, auto mora da se pomeri: u istoj zoni ponovo možeš da platiš tek posle ${m} minuta.`,priv:"Politika privatnosti",legal:"Izvori i licence",legalZones:"Zone",legalZonesP:d=>`Izvor: spisak ulica i mape podzona JKP „Parking servis“ sa sajta parking-servis.co.rs, preuzeto ${d}. Podzone i ulice određuje Rešenje o opštim parkiralištima („Službeni list grada Beograda“, br. 44/2009, sa izmenama).`,legalList:"Spisak ulica",legalMaps:"Mape podzona",legalChanged:"Podaci su obrađeni: ulice i granice podzona sami smo ucrtali na mapu, pa su moguće greške. Sajt nije povezan ni sa Parking servisom ni sa Gradom Beogradom.",legalMap:"Mapa i adrese",legalMapP:"Ulice i kućni brojevi: © OpenStreetMap saradnici, pod licencom ODbL. Izgled mape: © OpenMapTiles, OSM Liberty (BSD, CC BY). Mapu isporučuje OpenFreeMap.",legalOdbl:"Baza ulica, kućnih brojeva i podzona na ovom sajtu nastala je na osnovu OpenStreetMap-a i dostupna je pod istom licencom ODbL. Možeš besplatno da je sačuvaš:",legalGet:"Sačuvaj bazu podataka",legalLic:"Tekst licence ODbL",legalCode:"Softver i font",legalCodeP:"Mapu crtaju Leaflet (BSD) i MapLibre GL JS (BSD). Font je Onest (SIL Open Font License).",iabT:"Otvori sajt u običnom pregledaču",iabShort:"U Threads-u „Gde sam“ ne radi",iabShortX:"U ugrađenom pregledaču „Gde sam“ ne radi",iabHow:"Kako otvoriti",iabGeoTap:"I bez toga možeš da dodirneš mesto na mapi i proveriš ga.",iabLess:"Sakrij",iabP:a=>`Sajt je otvoren unutar aplikacije${a ? " " + a : ""}. Ovde telefon ne daje sajtu lokaciju, pa „Gde sam“ neće raditi. Možeš da dodirneš mesto na mapi.`,iabIos:"Da bi „Gde sam“ radilo, otvori link u Safariju: preko menija ovog prozora, ili kopiraj link i nalepi ga u Safari. Adresu ćeš tamo uneti ponovo.",iabAnd:"Da bi „Gde sam“ radilo, otvori sajt u Chrome-u. Adresu ćeš tamo uneti ponovo.",iabChrome:"Otvori u Chrome-u",iabCopy:"Kopiraj link",iabCopied:"Link je kopiran",iabManual:"Kopiraj link ručno:",iabGeoT:"„Gde sam“ ovde ne radi",iabGeoP:"Unutar aplikacije telefon ne daje sajtu lokaciju. Otvori sajt u običnom pregledaču ili dodirni mesto na mapi.",iabClose:"Zatvori",m:"m",km:"km",toZone:d=>`Do tvoje zone ~${d}.`,inZone:z=>`Nalaziš se u podzoni ${z}, tvoja karta ovde važi.`,otherIn:z=>`Ovo je podzona ${z}, tvoja karta ovde ne važi.`,h1:"Gde važi tvoja povlašćena karta",lede:"Upiši adresu na koju je izdata karta. Sajt će naći tvoju podzonu i na mapi pokazati sve zone gde možeš besplatno da parkiraš.",
   street:"Ulica",num:"Broj",ph:"npr. Kneza Miloša",phn:"",found:"Tvoja podzona",also:"Karta važi i u",only:"Samo u svojoj podzoni",go:"Otvori mapu",
   pick:"Po spisku ova adresa spada u više podzona. Izaberi onu koja piše na tvojoj karti:",
@@ -281,7 +284,7 @@ const T = {
   tap:"Dodirni mapu",tapP:"ili dugme „Gde sam“ da proveriš mesto.",
   noGeo:z=>`Podzona ${z} još nije nacrtana: na spisku su blokovi, ne ulice.`,
   listOnlyP:(st,z)=>`Po spisku Parking servisa ulica ${st} je u podzoni ${z}, ali na njihovoj mapi ovaj deo nije označen. Proveri znakove na licu mesta.`,pdfOnlyT:"Proveri znakove",pdfOnlyP:z=>`Na zvaničnoj mapi ova ulica je u podzoni ${z}, ali je nema na spisku Parking servisa. Proveri znakove na licu mesta.`,legendOn:"može",repLink:"Prijavi grešku",repLede:"Napiši svojim rečima šta nije u redu. Proverićemo to po spisku Parking servisa.",repPh:"Na primer: kuća 12 u ovoj ulici je u podzoni 1.2, a sajt piše 2.0",repAdd:"Dodaj snimak ekrana",repMax:"Do tri slike.",repPub:" Slike se otvaraju preko direktnog linka, ne stavljaj na njih lične podatke.",repWith:p=>`Uz poruku se šalju ${p.join(", ")}. Ime i kontakt nisu potrebni.`,repAddr:a=>`adresa ${a}`,repZone:z=>`podzona ${z}`,repTap:"tačka na mapi",repGps:"tvoja lokacija",repVer:"verzija sajta",repSend:"Pošalji",repSending:"Šaljem…",repOk:"Hvala, poslato. Proverićemo.",repFail:"Nije poslato. Tekst je sačuvan, pokušaj ponovo.",repEmpty:"Napiši šta nije u redu.",repBad:"Ova slika ne može da se otvori.",repRemove:"Ukloni sliku",pairZemun:(n,z)=>`I u Zemunu postoji ulica ${n}, podzona ${z}. Ako ti je adresa u Zemunu, izaberi nju.`,pairBtn:"Adresa je u Zemunu",twinZemun:n=>`Ulica ${n} postoji i u Zemunu. Ova podzona važi za ulicu u centru grada. Ako ti je adresa u Zemunu, ta ulica nije na spisku zona.`,legendCheck:"proveri znakove",pdfNote:" Na bledim trakama proveri znakove.",yardNote:" Ova ulica ili prolaz je na spisku Parking servisa, ali ovde nije obojen na zvaničnoj mapi, pa ga nema ni na našoj mapi. Proveri znakove na licu mesta.",legendOff:"ne može",unclear:"Nije jasno, proveri ulicu",between:(a,za,b,zb)=>`Između ulica ${a} (podzona ${za}, može) i ${b} (podzona ${zb}, ne može). Pogledaj u kojoj ulici stoji auto.`,edgeT:"Na granici, proveri znakove",edgeP:z=>`Nalaziš se na ivici podzone ${z}, a ulica pored nije na spisku tvojih zona. Besplatno se parkira samo u ulicama sa spiska.`,note:v=>`Samo zone sa spiska Parking servisa, nezvanično. Znakovi i oznake na ulici imaju prednost. Verzija ${v}`,
-  me:"Gde sam",colors:{purple:"ljubičasta",red:"crvena",white:"bela",yellow:"žuta",green:"zelena",blue:"plava"}},
+  me:"Gde sam",north:"Okreni mapu ka severu",colors:{purple:"ljubičasta",red:"crvena",white:"bela",yellow:"žuta",green:"zelena",blue:"plava"}},
  cyr:{freeT:w=>`Бесплатно само ${w}`,freeWhen:(k,wd,h)=>k===0?`до ${h}:00`:k===1?`до сутра у ${h}:00`:`до ${["недеље","понедељка","уторка","среде","четвртка","петка","суботе"][wd]} у ${h}:00`,freeThen:"После тога се плаћа.",moreB:"Више",lessB:"Мање",signs:"Знакови на улици имају предност.",homeP:a=>`${a}. У обојеним зонама паркираш бесплатно.`,impT:"Локација није довољно прецизна",impP:m=>`Телефон зна где си само на око ${m}, а у том кругу има и улица где не можеш. Сачекај неколико секунди напољу или додирни тачно место на мапи.`,zNames:{purple:"Љубичаста зона А",red:"Црвена зона 1",white:"Бела зона Б",yellow:"Жута зона 2",green:"Зелена зона 3",blue:"Плава зона"},zDur:m=>m<60?`${m} мин`:(m/60===1?"1 сат":`${m/60} сата`),zBlock:(d,p)=>`највише ${d}, ${p} динара`,zHour:(d,p)=>`до ${d}, ${p} динара на сат`,zExt:(d,p)=>`, па још ${d} за ${p} динара`,zNoLimit:p=>`${p} динара на сат, без временског ограничења`,zPaid:"Наплата",zDays:{"mon-sat":"радним данима и суботом","mon-fri":"радним данима",sat:"суботом",sun:"недељом"},zWait:m=>`Кад време истекне, ауто мора да се помери: у истој зони поново можеш да платиш тек после ${m} минута.`,priv:"Политика приватности",legal:"Извори и лиценце",legalZones:"Зоне",legalZonesP:d=>`Извор: списак улица и мапе подзона ЈКП „Паркинг сервис“ са сајта parking-servis.co.rs, преузето ${d}. Подзоне и улице одређује Решење о општим паркиралиштима („Службени лист града Београда“, бр. 44/2009, са изменама).`,legalList:"Списак улица",legalMaps:"Мапе подзона",legalChanged:"Подаци су обрађени: улице и границе подзона сами смо уцртали на мапу, па су могуће грешке. Сајт није повезан ни са Паркинг сервисом ни са Градом Београдом.",legalMap:"Мапа и адресе",legalMapP:"Улице и кућни бројеви: © OpenStreetMap сарадници, под лиценцом ODbL. Изглед мапе: © OpenMapTiles, OSM Liberty (BSD, CC BY). Мапу испоручује OpenFreeMap.",legalOdbl:"База улица, кућних бројева и подзона на овом сајту настала је на основу OpenStreetMap-а и доступна је под истом лиценцом ODbL. Можеш бесплатно да је сачуваш:",legalGet:"Сачувај базу података",legalLic:"Текст лиценце ODbL",legalCode:"Софтвер и фонт",legalCodeP:"Мапу цртају Leaflet (BSD) и MapLibre GL JS (BSD). Фонт је Onest (SIL Open Font License).",iabT:"Отвори сајт у обичном прегледачу",iabShort:"У Threads-у „Где сам“ не ради",iabShortX:"У уграђеном прегледачу „Где сам“ не ради",iabHow:"Како отворити",iabGeoTap:"И без тога можеш да додирнеш место на мапи и провериш га.",iabLess:"Сакриј",iabP:a=>`Сајт је отворен унутар апликације${a ? " " + a : ""}. Овде телефон не даје сајту локацију, па „Где сам“ неће радити. Можеш да додирнеш место на мапи.`,iabIos:"Да би „Где сам“ радило, отвори линк у Сафарију: преко менија овог прозора, или копирај линк и налепи га у Сафари. Адресу ћеш тамо унети поново.",iabAnd:"Да би „Где сам“ радило, отвори сајт у Chrome-у. Адресу ћеш тамо унети поново.",iabChrome:"Отвори у Chrome-у",iabCopy:"Копирај линк",iabCopied:"Линк је копиран",iabManual:"Копирај линк ручно:",iabGeoT:"„Где сам“ овде не ради",iabGeoP:"Унутар апликације телефон не даје сајту локацију. Отвори сајт у обичном прегледачу или додирни место на мапи.",iabClose:"Затвори",m:"м",km:"км",toZone:d=>`До твоје зоне ~${d}.`,inZone:z=>`Налазиш се у подзони ${z}, твоја карта овде важи.`,otherIn:z=>`Ово је подзона ${z}, твоја карта овде не важи.`,h1:"Где важи твоја повлашћена карта",lede:"Упиши адресу на коју је издата карта. Сајт ће наћи твоју подзону и на мапи показати све зоне где можеш бесплатно да паркираш.",
   street:"Улица",num:"Број",ph:"нпр. Кнеза Милоша",phn:"",found:"Твоја подзона",also:"Карта важи и у",only:"Само у својој подзони",go:"Отвори мапу",
   pick:"По списку ова адреса спада у више подзона. Изабери ону која пише на твојој карти:",
@@ -298,7 +301,7 @@ const T = {
   tap:"Додирни мапу",tapP:"или дугме „Где сам“ да провериш место.",
   noGeo:z=>`Подзона ${z} још није нацртана: на списку су блокови, не улице.`,
   listOnlyP:(st,z)=>`По списку Паркинг сервиса улица ${st} је у подзони ${z}, али на њиховој мапи овај део није означен. Провери знакове на лицу места.`,pdfOnlyT:"Провери знакове",pdfOnlyP:z=>`На званичној мапи ова улица је у подзони ${z}, али је нема на списку Паркинг сервиса. Провери знакове на лицу места.`,legendOn:"може",repLink:"Пријави грешку",repLede:"Напиши својим речима шта није у реду. Проверићемо то по списку Паркинг сервиса.",repPh:"На пример: кућа 12 у овој улици је у подзони 1.2, а сајт пише 2.0",repAdd:"Додај снимак екрана",repMax:"До три слике.",repPub:" Слике се отварају преко директног линка, не стављај на њих личне податке.",repWith:p=>`Уз поруку се шаљу ${p.join(", ")}. Име и контакт нису потребни.`,repAddr:a=>`адреса ${a}`,repZone:z=>`подзона ${z}`,repTap:"тачка на мапи",repGps:"твоја локација",repVer:"верзија сајта",repSend:"Пошаљи",repSending:"Шаљем…",repOk:"Хвала, послато. Проверићемо.",repFail:"Није послато. Текст је сачуван, покушај поново.",repEmpty:"Напиши шта није у реду.",repBad:"Ова слика не може да се отвори.",repRemove:"Уклони слику",pairZemun:(n,z)=>`И у Земуну постоји улица ${n}, подзона ${z}. Ако ти је адреса у Земуну, изабери њу.`,pairBtn:"Адреса је у Земуну",twinZemun:n=>`Улица ${n} постоји и у Земуну. Ова подзона важи за улицу у центру града. Ако ти је адреса у Земуну, та улица није на списку зона.`,legendCheck:"провери знакове",pdfNote:" На бледим тракама провери знакове.",yardNote:" Ова улица или пролаз је на списку Паркинг сервиса, али овде није обојен на званичној мапи, па га нема ни на нашој мапи. Провери знакове на лицу места.",legendOff:"не може",unclear:"Није јасно, провери улицу",between:(a,za,b,zb)=>`Између улица ${a} (подзона ${za}, може) и ${b} (подзона ${zb}, не може). Погледај у којој улици стоји ауто.`,edgeT:"На граници, провери знакове",edgeP:z=>`Налазиш се на ивици подзоне ${z}, а улица поред није на списку твојих зона. Бесплатно се паркира само у улицама са списка.`,note:v=>`Само зоне са списка Паркинг сервиса, незванично. Знаци и ознаке на улици имају предност. Верзија ${v}`,
-  me:"Где сам",colors:{purple:"љубичаста",red:"црвена",white:"бела",yellow:"жута",green:"зелена",blue:"плава"}},
+  me:"Где сам",north:"Окрени мапу ка северу",colors:{purple:"љубичаста",red:"црвена",white:"бела",yellow:"жута",green:"зелена",blue:"плава"}},
  en:{freeT:w=>`Free only ${w}`,freeWhen:(k,wd,h)=>k===0?`until ${h}:00`:k===1?`until ${h}:00 tomorrow`:`until ${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][wd]} ${h}:00`,freeThen:"Paid after that.",moreB:"More",lessB:"Less",signs:"Street signs come first.",homeP:a=>`${a}. You can park free inside the coloured zones.`,impT:"Location not precise enough",impP:m=>`Your phone only knows where you are to within about ${m}, and that circle also takes in streets where you can't park. Wait a few seconds in the open, or tap the exact spot on the map.`,zNames:{purple:"Purple zone A",red:"Red zone 1",white:"White zone B",yellow:"Yellow zone 2",green:"Green zone 3",blue:"Blue zone"},zDur:m=>m<60?`${m} min`:(m/60===1?"1 hour":`${m/60} hours`),zBlock:(d,p)=>`up to ${d}, ${p} dinars`,zHour:(d,p)=>`up to ${d}, ${p} dinars an hour`,zExt:(d,p)=>`, then ${d} more for ${p} dinars`,zNoLimit:p=>`${p} dinars an hour, no time limit`,zPaid:"Paid",zDays:{"mon-sat":"Mon to Sat","mon-fri":"Mon to Fri",sat:"Sat",sun:"Sun"},zWait:m=>`When the time is up, the car has to move: you can pay again in the same zone only after ${m} minutes.`,priv:"Privacy policy",legal:"Sources and licences",legalZones:"Zones",legalZonesP:d=>`Source: the street list and subzone maps of JKP Parking servis from parking-servis.co.rs, downloaded on ${d}. The subzones and streets are set by the city's Decision on general parking lots (Službeni list grada Beograda, no. 44/2009, as amended).`,legalList:"Street list",legalMaps:"Subzone maps",legalChanged:"The data has been processed: we drew the streets and subzone borders on the map ourselves, so mistakes are possible. The site is not affiliated with Parking servis or the City of Belgrade.",legalMap:"Map and addresses",legalMapP:"Streets and house numbers: © OpenStreetMap contributors, under the ODbL. Map design: © OpenMapTiles, OSM Liberty (BSD, CC BY). The map is served by OpenFreeMap.",legalOdbl:"The database of streets, houses and subzones on this site is based on OpenStreetMap and is available under the same licence, the ODbL. You can save it for free:",legalGet:"Save the database",legalLic:"ODbL licence text",legalCode:"Software and font",legalCodeP:"The map is drawn by Leaflet (BSD) and MapLibre GL JS (BSD). The font is Onest (SIL Open Font License).",iabT:"Open the site in your browser",iabShort:"“My location” doesn't work in Threads",iabShortX:"“My location” doesn't work in this app",iabHow:"How to open",iabGeoTap:"You can still tap a spot on the map to check it.",iabLess:"Hide",iabP:a=>`You opened the site ${a ? "inside the " + a + " app" : "inside an app"}. The phone doesn't give the site your location here, so “My location” won't work. You can still tap a spot on the map.`,iabIos:"To use “My location”, open the link in Safari: from this window's menu, or copy the link and paste it into Safari. You'll need to enter your address again there.",iabAnd:"To use “My location”, open the site in Chrome. You'll need to enter your address again there.",iabChrome:"Open in Chrome",iabCopy:"Copy link",iabCopied:"Link copied",iabManual:"Copy the link by hand:",iabGeoT:"“My location” doesn't work here",iabGeoP:"Inside the app the phone doesn't give the site your location. Open the site in your browser, or tap a spot on the map.",iabClose:"Close",m:"m",km:"km",toZone:d=>`Your zone is ~${d} away.`,inZone:z=>`You are in subzone ${z}; your permit works here.`,otherIn:z=>`This is subzone ${z}; your permit does not work here.`,h1:"Where your resident permit works",lede:"Enter the address your permit was issued for. The site finds your subzone and shows every zone on the map where you can park for free.",
   street:"Street",num:"No.",ph:"e.g. Kneza Miloša",phn:"",found:"Your subzone",also:"The permit also works in",only:"Only in your own subzone",go:"Open the map",
   pick:"On the list this address falls into more than one subzone. Pick the one printed on your permit:",
@@ -315,7 +318,7 @@ const T = {
   tap:"Tap the map",tapP:"or the location button to check a spot.",
   noGeo:z=>`Subzone ${z} isn't drawn yet: the list gives blocks there, not streets.`,
   listOnlyP:(st,z)=>`On the Parking servis list ${st} is in subzone ${z}, but their map does not mark this part. Check the signs on the spot.`,pdfOnlyT:"Check the signs",pdfOnlyP:z=>`On the official map this street is in subzone ${z}, but it is not on the Parking servis list. Check the signs on the spot.`,legendOn:"free",repLink:"Found a mistake?",repLede:"Tell us in your own words what is wrong. We will check it against the Parking servis list.",repPh:"For example: house 12 on this street is in subzone 1.2, but the site says 2.0",repAdd:"Add a screenshot",repMax:"Up to three pictures.",repPub:" Pictures open by direct link, so keep personal details off them.",repWith:p=>`Sent with your message: ${p.join(", ")}. No name or contact needed.`,repAddr:a=>`address ${a}`,repZone:z=>`subzone ${z}`,repTap:"the map point",repGps:"your location",repVer:"site version",repSend:"Send",repSending:"Sending…",repOk:"Thanks, sent. We will check it.",repFail:"Not sent. Your text is kept, try again.",repEmpty:"Write what is wrong.",repBad:"This picture could not be opened.",repRemove:"Remove picture",pairZemun:(n,z)=>`Zemun has its own ${n} street, subzone ${z}. If your address is in Zemun, pick that one.`,pairBtn:"My address is in Zemun",twinZemun:n=>`There is also a ${n} street in Zemun. This subzone is for the street in the city centre. If your address is in Zemun, that street is not on the zone list.`,legendCheck:"check signs",pdfNote:" On the pale strips, check the signs.",yardNote:" This street or drive is on the Parking servis list, but the official map doesn't colour it here, so our map doesn't show it. Check the signs on the spot.",legendOff:"not free",unclear:"Not clear, check the street",between:(a,za,b,zb)=>`You are between ${a} (subzone ${za}, free) and ${b} (subzone ${zb}, not free). Check which street the car is on.`,edgeT:"At the border, check the signs",edgeP:z=>`You are at the edge of subzone ${z}, and the street here is not listed in your zones. Free parking is only on listed streets.`,note:v=>`Listed Parking servis zones only, unofficial. Signs and markings always take priority. Version ${v}`,
-  me:"My location",colors:{purple:"purple",red:"red",white:"white",yellow:"yellow",green:"green",blue:"blue"}}
+  me:"My location",north:"Turn the map north",colors:{purple:"purple",red:"red",white:"white",yellow:"yellow",green:"green",blue:"blue"}}
 };
 let lang = "ru";
 // a language in the link (?lang=sr, lat, cyr, ru, en) wins over the phone's and a saved one, and is saved like a
@@ -531,7 +534,38 @@ function check(la, lo, acc){
 }
 
 /* ---------- map ---------- */
-const map = L.map("map", {zoomControl: false, preferCanvas: true}).setView([44.814, 20.462], 15);
+// two-finger rotation (leaflet-rotate); without the plugin the map simply stays north-up
+const ROT = !!L.Map.prototype.setBearing;
+if (ROT){
+  // a pinch that only zooms should not turn the map: rotation starts after the fingers turn 12 degrees
+  const TG = L.Map.TouchGestures && L.Map.TouchGestures.prototype;
+  if (TG && !TG._pzWrapped){
+    const start = TG._onTouchStart, move = TG._onTouchMove, end = TG._onTouchEnd;
+    const ang = (e, map) => { const a = map.mouseEventToContainerPoint(e.touches[0]), b = map.mouseEventToContainerPoint(e.touches[1]); return Math.atan2(a.y - b.y, a.x - b.x) * 180 / Math.PI; };
+    TG._onTouchStart = function(e){ this._pzLock = true; if (e.touches && e.touches.length === 2) this._pzA0 = ang(e, this._map); return start.apply(this, arguments); };
+    TG._onTouchMove = function(e){
+      if (this._pzLock && this._rotating && e.touches && e.touches.length === 2){
+        let d = ang(e, this._map) - this._pzA0; d = ((d + 540) % 360) - 180;
+        if (Math.abs(d) < 12){ this._rotating = false; try { return move.apply(this, arguments); } finally { this._rotating = true; } }
+        // carry on from where the map stands, with no jump
+        this._pzLock = false;
+        const v = this._map.mouseEventToContainerPoint(e.touches[0]).subtract(this._map.mouseEventToContainerPoint(e.touches[1]));
+        this._startTheta = Math.atan(v.x / v.y);
+        this._startBearing = this._map.getBearing() + (v.y < 0 ? 180 : 0);
+      }
+      return move.apply(this, arguments);
+    };
+    TG._onTouchEnd = function(){ const r = end.apply(this, arguments); const b = ((this._map.getBearing() % 360) + 360) % 360; if (b && (b < 7 || b > 353)) this._map.setBearing(0); return r; };
+    TG._pzWrapped = true;
+  }
+}
+const map = L.map("map", Object.assign({zoomControl: false, preferCanvas: true}, ROT ? {rotate: true, touchRotate: true, shiftKeyRotate: true, rotateControl: false, bearing: 0} : {})).setView([44.814, 20.462], 15);
+const bearingOf = () => ROT && map.getBearing ? map.getBearing() : 0;
+if (ROT){
+  // zoom animation of the vector base map assumes a north-up map: animate only when not turned
+  const zoomAnim = map._zoomAnimated;
+  map.on("rotate", () => { map._zoomAnimated = zoomAnim && Math.abs(bearingOf()) < .01; });
+}
 map.setView([44.814, 20.462], 15);
 map.attributionControl.setPrefix(false);
 // the finer line of street-strip zones follows the zoom
@@ -555,7 +589,32 @@ try {
   // break every later move of the map, so go straight to the plain tiles
   const probe = document.createElement("canvas");
   if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) throw 0;
-  gl = L.maplibreGL({
+  // when the map turns, the vector map turns itself (its own bearing, labels stay upright) in an unrotated
+  // pane, instead of being spun round as a picture by the rotated pane
+  const GLL = !ROT ? L.MaplibreGL : L.MaplibreGL.extend({
+    getEvents(){ const ev = L.MaplibreGL.prototype.getEvents.call(this); ev.rotate = this._update; return ev; },
+    _update(){
+      if (!this._map) return;
+      this._offset = L.point(0, 0).subtract(this._map._getMapPanePos());
+      if (this._zooming) return;
+      const pad = this._map.getSize().multiplyBy(this.options.padding);
+      L.DomUtil.setPosition(this._container, this._roundPoint(this._offset.subtract(pad)));
+      this._transformGL(this._glMap);
+    },
+    _transformGL(g){ const c = this._map.getCenter(); g.jumpTo({center: [c.lng, c.lat], zoom: this._map.getZoom() - 1, bearing: -bearingOf()}); },
+    _pinchZoom(){ this._transformGL(this._glMap); },
+    _transitionEnd(){
+      L.Util.requestAnimFrame(function(){
+        this._resizeContainer();
+        L.DomUtil.setTransform(this._glMap._actualCanvas, L.point(0, 0), 1);
+        this._glMap.once("moveend", L.Util.bind(function(){ this._zoomEnd(); }, this));
+        this._transformGL(this._glMap);
+      }, this);
+    }
+  });
+  if (ROT){ const gp = map.createPane("glPane", map.getPane("mapPane")); gp.style.zIndex = -1; gp.style.pointerEvents = "none"; }
+  gl = new GLL({
+    pane: ROT ? "glPane" : "tilePane",
     style: "https://tiles.openfreemap.org/styles/liberty",
     attributionControl: {customAttribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>'}
   }).addTo(map);
@@ -819,7 +878,8 @@ function focus(ll, z, anim){
   z = z == null ? map.getZoom() : z; const f = freeY();
   if (!ll || f.bot - f.top < 80){ if (ll) map.setView(ll, z, {animate: !!anim}); return; }
   const off = f.h / 2 - (f.top + f.bot) / 2;
-  map.setView(map.unproject(map.project(ll, z).add([0, off]), z), z, {animate: !!anim});
+  const a = -bearingOf() * Math.PI / 180, v = L.point(-off * Math.sin(a), off * Math.cos(a));
+  map.setView(map.unproject(map.project(ll, z).add(v), z), z, {animate: !!anim && !bearingOf()});
 }
 function covered(ll){ const p = map.latLngToContainerPoint(ll), f = freeY(); return p.y > f.bot - 28 || p.y < f.top + 20; }
 function refocus(anim){
@@ -834,7 +894,7 @@ function topBar(){
   $("top").innerHTML = V.map((z, i) => `<span class="tag${i === 0 ? " own" : ""}"><i class="sw" style="${swatch(z)}"></i>${esc(zcode(z))}</span>`).join("") +
     `<span class="tag" style="font-weight:500"><i class="lo" style="border-color:${zcol(V[0])}"></i>${esc(t().legendOn)}<i class="ln" style="margin-left:6px;border-color:${zcol(V[0])}"></i>${esc(t().legendOff)}${V.some(z => OFFZ.has(z)) ? `<i class="lc" style="margin-left:6px;border-color:${zcol(V.find(z => OFFZ.has(z)))};background:${zcol(V.find(z => OFFZ.has(z)))}33"></i>${esc(t().legendCheck)}` : ""}</span><button class="tag btn" id="chg" type="button">${esc(t().change)}</button>`;
   $("chg").onclick = openSetup;
-  $("me").setAttribute("aria-label", t().me); $("me").title = t().me;
+  $("me").setAttribute("aria-label", t().me); $("me").title = t().me; $("north").setAttribute("aria-label", t().north || ""); $("north").title = t().north || "";
   $("note").textContent = t().note(BUILD);
   $("repLink").textContent = t().repLink;
   $("back").textContent = t().backMe;
@@ -1049,6 +1109,12 @@ function locate(user){
   } catch (e) { bad(); }
 }
 $("me").onclick = () => locate(true);
+// the north button shows while the map is turned: its arrow points north; a tap turns the map back
+if (ROT){
+  const nb = $("north"), sync = () => { const b = bearingOf(); nb.hidden = b < .5 || b > 359.5; nb.firstChild.style.transform = `rotate(${b}deg)`; };
+  map.on("rotate", sync); sync();
+  nb.onclick = () => map.setBearing(0);
+}
 function freshen(){
   if (document.visibilityState === "hidden" || !meLL || !navigator.geolocation || !permit) return;
   const age = Date.now() - meTime;
@@ -1215,7 +1281,8 @@ function dbg(where, e){ if (!/[?&]debug=1/.test(location.search)) return; const 
 function start(){ try { start_(); } catch (e) { dbg("start", e); }
   // check pictures (/checks.html): a fixed view, without the card
   const v = DEMO && (QS.get("view") || "").split(",").map(Number);
-  if (v && v.length === 3 && v.every(isFinite)) setTimeout(() => map.setView([v[0], v[1]], v[2], {animate: false}), 50);
+  const br = DEMO && Number(QS.get("bearing"));
+  if (v && v.length === 3 && v.every(isFinite)) setTimeout(() => { map.setView([v[0], v[1]], v[2], {animate: false}); if (ROT && br) map.setBearing(br); }, 50);
   if (DEMO && QS.get("bare")) document.documentElement.classList.add("bare");
 }
 // the person's location wins as soon as it is known, also right after an address is entered or changed;
@@ -1254,7 +1321,7 @@ function audit(){
   }));
   return res;
 }
-window.__pz = {checkAcc: (a, b, c) => checkAcc(a, b, c), zoneTime: st => zoneTime(st), onStretch: (s, a) => onStretch(DATA.rules.clinic, s, a), border: d => buildBorder(d), timed: (st) => timed(st, zoneTime(st)), paidState: (key, ms, k17) => paidState(key, ms, k17), bgParts: ms => bgParts(ms), bgMs: (y, m, d, h, mi) => bgMs(y, m, d, h, mi), XYf: (a, b) => XY(a, b), get zoom(){ return map.getZoom(); }, pt: (la, lo) => { const p = map.latLngToContainerPoint([la, lo]), m = $("map").getBoundingClientRect(); return [p.x + m.left, p.y + m.top]; }, setView: (la, lo, z) => { map.setView([la, lo], z, {animate: false}); return map.getZoom(); }, tap: (la, lo) => map.fire("click", {latlng: L.latLng(la, lo)}), get center(){ const c = map.getCenter(); return [c.lat, c.lng]; }, get meLL(){ return meLL; }, zonesAtLL: (la, lo) => { const [x, y] = XY(la, lo); return zonesAt(x, y); }, DATA, GEO, check, audit, shortRuns, matchEntries, homeLL, showHome, get mode(){ return mode; }, get home(){ return home; }, suggest, parseNum, matches, savePermit, start, validZones};
+window.__pz = {bearing: b => { if (ROT && b != null) map.setBearing(b); return bearingOf(); }, focusLL: (la, lo, z) => focus([la, lo], z), checkAcc: (a, b, c) => checkAcc(a, b, c), zoneTime: st => zoneTime(st), onStretch: (s, a) => onStretch(DATA.rules.clinic, s, a), border: d => buildBorder(d), timed: (st) => timed(st, zoneTime(st)), paidState: (key, ms, k17) => paidState(key, ms, k17), bgParts: ms => bgParts(ms), bgMs: (y, m, d, h, mi) => bgMs(y, m, d, h, mi), XYf: (a, b) => XY(a, b), get zoom(){ return map.getZoom(); }, pt: (la, lo) => { const p = map.latLngToContainerPoint([la, lo]), m = $("map").getBoundingClientRect(); return [p.x + m.left, p.y + m.top]; }, setView: (la, lo, z) => { map.setView([la, lo], z, {animate: false}); return map.getZoom(); }, tap: (la, lo) => map.fire("click", {latlng: L.latLng(la, lo)}), get center(){ const c = map.getCenter(); return [c.lat, c.lng]; }, get meLL(){ return meLL; }, zonesAtLL: (la, lo) => { const [x, y] = XY(la, lo); return zonesAt(x, y); }, DATA, GEO, check, audit, shortRuns, matchEntries, homeLL, showHome, get mode(){ return mode; }, get home(){ return home; }, suggest, parseNum, matches, savePermit, start, validZones};
 }
 </script>
 </body>
