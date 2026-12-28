@@ -542,7 +542,7 @@ if (ROT){
   if (TG && !TG._pzWrapped){
     const start = TG._onTouchStart, move = TG._onTouchMove, end = TG._onTouchEnd;
     const ang = (e, map) => { const a = map.mouseEventToContainerPoint(e.touches[0]), b = map.mouseEventToContainerPoint(e.touches[1]); return Math.atan2(a.y - b.y, a.x - b.x) * 180 / Math.PI; };
-    TG._onTouchStart = function(e){ this._pzLock = true; if (e.touches && e.touches.length === 2) this._pzA0 = ang(e, this._map); return start.apply(this, arguments); };
+    TG._onTouchStart = function(e){ this._pzLock = true; this._map._pzGesture = !!(e.touches && e.touches.length === 2); if (e.touches && e.touches.length === 2) this._pzA0 = ang(e, this._map); return start.apply(this, arguments); };
     TG._onTouchMove = function(e){
       if (this._pzLock && this._rotating && e.touches && e.touches.length === 2){
         let d = ang(e, this._map) - this._pzA0; d = ((d + 540) % 360) - 180;
@@ -553,11 +553,30 @@ if (ROT){
         this._startTheta = Math.atan(v.x / v.y);
         this._startBearing = this._map.getBearing() + (v.y < 0 ? 180 : 0);
       }
-      return move.apply(this, arguments);
+      // the zones redraw once per frame, when the pinch step lands (zoom event); a step that only turns
+      // brings no pinch step, so ask for the redraw here
+      const req = this._animRequest, r = move.apply(this, arguments);
+      if (this._map._pzGesture && this._animRequest === req) this._map.fire("pzredraw");
+      return r;
     };
-    TG._onTouchEnd = function(){ const r = end.apply(this, arguments); const b = ((this._map.getBearing() % 360) + 360) % 360; if (b && (b < 7 || b > 353)) this._map.setBearing(0); return r; };
+    TG._onTouchEnd = function(){ this._map._pzGesture = false; const r = end.apply(this, arguments); const b = ((this._map.getBearing() % 360) + 360) % 360; if (b && (b < 7 || b > 353)) this._map.setBearing(0); return r; };
     TG._pzWrapped = true;
   }
+}
+if (ROT){
+  // while the map is turned, the plugin's quick transform of the zone canvas during a pinch ignores the turn,
+  // so the zones slid off their streets until the gesture ended. Turned or turning: redraw them for real,
+  // once per step of the gesture, after its turn and zoom are both applied.
+  const prevEvents = L.Renderer.prototype.getEvents;
+  L.Renderer.include({
+    getEvents(){ const ev = prevEvents.call(this); ev.rotate = this._pzRot; ev.zoom = this._pzZoom; ev.pzredraw = this._pzRedraw; return ev; },
+    _pzRot(){ if (!(this._map && this._map._pzGesture)) this._pzRedraw(); },
+    _pzZoom(){ const m = this._map; if (m && m._rotate) this._pzRedraw(); else this._onZoom(); },
+    // the settled drawing (the same as after the gesture), not the quick transform: bounds, then every shape anew
+    _pzRedraw(){ if (this._pzDirty) return; this._pzDirty = true; Promise.resolve().then(() => { this._pzDirty = false; if (!this._map) return; this._update(); for (const id in this._layers) this._layers[id]._reset();
+      // paint now, in this frame: a canvas otherwise paints on the next one, a frame behind its new place
+      if (this._redraw){ if (this._redrawRequest){ L.Util.cancelAnimFrame(this._redrawRequest); } this._redraw(); } }); }
+  });
 }
 const map = L.map("map", Object.assign({zoomControl: false, preferCanvas: true}, ROT ? {rotate: true, touchRotate: true, shiftKeyRotate: true, rotateControl: false, bearing: 0} : {})).setView([44.814, 20.462], 15);
 const bearingOf = () => ROT && map.getBearing ? map.getBearing() : 0;
@@ -1321,7 +1340,7 @@ function audit(){
   }));
   return res;
 }
-window.__pz = {bearing: b => { if (ROT && b != null) map.setBearing(b); return bearingOf(); }, focusLL: (la, lo, z) => focus([la, lo], z), checkAcc: (a, b, c) => checkAcc(a, b, c), zoneTime: st => zoneTime(st), onStretch: (s, a) => onStretch(DATA.rules.clinic, s, a), border: d => buildBorder(d), timed: (st) => timed(st, zoneTime(st)), paidState: (key, ms, k17) => paidState(key, ms, k17), bgParts: ms => bgParts(ms), bgMs: (y, m, d, h, mi) => bgMs(y, m, d, h, mi), XYf: (a, b) => XY(a, b), get zoom(){ return map.getZoom(); }, pt: (la, lo) => { const p = map.latLngToContainerPoint([la, lo]), m = $("map").getBoundingClientRect(); return [p.x + m.left, p.y + m.top]; }, setView: (la, lo, z) => { map.setView([la, lo], z, {animate: false}); return map.getZoom(); }, tap: (la, lo) => map.fire("click", {latlng: L.latLng(la, lo)}), get center(){ const c = map.getCenter(); return [c.lat, c.lng]; }, get meLL(){ return meLL; }, zonesAtLL: (la, lo) => { const [x, y] = XY(la, lo); return zonesAt(x, y); }, DATA, GEO, check, audit, shortRuns, matchEntries, homeLL, showHome, get mode(){ return mode; }, get home(){ return home; }, suggest, parseNum, matches, savePermit, start, validZones};
+window.__pz = {mark: (la, lo) => { L.marker([la, lo], {interactive: false, icon: L.divIcon({className: "", html: "<div id=\"pzTM\" style=\"width:10px;height:10px\"></div>", iconSize: [10, 10]})}).addTo(map); }, dot: (la, lo) => { L.circleMarker([la, lo], {renderer: ZR, radius: 6, color: "#00ff00", fillColor: "#00ff00", fillOpacity: 1, weight: 1, interactive: false}).addTo(map); }, get glm(){ return gl && gl.getMaplibreMap ? gl.getMaplibreMap() : null; }, bearing: b => { if (ROT && b != null) map.setBearing(b); return bearingOf(); }, focusLL: (la, lo, z) => focus([la, lo], z), checkAcc: (a, b, c) => checkAcc(a, b, c), zoneTime: st => zoneTime(st), onStretch: (s, a) => onStretch(DATA.rules.clinic, s, a), border: d => buildBorder(d), timed: (st) => timed(st, zoneTime(st)), paidState: (key, ms, k17) => paidState(key, ms, k17), bgParts: ms => bgParts(ms), bgMs: (y, m, d, h, mi) => bgMs(y, m, d, h, mi), XYf: (a, b) => XY(a, b), get zoom(){ return map.getZoom(); }, pt: (la, lo) => { const p = map.latLngToContainerPoint([la, lo]), m = $("map").getBoundingClientRect(); return [p.x + m.left, p.y + m.top]; }, setView: (la, lo, z) => { map.setView([la, lo], z, {animate: false}); return map.getZoom(); }, tap: (la, lo) => map.fire("click", {latlng: L.latLng(la, lo)}), get center(){ const c = map.getCenter(); return [c.lat, c.lng]; }, get meLL(){ return meLL; }, zonesAtLL: (la, lo) => { const [x, y] = XY(la, lo); return zonesAt(x, y); }, DATA, GEO, check, audit, shortRuns, matchEntries, homeLL, showHome, get mode(){ return mode; }, get home(){ return home; }, suggest, parseNum, matches, savePermit, start, validZones};
 }
 </script>
 </body>
