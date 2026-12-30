@@ -158,6 +158,27 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.05;letter-spacing:-.02em;margin:
 #iab .more{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
 #iab .body{margin-top:6px}
 #iab[hidden]{display:none}
+.tag.hol{gap:6px;background:#e8eef8;color:#1f4373;box-shadow:0 1px 2px rgba(23,36,51,.12),0 0 0 1px rgba(31,67,115,.22)}
+.tag.hol svg{width:16px;height:16px;flex:none}
+#hol{position:fixed;inset:0;z-index:945;background:rgba(23,36,51,.32);display:flex;align-items:flex-end;justify-content:center}
+#hol[hidden]{display:none}
+#hol .card{width:100%;max-width:520px;max-height:calc(100% - env(safe-area-inset-top) - 24px);overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 16px);box-shadow:0 -8px 24px rgba(23,36,51,.18)}
+#hol h2{margin:0 0 6px;font-size:22px;line-height:1.15;letter-spacing:-.01em}
+#hol .lead{margin:0 0 14px;color:var(--mute);font-size:14px;line-height:1.4}
+#hol .row{display:flex;gap:12px;align-items:stretch;margin-bottom:8px;border-radius:14px;background:#f3f5f7;overflow:hidden}
+#hol .row.today{box-shadow:0 0 0 2px var(--ink)}
+#hol .d{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;background:#e3e7ec;color:var(--ink)}
+#hol .row.free .d{background:#3d6fb8;color:#fff}
+#hol .d b{font-size:24px;line-height:1;letter-spacing:-.02em}
+#hol .d span{font-size:12px;margin-top:4px;opacity:.85}
+#hol .x{padding:9px 10px 9px 0;font-size:14px;line-height:1.35}
+#hol .x strong{display:block;font-size:16px}
+#hol .row.free .x strong{color:#1f4373}
+#hol .x em{font-style:normal;font-size:12px;font-weight:700;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--ink);color:#fff;vertical-align:2px}
+#hol .note{margin:12px 0 4px;font-size:14px;line-height:1.4}
+#hol .src{margin:0 0 14px;font-size:13px;color:var(--mute)}
+#hol .src a{color:var(--mute)}
+#hol .ok{width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:700;background:var(--ink);color:#fff;cursor:pointer}
 #iab b{display:block;font-size:15px;margin-bottom:3px}
 #iab p{margin:0;color:rgba(255,255,255,.86)}
 #iab .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -186,6 +207,8 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.05;letter-spacing:-.02em;margin:
 <button id="repLink" type="button"></button>
 </div>
 </section>
+
+<section id="hol" hidden role="dialog" aria-modal="true" aria-labelledby="holH"><div class="card"><h2 id="holH"></h2><p class="lead" id="holLead"></p><div id="holRows"></div><p class="note" id="holNote"></p><p class="src"><a id="holSrc" target="_blank" rel="noopener"></a></p><button class="ok" id="holOk" type="button"></button></div></section>
 
 <section id="report" hidden>
 <div class="card">
@@ -337,6 +360,11 @@ else try { const s = localStorage.getItem("pz-lang"); if (s && T[s]) lang = s; e
 catch (e) { const n = (navigator.language||"").toLowerCase(); lang = n.startsWith("ru") ? "ru" : n.startsWith("sr-latn") ? "lat" : n.startsWith("sr") ? "cyr" : n.startsWith("en") ? "en" : "lat"; }
 const cyrUI = () => lang === "cyr" || lang === "ru";
 const t = () => T[lang];
+/* Holiday notice (Parking servis news of 28.12.2026). Shown until the end of HOL.until, Belgrade time.
+   The answers themselves come from DATA.rules.free_days; this is only the visible note. */
+const HOL = {until: "2027-01-07", days: [["2027-01-01","2027-01-02"],["2027-01-03"],["2027-01-04","2027-01-05"],["2027-01-06","2027-01-07"]], free: [1,0,0,1],
+  url: {lat: "https://www.parking-servis.co.rs/lat/vesti/radno-vreme-tokom-novogodisnjix-i-bozicnix-praznika-2026-12-28-12-42", cyr: "https://www.parking-servis.co.rs/vesti/radno-vreme-tokom-novogodisnjix-i-bozicnix-praznika-2026-12-28-12-42"},
+  txt: {"ru": {"chip": "Праздники в январе", "t": "Парковка в январские праздники", "lead": "В зонах твоей карты ничего не меняется: стоять можно в любое время. Ниже правила для остальных зон.", "rows": [["1–2", "пт, сб", "Бесплатно", "Все зоны, без оплаты и проверок"], ["3", "вс", "Платно с 7 до 14", "Фиолетовая, красная и белая зоны. Остальные бесплатны, как в любое воскресенье."], ["4–5", "пн, вт", "Платно", "Все зоны, обычные часы"], ["6–7", "ср, чт", "Бесплатно", "Сочельник и Рождество, все зоны"]], "today": "сегодня", "note": "31 декабря обычный день, оплата как всегда. Гаражи и отдельные стоянки платные во все дни.", "src": "Источник: Паркинг сервис, новость от 28.12.2026", "ok": "Понятно"}, "lat": {"chip": "Praznici u januaru", "t": "Parkiranje tokom januarskih praznika", "lead": "U zonama tvoje karte ništa se ne menja: možeš da parkiraš u bilo koje vreme. Ispod su pravila za ostale zone.", "rows": [["1–2", "pet, sub", "Besplatno", "Sve zone, bez naplate i kontrole"], ["3", "ned", "Naplata od 7 do 14", "Ljubičasta, crvena i bela zona. Ostale su besplatne, kao svake nedelje."], ["4–5", "pon, uto", "Naplata", "Sve zone, uobičajeno radno vreme"], ["6–7", "sre, čet", "Besplatno", "Badnji dan i Božić, sve zone"]], "today": "danas", "note": "31. decembar je običan dan, naplata kao i uvek. Javne garaže i posebna parkirališta naplaćuju sve dane.", "src": "Izvor: Parking servis, vest od 28.12.2026.", "ok": "U redu"}, "cyr": {"chip": "Празници у јануару", "t": "Паркирање током јануарских празника", "lead": "У зонама твоје карте ништа се не мења: можеш да паркираш у било које време. Испод су правила за остале зоне.", "rows": [["1–2", "пет, суб", "Бесплатно", "Све зоне, без наплате и контроле"], ["3", "нед", "Наплата од 7 до 14", "Љубичаста, црвена и бела зона. Остале су бесплатне, као сваке недеље."], ["4–5", "пон, уто", "Наплата", "Све зоне, уобичајено радно време"], ["6–7", "сре, чет", "Бесплатно", "Бадњи дан и Божић, све зоне"]], "today": "данас", "note": "31. децембар је обичан дан, наплата као и увек. Јавне гараже и посебна паркиралишта наплаћују све дане.", "src": "Извор: Паркинг сервис, вест од 28.12.2026.", "ok": "У реду"}, "en": {"chip": "January holidays", "t": "Parking over the January holidays", "lead": "Nothing changes in your permit's zones: you can park there any time. Below are the rules for the other zones.", "rows": [["1–2", "Fri, Sat", "Free", "All zones, no charge or checks"], ["3", "Sun", "Paid 7:00 to 14:00", "Purple, red and white zones. The others are free, as on any Sunday."], ["4–5", "Mon, Tue", "Paid", "All zones, usual hours"], ["6–7", "Wed, Thu", "Free", "Orthodox Christmas Eve and Christmas, all zones"]], "today": "today", "note": "31 December is an ordinary day, paid as usual. Public garages and special car parks charge on all days.", "src": "Source: Parking servis news, 28 Dec 2026", "ok": "Got it"}}};
 const zcode = z => cyrUI() ? DATA.zones[z].cyr : z;
 const sname = s => cyrUI() ? s.cyr : s.lat;
 const salt = s => cyrUI() ? s.lat : s.cyr;
@@ -911,7 +939,8 @@ addEventListener("resize", placeTools);
 function topBar(){
   const V = validZones();
   $("top").innerHTML = V.map((z, i) => `<span class="tag${i === 0 ? " own" : ""}"><i class="sw" style="${swatch(z)}"></i>${esc(zcode(z))}</span>`).join("") +
-    `<span class="tag" style="font-weight:500"><i class="lo" style="border-color:${zcol(V[0])}"></i>${esc(t().legendOn)}<i class="ln" style="margin-left:6px;border-color:${zcol(V[0])}"></i>${esc(t().legendOff)}${V.some(z => OFFZ.has(z)) ? `<i class="lc" style="margin-left:6px;border-color:${zcol(V.find(z => OFFZ.has(z)))};background:${zcol(V.find(z => OFFZ.has(z)))}33"></i>${esc(t().legendCheck)}` : ""}</span><button class="tag btn" id="chg" type="button">${esc(t().change)}</button>`;
+    `<span class="tag" style="font-weight:500"><i class="lo" style="border-color:${zcol(V[0])}"></i>${esc(t().legendOn)}<i class="ln" style="margin-left:6px;border-color:${zcol(V[0])}"></i>${esc(t().legendOff)}${V.some(z => OFFZ.has(z)) ? `<i class="lc" style="margin-left:6px;border-color:${zcol(V.find(z => OFFZ.has(z)))};background:${zcol(V.find(z => OFFZ.has(z)))}33"></i>${esc(t().legendCheck)}` : ""}</span><button class="tag btn" id="chg" type="button">${esc(t().change)}</button>` + (holOn() ? `<button class="tag btn hol" id="holBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${esc(HOL.txt[lang].chip)}</button>` : "");
+  if ($("holBtn")) $("holBtn").onclick = openHol;
   $("chg").onclick = openSetup;
   $("me").setAttribute("aria-label", t().me); $("me").title = t().me; $("north").setAttribute("aria-label", t().north || ""); $("north").title = t().north || "";
   $("note").textContent = t().note(BUILD);
@@ -1134,6 +1163,19 @@ if (ROT){
   map.on("rotate", sync); sync();
   nb.onclick = () => map.setBearing(0);
 }
+function bgDate(ms){ const p = bgParts(ms); return `${p.y}-${String(p.m).padStart(2, "0")}-${String(p.d).padStart(2, "0")}`; }
+function holOn(){ return bgDate(nowMs()) <= HOL.until; }
+function openHol(){
+  const X = HOL.txt[lang], today = bgDate(nowMs());
+  $("holH").textContent = X.t; $("holLead").textContent = X.lead; $("holNote").textContent = X.note; $("holOk").textContent = X.ok;
+  $("holRows").innerHTML = X.rows.map((r, i) => { const on = HOL.days[i].includes(today);
+    return `<div class="row${HOL.free[i] ? " free" : ""}${on ? " today" : ""}"><div class="d"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div><div class="x"><strong>${esc(r[2])}${on ? `<em>${esc(X.today)}</em>` : ""}</strong>${esc(r[3])}</div></div>`; }).join("");
+  const a = $("holSrc"); a.textContent = X.src; a.href = HOL.url[lang === "cyr" ? "cyr" : "lat"];
+  $("hol").hidden = false; $("holOk").focus();
+}
+function closeHol(){ $("hol").hidden = true; if ($("holBtn")) $("holBtn").focus(); }
+let holWas = null;
+function holTick(){ const on = holOn(); if (holWas !== null && on !== holWas && permit){ topBar(); if (!on) $("hol").hidden = true; } holWas = on; }
 function freshen(){
   if (document.visibilityState === "hidden" || !meLL || !navigator.geolocation || !permit) return;
   const age = Date.now() - meTime;
@@ -1142,6 +1184,9 @@ function freshen(){
 }
 document.addEventListener("visibilitychange", freshen);
 setInterval(freshen, 20000);
+setInterval(holTick, 60000); document.addEventListener("visibilitychange", holTick);
+$("hol").addEventListener("click", e => { if (e.target.id === "hol") closeHol(); }); $("holOk").onclick = closeHol;
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("hol").hidden) closeHol(); });
 
 /* ---------- address setup ---------- */
 const setup = $("setup"), street = $("street"), num = $("num"), sugg = $("sugg"), found = $("found");
